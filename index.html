@@ -2326,9 +2326,25 @@
       animation: pageFadeIn 0.2s ease;
     }
 
+    .tb-status-tag.is-public {
+      color: #166534;
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.32);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tb-status-tag.is-locked {
+      color: var(--paper-body);
+      background: rgba(17, 18, 17, 0.06);
+      border: 1px solid var(--paper-line);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
     .tb-modal-box {
       width: 100%;
-      max-width: 540px;
+      max-width: 680px;
       max-height: 100%;
       overscroll-behavior: contain;
       overflow-y: auto;
@@ -2338,6 +2354,146 @@
       color: var(--paper-ink);
       border: 1px solid rgba(255, 84, 27, 0.45);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .tb-modal-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tb-modal-rich {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tb-modal-section {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--paper-card);
+      border: 1px solid var(--paper-line);
+    }
+
+    .tb-modal-section h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--paper-ink);
+      margin-bottom: 8px;
+    }
+
+    .tb-modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .tb-modal-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--paper-body);
+    }
+
+    .tb-modal-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .tb-modal-code-wrap {
+      position: relative;
+      margin-top: 6px;
+    }
+
+    .tb-modal-code {
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 14px 66px 14px 14px;
+      border-radius: 10px;
+      background: #161716;
+      border: 1px solid rgba(17, 18, 17, 0.16);
+      color: #F5F4F0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.64;
+      margin: 0;
+    }
+
+    .tb-copy-code-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 84, 27, 0.55);
+      background: rgba(255, 84, 27, 0.22);
+      color: #FFD2C4;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tb-copy-code-btn:hover {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .tb-ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tb-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 84, 27, 0.35);
+      background: rgba(255, 84, 27, 0.08);
+      color: #C2360A;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .tb-ext-link:hover {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .tb-modal-gate {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(255, 84, 27, 0.07);
+      border: 1px dashed rgba(255, 84, 27, 0.45);
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--paper-body);
+    }
+
+    .tb-modal-gate strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--paper-ink);
+      margin-bottom: 3px;
     }
 
     .tb-modal-head {
@@ -3394,7 +3550,7 @@
               </button>
               <button type="button" class="tb-main-tab" data-tbmode="resources" role="tab" aria-selected="false">
                 <span>学习资料库</span>
-                <span class="cnt" id="cntResources">6</span>
+                <span class="cnt" id="cntResources">12</span>
               </button>
             </div>
 
@@ -3532,13 +3688,18 @@
       <div class="tb-modal-box">
         <div class="tb-modal-head">
           <div>
-            <span class="tb-type-badge" id="tbModalBadge">AGENT</span>
+            <div class="tb-modal-meta-row">
+              <span class="tb-type-badge" id="tbModalBadge">AGENT</span>
+              <span class="tb-status-tag is-locked" id="tbModalStatus">🔒 社群专属</span>
+            </div>
             <h3 class="tb-modal-title" id="tbModalTitle">标题</h3>
           </div>
           <button type="button" class="modal-close-btn" id="tbModalClose" aria-label="关闭弹窗">关闭</button>
         </div>
         <p class="tb-modal-desc" id="tbModalDesc"></p>
         <div class="tb-modal-specs" id="tbModalSpecs"></div>
+        <div class="tb-modal-rich" id="tbModalRich"></div>
+        <div class="tb-modal-gate" id="tbModalGate" hidden></div>
         <div class="tb-modal-actions">
           <button type="button" class="footer-btn primary" id="tbModalJoinBtn">加入社群 · 解锁获取权限 →</button>
         </div>
@@ -4397,7 +4558,9 @@
             id: 'ag-quote',
             category: '企业提效',
             badge: 'AGENT · 企业提效',
-            status: '社群专属',
+            status: '🔒 社群专属',
+            accessLevel: 'member_only',
+            openHint: '查看简介 →',
             title: '工厂报价与询价拆解助手',
             desc: '针对制造企业高频询价与报价核算需求，辅助拆解规格参数、核对成本项并生成结构化报价草稿。',
             tags: ['制造业', '报价核算'],
@@ -4410,7 +4573,9 @@
             id: 'ag-trade',
             category: '外贸与内容',
             badge: 'AGENT · 跨境外贸',
-            status: '社群专属',
+            status: '🔒 社群专属',
+            accessLevel: 'member_only',
+            openHint: '查看简介 →',
             title: '多语种外贸询盘回复助手',
             desc: '结合产品卖点与常见客户疑问，快速起草专业地道的多语种询盘回复与跟进邮件。',
             tags: ['跨境外贸', '多语种'],
@@ -4423,7 +4588,9 @@
             id: 'ag-visual',
             category: '电商与视觉',
             badge: 'AGENT · AI 视觉',
-            status: '社群专属',
+            status: '🔒 社群专属',
+            accessLevel: 'member_only',
+            openHint: '查看简介 →',
             title: '电商商品图提示词与分镜助手',
             desc: '围绕家具、消费品等商品图保真与场景替换需求，自动生成结构化出图提示词与拍摄分镜方案。',
             tags: ['电商零售', '商品保真'],
@@ -4436,7 +4603,9 @@
             id: 'ag-sop',
             category: '企业提效',
             badge: 'AGENT · 流程改造',
-            status: '社群专属',
+            status: '🔒 社群专属',
+            accessLevel: 'member_only',
+            openHint: '查看简介 →',
             title: '企业 AI 痛点诊断与拆解顾问',
             desc: '帮企业把模糊的「想用 AI」拆解成清晰的业务环节、脱敏样本清单与可验收的落地步骤。',
             tags: ['真题拆解', '验收标准'],
@@ -4449,7 +4618,9 @@
             id: 'ag-media',
             category: '外贸与内容',
             badge: 'AGENT · 内容社媒',
-            status: '社群专属',
+            status: '🔒 社群专属',
+            accessLevel: 'member_only',
+            openHint: '查看简介 →',
             title: '实战案例与短视频脚本助手',
             desc: '将真实的业务拆解与工具实操过程，快速整理为适合视频号、小红书传播的口播脚本与图文框架。',
             tags: ['短视频', '内容共创'],
@@ -4462,7 +4633,9 @@
             id: 'ag-dev',
             category: '开发与工作流',
             badge: 'AGENT · 开发提效',
-            status: '社群专属',
+            status: '🔒 社群专属',
+            accessLevel: 'member_only',
+            openHint: '查看简介 →',
             title: '自动化工作流搭建辅助助手',
             desc: '辅助规划 Coze / Dify / n8n 节点编排、接口字段映射与常见报错排查，加速原型落地。',
             tags: ['工作流', 'AI 编程'],
@@ -4473,84 +4646,519 @@
           }
         ],
         resources: [
-          {
-            id: 'res-start',
-            category: '新手启程',
-            badge: 'DOC · 新手地图',
-            status: '社群专属',
-            title: '00 新手启程与 AI 工具地图',
-            desc: '面向零基础伙伴的入群起步指南：梳理主流工具适用边界、角色自检表与第一份轻量化上手练习。',
-            tags: ['零基础友好', '飞书文档'],
-            audience: 'AI 好奇者 / 新人',
-            platform: '飞书共享知识库',
-            usage: '完整文档与练习包存放于社群飞书共享空间，入群后即可免费浏览与实操。',
-            url: ''
-          },
-          {
-            id: 'res-prompt',
-            category: 'Prompt 与工作流',
-            badge: 'TEMPLATE · 工具超市',
-            status: '社群专属',
-            title: '实战 Prompt 与工作流模板库',
-            desc: '收录经过本地业务实测的提示词模板与自动化工作流配置文件，按制造业、电商、外贸与职场分类。',
-            tags: ['提示词', '可直接复用'],
-            audience: '全员适用',
-            platform: '飞书共享知识库',
-            usage: '持续更新的高频提示词与自动化模板，入群后在飞书「实战工具超市」直接领取复用。',
-            url: ''
-          },
-          {
-            id: 'res-guide',
-            category: '保姆级教程',
-            badge: 'GUIDE · 实操手册',
-            status: '社群专属',
-            title: '零代码搭建第一个智能体指南',
-            desc: '手把手演示如何从业务需求出发，一步步配置知识库、提示词与工作流节点，跑通可用原型。',
-            tags: ['保姆级', '手把手'],
-            audience: '学题人 / 职场人',
-            platform: '飞书共享知识库',
-            usage: '完整图文操作手册与配置拆解，入群后在飞书「保姆级教程」板块开放查看。',
-            url: ''
-          },
-          {
-            id: 'res-whitebox',
-            category: '白盒案例卡',
-            badge: 'CASE · 白盒案例',
-            status: '社群专属',
-            title: '东莞产业白盒案例卡合集',
-            desc: '按 6 大固定字段沉淀：业务痛点、脱敏样本、工具组合、踩坑原因、验收对比与贡献者永久署名。',
-            tags: ['踩坑复盘', '贡献署名'],
-            audience: '企业 / 技术 / 学员',
-            platform: '飞书共享知识库',
-            usage: '社群共创沉淀的核心白盒案例资产，入群后可查阅历期拆解、踩坑复盘与贡献署名。',
-            url: ''
-          },
-          {
-            id: 'res-visual',
-            category: '保姆级教程',
-            badge: 'GUIDE · 视觉实操',
-            status: '社群专属',
-            title: 'AI 视觉与商品图保真实操笔记',
-            desc: '总结商品图换背景、材质细节保持与风格统一的核心参数和常见翻车点，直面电商刚需。',
-            tags: ['AI 视觉', '避坑清单'],
-            audience: '电商运营 / 创作者',
-            platform: '飞书共享知识库',
-            usage: '包含完整参数记录与避坑清单，入群后在飞书知识库直接查阅。',
-            url: ''
-          },
-          {
-            id: 'res-coding',
-            category: 'Prompt 与工作流',
-            badge: 'GUIDE · AI 编程',
-            status: '社群专属',
-            title: 'AI 辅助编程与自动化实战笔记',
-            desc: '面向想用 AI 写网页、做小工具和脚本的伙伴，涵盖需求拆解、调试技巧与项目发布流程。',
-            tags: ['AI 编程', '自动化'],
-            audience: '开发者 / 进阶探索者',
-            platform: '飞书共享知识库',
-            usage: '涵盖需求拆解、调试思路与发布流程，入群后在飞书知识库开放阅读。',
-            url: ''
-          }
+            {
+              "id": "kb-01-onboarding-map",
+              "category": "新手启程",
+              "badge": "DOC · 新手地图",
+              "status": "✦ 公开阅读",
+              "accessLevel": "public",
+              "openHint": "阅读精华 →",
+              "title": "00 新手启程与 AI 工具地图",
+              "desc": "面向零基础与跨行业伙伴的起步路线图：梳理主流 AI 工具适用边界、三类角色定位与第一份 15 分钟轻量化上手练习，附火山引擎官方入门资料入口。",
+              "tags": [
+                "零基础友好",
+                "工具分层",
+                "入门必看"
+              ],
+              "audience": "AI 初学者 / 业务岗位 / 企业管理者",
+              "platform": "智造场飞书知识库 · 07 专题",
+              "usage": "加入 AI FORGE｜智造场后，可在飞书知识库直接获取配套工具配置清单、群内历史干货原件归档与新手答疑支持。",
+              "highlights": [
+                "先选真问题，不盲目追新工具：把工作拆成「信息整理 / 文案生成 / 图像视频 / 自动化编排」四层对号入座。",
+                "三类角色各自第一步：企业出题人先写一张痛点卡，技术解题人先跑通最小原型，小白学题人先复现一个单步提效案例。",
+                "收录火山引擎官方 AI 小白入门文档，适合零基础建立基础认知框架。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、主流 AI 工具四层适用边界",
+                  "bullets": [
+                    "通用对话与长文分析：适合资料提炼、会议纪要、方案结构化与多轮追问（如 ChatGPT、Claude、Gemini、DeepSeek）。",
+                    "代码与自动化助手：适合网页搭建、脚本批处理、数据清洗与工具集成（如 Codex、Claude Code、Antigravity）。",
+                    "视觉与视频生成：适合商品图换景、风格化海报、分镜短视频与工作流拼装（如 Nano Banana、MiniMax H3、ComfyUI）。",
+                    "知识库与协同检索：适合团队文档沉淀、规范速查与问答助手（如飞书知识库、Obsidian）。"
+                  ]
+                },
+                {
+                  "heading": "二、15 分钟第一份上手练习",
+                  "bullets": [
+                    "挑一件你本周重复做过 2 次以上、且不含敏感隐私的小事（如整理会议要点、润色英文邮件、归纳 Excel 异常项）。",
+                    "用「目标 + 脱敏样本 + 输出格式 + 人工检查点」写 4 句话发给 AI，拿到第一版结果。",
+                    "故意挑出 2 处不满意的地方继续追问修正，记下哪句话让结果明显变好——这就是你的第一条可复用工作流。"
+                  ]
+                }
+              ],
+              "externalLinks": [
+                {
+                  "label": "火山引擎官方 AI 小白入门资料",
+                  "url": "https://bytedance.larkoffice.com/wiki/D5IfwUxwsipNU6kElGbcdKOdnyd"
+                }
+              ],
+              "url": "https://bytedance.larkoffice.com/wiki/D5IfwUxwsipNU6kElGbcdKOdnyd"
+            },
+            {
+              "id": "kb-02-vibe-coding-direction",
+              "category": "新手启程",
+              "badge": "GUIDE · 方向自检",
+              "status": "✦ 公开阅读",
+              "accessLevel": "public",
+              "openHint": "阅读精华 →",
+              "title": "Vibe Coding 开工前：先筛方向，再筛工具",
+              "desc": "AI 把「写代码做出来」的成本降到近乎为零，但「选错方向」的代价丝毫没降。拆解 4 种最常见做错模式、四步方向体检路径与可直接复制的 AI 拷问提示词。",
+              "tags": [
+                "VibeCoding",
+                "产品选题",
+                "防踩坑"
+              ],
+              "audience": "独立开发者 / 产品经理 / 技术解题人",
+              "platform": "智造场飞书知识库 · 07-1",
+              "usage": "完整多章节原稿（含 404 个公开验证收入项目的 MRR 分布拆解、竞品差评挖掘 Prompt、事前验尸 Prompt 与需求表达公式）已归档于智造场飞书社群知识库。",
+              "highlights": [
+                "核心铁律：三周做一个没人要的东西，和三天做一个没人要的东西，结果一样都是零。",
+                "自检 4 种做错模式：工具优先、自己优先、技术酷炫优先、功能堆砌优先。",
+                "附带「四步方向体检」提示词，直接让 AI 扮演严苛顾问帮你提前排雷。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、开工前先对号入座：4 种典型做错模式",
+                  "bullets": [
+                    "工具优先：把工具名从想法里抹掉，如果需求直接散架，说明只是练手而非真实痛点。",
+                    "自己优先：自己觉得痛不代表别人也痛——如果列不出 5 个有同样痛点的具体人名，先去聊再写代码。",
+                    "技术酷炫优先：用户只为「解决麻烦」买单，不会为 Agent/MCP/RAG 这些技术名词买单。",
+                    "功能堆砌优先：用「再加一个功能就上线」逃避真实反馈；被人说功能不全，远胜过没人用。"
+                  ]
+                },
+                {
+                  "heading": "二、先筛方向四步路径",
+                  "bullets": [
+                    "① 锁定具体的人：不写「职场人」，要写清职业、场景和每天卡壳的具体环节。",
+                    "② 看他现在怎么解决：用户已有的凑合办法（Excel、手工复制、旧工具）才是你的真正对手。",
+                    "③ 看他凭什么换：用可量化数字或动作说明价值（例如把 3 小时压缩到 10 分钟），禁止堆砌形容词。",
+                    "④ 算一笔冷酷的账：核算用户学习与付费成本，以及你的 Token 成本与盈亏平衡点。"
+                  ]
+                },
+                {
+                  "heading": "三、可复制提示词：四步方向体检",
+                  "code": "你是一个挑剔的产品顾问。我有个想法：[一句话描述你的想法]。\n请用「先筛方向」四步逐个拷问我，一步一步来——每步先让我回答，你判定「合格/不合格」并说明理由，含糊就追问到具体为止：\n① 给哪个具体的人用？（不许写「用户」）\n② 他现在怎么解决？花多少时间和钱？\n③ 换到我的方案，他哪件事从 X 变成 Y？（要数字或动作，不许形容词）\n④ 算账：每用户成本 / 定价 / 要多少用户才活得下去？\n四步都过，再告诉我「可以动手了」。"
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-03-llm-wiki-architecture",
+              "category": "新手启程",
+              "badge": "DOC · 知识体系",
+              "status": "✦ 公开阅读",
+              "accessLevel": "public",
+              "openHint": "阅读精华 →",
+              "title": "自生长 AI 知识库架构：三层结构与四级证据边界",
+              "desc": "基于 Karpathy LLM Wiki 理念的实战落地方法：用 Raw Sources / Wiki / Schema 三层解耦原始资料与提炼结论，让个人与团队知识库持续沉淀不腐烂。",
+              "tags": [
+                "知识库",
+                "Obsidian",
+                "方法论"
+              ],
+              "audience": "知识工作者 / 团队负责人 / AI 进阶玩家",
+              "platform": "发起人实战沉淀 · 知识工程",
+              "usage": "配套的 Obsidian 索引模板、Schema 规则页与增量扫描工作流说明可在智造场社群内交流复用。",
+              "highlights": [
+                "逻辑三层隔离：原始事实源绝不静默改写，结构化 Wiki 由 AI 协助维护，Schema 管住唯一命名与录入规则。",
+                "三个固定动作：Ingest（收录并更新索引与日志）、Query（按索引查并区分事实与推断）、Lint（查孤立页、失效链接与过期状态）。",
+                "建立四级证据边界：区分「本地文件存在」「测试通过」「外部系统回读」「用户验收」，杜绝 AI 虚报进度。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、三层知识结构设计",
+                  "bullets": [
+                    "Raw Sources（原始来源层）：会议纪要、文章、导出表等事实源，保持原貌，避免二次改写污染依据。",
+                    "Wiki（结构化知识层）：按项目、概念、分析与来源摘要组织，所有结论附带来源与证据日期。",
+                    "Schema（共同维护规则）：定义文档模板、frontmatter 字段、发布门禁与敏感信息红线，人和 AI 共同遵守。"
+                  ]
+                },
+                {
+                  "heading": "二、两个最关键的维护文件",
+                  "bullets": [
+                    "index.md（总索引）：按稳定主题而非时间堆叠，回答「知识在哪里」，每次收录同步更新。",
+                    "log.md（增长日志）：只追加不回写，按时间记录「知识库发生了什么」，方便回溯与审计。",
+                    "安全底线：大文件只建路径索引不盲目复制；凭据、Token、个人隐私与未脱敏业务数据绝不进库。"
+                  ]
+                }
+              ],
+              "externalLinks": [
+                {
+                  "label": "Karpathy LLM Wiki 原始构想（GitHub Gist）",
+                  "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+                }
+              ],
+              "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+            },
+            {
+              "id": "kb-04-copybook-48-tips",
+              "category": "Prompt 与工作流",
+              "badge": "TEMPLATE · 提示词精选",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "中文技巧库：Copybook 精选 48 条 AI 实操技巧",
+              "desc": "按工程与办公任务分类的高频中文 Prompt 与项目规则库：涵盖 AGENTS.md 瘦身、修 Bug 熔断规则、交互式代码地图与 CI 耗时审计，开箱即复制。",
+              "tags": [
+                "提示词",
+                "AGENTS.md",
+                "可直接复用"
+              ],
+              "audience": "AI 编程开发者 / 技术团队 / 提效玩家",
+              "platform": "智造场飞书知识库 · 07-1",
+              "usage": "完整版《中文技巧库 · Copybook 精选 48 条 AI 实操技巧》Markdown 原件与逐条可复制 Prompt 已归档于智造场飞书知识库，入群即可获取。",
+              "highlights": [
+                "解决 AI 写代码最烦的四大顽疾：规则文档超长不照做、爱为假设边界乱加代码、修 Bug 死循环、项目越改越缠。",
+                "公开展示 3 条最通用的核心规则，完整 48 条分类中文提示词原件面向智造场社群开放。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、公开精选：3 条即贴即用的工程规则",
+                  "code": "1. Karpathy 4 条写码原则：\n- 先想再写：拿不准就问，别默默挑一种理解就往下干\n- 简单优先：代码能少就少，拒绝过度设计\n- 改动要准：只动必须动的地方，别顺手改旁边代码\n- 目标驱动：动手前先把模糊需求变成可验证目标\n\n2. 修 Bug 两次熔断规则：\n- 同一个 Bug 修两次还在就停下，汇报尝试过程与需决策点\n- 发现一处模式问题，先全局搜同类写法一次改完\n\n3. 加边界代码先问规则：\n- 为低概率假设边界加代码前，先用白话说明问题、概率与复杂度增量，等确认再写。"
+                },
+                {
+                  "heading": "二、完整 48 条目录概览（社群解锁全量原件）",
+                  "bullets": [
+                    "规则治理：对照代码检查过期 CLAUDE.md / AGENTS.md、200 行瘦身 3 方案并排、PR 意见自动沉淀为全局规则。",
+                    "架构可视化：一键生成自包含交互式 HTML 仓库地图（含「业务叫法 vs 代码名」冲突标红）。",
+                    "性能与清理：150 次 CI 耗时 9 项审计、面条代码清理接线图、Skill 按场景自动路由规则。"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-05-minimax-h3-comfyui",
+              "category": "Prompt 与工作流",
+              "badge": "TEMPLATE · 视频工作流",
+              "status": "✦ 公开阅读",
+              "accessLevel": "public",
+              "openHint": "阅读精华 →",
+              "title": "MiniMax H3 提示词与 ComfyUI 视频工作流开源清单",
+              "desc": "汇总群内实测筛选的 MiniMax H3 官方提示词仓库及 9 项开源视频模型与 ComfyUI 节点（覆盖提速、面部细节、分段连续性、场景一致性与视频超分）。",
+              "tags": [
+                "视频生成",
+                "ComfyUI",
+                "开源清单"
+              ],
+              "audience": "AI 视频创作者 / 电商内容团队 / 视觉设计师",
+              "platform": "智造场飞书知识库 · 07-5",
+              "usage": "9 项节点的完整直达外链汇总表、群友实测参数与避坑记录保存在智造场飞书知识库 07-5 专题。",
+              "highlights": [
+                "一条清单覆盖 AI 视频生产的 5 个硬核痛点：生成慢、人物变脸、分段跳戏、远景糊脸、分辨率不足。",
+                "全部为合规开源仓库与社区节点，按场景直接选型组装，避免重复踩坑。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、9 项精选视频 LoRA 与 ComfyUI 工作流方向",
+                  "bullets": [
+                    "生成加速：MiniMax-H3-Turbo-Lora（提速 LoRA）、ComfyUI-piFlow（pi-H3 加速节点）、Pika-H3-Flex（加速与画质增强）。",
+                    "人物与面部保真：MiniMax-H3-Realism-People-LoRA（面部细节）、MiniMax-H3-Character-Swap-LoRA（换人物）、ComfyUI-H3-FaceRefine（远景糊脸修复）。",
+                    "长镜连续与一致性：ComfyUI-H3-Motion-Context（分段连续性）、ComfyUI-H3-Continuity-Studio（场景一致性）。",
+                    "画质增强：ComfyUI-ReCaVSR（视频超分节点）。"
+                  ]
+                }
+              ],
+              "externalLinks": [
+                {
+                  "label": "MiniMax H3 官方提示词仓库（GitHub）",
+                  "url": "https://github.com/MiniMax-AI/MiniMax-H3"
+                },
+                {
+                  "label": "MiniMax-H3-Turbo-Lora（HuggingFace）",
+                  "url": "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora"
+                }
+              ],
+              "url": "https://github.com/MiniMax-AI/MiniMax-H3"
+            },
+            {
+              "id": "kb-06-short-drama-pack",
+              "category": "Prompt 与工作流",
+              "badge": "TEMPLATE · 短剧漫剧",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "短剧与 AI 漫剧创作资源包（Skill + 流程图 + 技能包）",
+              "desc": "面向短视频与 AI 漫剧创作者的成套作业流资料：包含短剧创作开源 Skill 仓库、全链路作业流程图框架，以及可一键导入的 AI 漫剧创作技能包。",
+              "tags": [
+                "短剧漫剧",
+                "Skill技能包",
+                "内容矩阵"
+              ],
+              "audience": "短剧/漫剧创作者 / 自媒体团队 / 内容增长负责人",
+              "platform": "智造场飞书知识库 · 07-5",
+              "usage": "配套流程图高清原图与《源序智能 AI 漫剧创作技能包》压缩包仅在智造场核心群与飞书受控空间内共享，入群后按需自取。",
+              "highlights": [
+                "打通「选题大纲 → 角色设定 → 分镜脚本 → 画面提示词 → 一致性校对」的标准化生产链路。",
+                "公开提供短剧系列开源 Skill 仓库链接；配套流程图原图与漫剧压缩技能包面向社群成员开放自取。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、资源包组成说明",
+                  "bullets": [
+                    "开源 Skill 仓库（shuohao-skills）：覆盖短剧剧本拆解、节奏控制与分镜提示词生成的开源技能集合。",
+                    "配套创作流程图（社群专属）：拆解从故事线到分镜出图的人机协作检查点。",
+                    "AI 漫剧创作技能包（社群专属 ZIP）：支持直接导入本地工作台工具使用，快速复现漫剧角色与分镜风格。"
+                  ]
+                }
+              ],
+              "externalLinks": [
+                {
+                  "label": "短剧创作系列 Skill 开源仓库（GitHub）",
+                  "url": "https://github.com/eternityspring/shuohao-skills"
+                }
+              ],
+              "url": "https://github.com/eternityspring/shuohao-skills"
+            },
+            {
+              "id": "kb-07-google-ultra-guide",
+              "category": "保姆级教程",
+              "badge": "GUIDE · 工具避坑",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "Google AI Ultra 回本指南与 Antigravity 防封避坑",
+              "desc": "系统拆解 Google AI Ultra 5x/20x 六项核心权益如何吃满回本，以及 Antigravity 账号归属地核验、防封红线、锁死超额扣点与双模型省流配置。",
+              "tags": [
+                "Antigravity",
+                "防封避坑",
+                "省流配置"
+              ],
+              "audience": "重度 AI 开发者 / 多工具付费玩家 / 技术团队",
+              "platform": "智造场飞书知识库 · 07-1",
+              "usage": "完整保姆级图文原件（含 5x/20x 权益对照表、3 秒终端自检命令、settings.json 配置块与开源外挂清单）已归档于智造场飞书知识库。",
+              "highlights": [
+                "先算清回本账：把每月开发者云赠金、Colab 算力、多模型池与家庭组存储放进同一张表，避开家庭组拼车位与试用号缩水坑。",
+                "守住三条防封与省流红线：个人 @gmail.com 与合规条款归属地、严禁接入第三方反代、关闭自动超额扣点（AI Credit Overages = Never）。",
+                "用 Orchestrator（顶配规划 + 高速执行）双模型接力，大幅延长 5 小时配额窗口。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、五步配置大纲（社群解锁完整命令与精算表）",
+                  "bullets": [
+                    "步骤 1：核对账号条款归属地、18+ 年龄认证与个人账号资格，绕开 Workspace 限额与拼车陷阱。",
+                    "步骤 2：严守不反代红线，外部联动只走官方 CLI / ACP / MCP，排查 TUN 分流与 TLS 证书拦截。",
+                    "步骤 3：默认切至 Orchestrator 模式、关闭自动超额扣点并配置剩余配额水位提醒。",
+                    "步骤 4：绑定计费账户手动申领每月开发者云赠金，做好 Pay As You Go 备胎。",
+                    "步骤 5：通过开源 CLI / MCP 外挂打通 Colab、Google Flow 与 NotebookLM 统一调度。"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-08-gpt63-codex-config",
+              "category": "保姆级教程",
+              "badge": "GUIDE · AI 编程",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "GPT-6.3 防降智排查与 Codex 四步工程配置",
+              "desc": "解决模型用几天突然变钝、漏条件或过度设计的实战排障清单：10 秒查清静默风控档位、切断网络与拼车连坐，附 config.toml 与 AGENTS.md 护栏方案。",
+              "tags": [
+                "Codex",
+                "AI 编程",
+                "排障清单"
+              ],
+              "audience": "程序员 / 全栈独立开发者 / Vibe Coding 玩家",
+              "platform": "智造场飞书知识库 · 07-1",
+              "usage": "完整排障对照表、可直接复制的 config.toml 与 AGENTS.md 模板及常见问题 FAQ 已归档于智造场飞书知识库。",
+              "highlights": [
+                "区分「模型静默风控降级」「高峰算力吃紧」与「本地项目上下文太脏」三类不同根因，不再盲目乱改 Prompt。",
+                "合并额度池下的三档思考预算策略：轻量问答走 Instant，常规开发锁 medium，复杂排障临时切 high/xhigh。",
+                "两条 6.3 专属 AGENTS.md 护栏：禁止无意义中间播报省额度 + 单文件能写完禁拆多层目录、未跑测试禁报完成。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、四步排查与配置大纲（社群解锁完整脚本与配置）",
+                  "bullets": [
+                    "第一步（10 秒自检）：抓包查看 proofofwork.difficulty 判别风控档位，排除全网算力高峰。",
+                    "第二步（环境底线）：固定常用连接地区、关闭浏览器 WebRTC 本地地址泄露，远离多人拼车与外部号池。",
+                    "第三步（额度管理）：配置 ~/.codex/config.toml 默认档位，慎开 24 小时持久模式防止隐形压档。",
+                    "第四步（工程护栏）：精简旧规则、写入反过度设计条款，按独立功能模块勤开新会话并单独跑 /review。"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-09-workflow-packaging-audit",
+              "category": "保姆级教程",
+              "badge": "GUIDE · Agent 封装",
+              "status": "✦ 公开阅读",
+              "accessLevel": "public",
+              "openHint": "阅读精华 →",
+              "title": "从重复人工到可复用 Skill：AI 工作流封包审计指南",
+              "desc": "很多人学完 Agent 后一口气建了几十个空壳机器人却从不复用。这套审计清单帮你判断哪些高频动作值得封装成 Skill / 子 Agent / 自动化，哪些应该果断跳过。",
+              "tags": [
+                "Agent",
+                "Skill 封装",
+                "工程治理"
+              ],
+              "audience": "AI 工作流搭建者 / 技术负责人 / 效率极客",
+              "platform": "发起人实战沉淀 · Agent 工程",
+              "usage": "在智造场社群内可进一步探讨多 Agent 分工架构、跨工具 Skill 统一管理与真实业务封包案例。",
+              "highlights": [
+                "反过度封装原则：只创建「高置信、缺失、窄范围、可验证」的封装，拒绝大而全的摆设系统。",
+                "给出 7 条硬准入条件 + 5 种封装决策矩阵（Skill / Subagent / Automation / 扩展现有 / 跳过）。",
+                "配套 7 步快速审计清单，每 30 天回看一次历史任务即可持续沉淀真正省时的资产。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、7 条准入门槛（同时满足才值得封装）",
+                  "bullets": [
+                    "近 30 天内至少重复发生 2 次，或明显会周期复发且人工耗时高。",
+                    "输入材料稳定、执行步骤可重复、交付输出格式清楚、有明确的停止条件。",
+                    "封装后能显著提升速度、质量或一致性，且现有工具/技能尚未覆盖。"
+                  ]
+                },
+                {
+                  "heading": "二、四种常见形态怎么选",
+                  "bullets": [
+                    "Skill（操作手册）：步骤明确、人机协同高频复用的标准化作业流程（如素材归档质检、发布前核查）。",
+                    "Custom Subagent（专家子代理）：边界清晰、需要独立上下文审阅或并行调研的专项任务（如代码审计、数据复核）。",
+                    "Automation（定时任务）：周期固定、数据源稳定、只负责提醒与汇总的轻量监控（不替代人工拍板）。",
+                    "Skip（跳过）：一次性探索、证据不足、流程仍在剧烈变化或涉及高风险敏感操作的任务。"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-10-ecommerce-visual-qa",
+              "category": "白盒案例卡",
+              "badge": "CASE · 电商视觉",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "跨境电商 AI 视觉与商品图保真实操白盒卡",
+              "desc": "脱敏提炼自真实跨境独立站运营一线：如何打通「素材分层归档 → AI 出图 → 10 项保真质检 → 人与 AI 双可读商品页」，直面服装/实物电商出图翻车刚需。",
+              "tags": [
+                "AI 视觉",
+                "保真质检",
+                "电商实战"
+              ],
+              "audience": "跨境独立站卖家 / 电商运营 / 品牌视觉负责人",
+              "platform": "发起人实战沉淀 · 电商视觉（已脱敏）",
+              "usage": "完整单款/批量 SKU 出图流程、负面提示词库、不合格图自动返修模板与素材命名归档表已整理至智造场社群资料库。",
+              "highlights": [
+                "核心痛点：AI 换背景/换模特容易把版型、面料纹理、花色和 Logo 悄悄改变形，直接上架会带来高退货率。",
+                "公开 10 条商品图质检硬清单 + 8 字段「人+AI 双可读」商品页结构，立刻可套用到任意品类。",
+                "遵循「先查 QA 再排期、大文件建索引、竞品与自有素材严格隔离」三条作业铁律。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、公开精华：AI 商品图 10 项保真质检清单",
+                  "bullets": [
+                    "1. 服装/产品主色是否与实物原图一致，无明显色偏；2. 印花、纹理与 Logo 是否被扭曲或篡改。",
+                    "3. 版型剪裁、领口与衣长比例是否保持原样；4. 产品主体是否完整清晰、无遮挡核心卖点。",
+                    "5. 模特姿势与手部细节是否自然无畸变；6. 面部光线与皮肤质感是否真实、无塑料 AI 感。",
+                    "7. 面料垂感与褶皱是否符合真实材质逻辑；8. 背景光线与色温是否与品牌视觉调性一致。",
+                    "9. 画面裁切是否适配独立站首屏与社媒多比例安全区；10. 是否已区分「已通过 / 返修中 / 原图」目录。"
+                  ]
+                },
+                {
+                  "heading": "二、商品页「人 + AI 搜索」双可读 8 项结构",
+                  "bullets": [
+                    "面向人：简短具体标题、一句话定位、3 个核心卖点、具体穿着/使用场景、面料触感、搭配建议、购买理由。",
+                    "面向 AI 推荐抓取：在商品元数据中规范写入品类、颜色、版型、面料、季节、场景、风格关键词与养护方式。"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-11-finance-tax-training",
+              "category": "白盒案例卡",
+              "badge": "CASE · 财税与培训",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "财税 AI 培训复盘与 45 分钟实操提速白盒卡",
+              "desc": "来自真实企业财税 AI 培训的证据化复盘：拆解为什么学员现场总超时卡壳，给出「任务—资料—交付—验收」最小任务卡与 45 分钟可交付 1 个合格 Skill 的实操 SOP。",
+              "tags": [
+                "财税 AI",
+                "企业内训",
+                "实操 SOP"
+              ],
+              "audience": "财务与财税主管 / 企业 AI 内训师 / 业务团队管理者",
+              "platform": "发起人实战沉淀 · 财税 AI（已脱敏）",
+              "usage": "完整 45 分钟分阶段讲师动作表、学员耗时记录表、合格 Skill 7 项验收标准与课后 15 分钟复盘模板面向智造场社群成员开放。",
+              "highlights": [
+                "根因拆解：学员不是不会写提示词，而是被要求一次连跳 5 步（选题→写词→验收→封 Skill→搭工作台），前步未过导致全员返工。",
+                "公开最小任务卡模板：把「角色」降为可选项，把「验收与防补造」提前到第一次运行。",
+                "建立现场绿/黄/红灯分流与 5 条停止条件，彻底解决个别账号问题拖垮全场进度的顽疾。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、公开精华：最小可验收任务卡模板",
+                  "code": "请基于【资料范围（注明时间与允许字段）】，完成【一个主动作：提取/核对/比较/归纳】。\n输出【固定格式、数量与篇幅】。\n如果资料不足，只列出缺口，严禁自行补造数据。\n请将所有【金额、期间、计算结果与核心结论】显式标记为「待人工复核」。"
+                },
+                {
+                  "heading": "二、45 分钟现场提速核心节奏（大纲）",
+                  "bullets": [
+                    "终点展示（3 分钟）→ 统一脱敏案例全员首跑（7 分钟）→ 集体验收打勾（5 分钟）。",
+                    "小幅替换 1–2 个变量个性化（10 分钟）→ 两人互检（5 分钟）→ 换第二组数据复测（7 分钟）。",
+                    "通过复测后命名保存为 Skill（5 分钟）→ 提交截图与耗时收口（3 分钟）；严禁使用真实未脱敏账单。"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            },
+            {
+              "id": "kb-12-enterprise-diagnosis-case",
+              "category": "白盒案例卡",
+              "badge": "CASE · 企业诊断",
+              "status": "🔒 社群专属",
+              "accessLevel": "member_preview",
+              "openHint": "浏览简介 →",
+              "title": "东莞产业 AI 诊断与白盒案例卡共建模板",
+              "desc": "把企业模糊的「我想上 AI」拆成可落地、可验收的首单小试点：结合六维能力诊断框架与智造场官方 5 段式脱敏白盒记录规范，沉淀可复制的产业真解法。",
+              "tags": [
+                "企业诊断",
+                "首单试点",
+                "共建模板"
+              ],
+              "audience": "制造/外贸企业主 / AI 交付顾问 / 社群共建贡献者",
+              "platform": "发起人方法论 + 智造场白盒规范",
+              "usage": "配套企业访谈记录结构化模板、六维能力诊断打分表、ROI 测算框架与东莞产业白盒案例合集持续更新于智造场飞书知识库。",
+              "highlights": [
+                "完整业务闭环：结构化访谈 → 痛点分级与能力诊断 → 匹配 Top 3 最小试点方案 → 设定验收与停止条件。",
+                "公开智造场标准 5 段式白盒案例提交模板，支持任何岗位把踩坑复盘沉淀为可复用资产并保留贡献署名。",
+                "硬性脱敏规范：严禁包含真实客户身份、手机号、报价单、真实账单与密钥。"
+              ],
+              "sections": [
+                {
+                  "heading": "一、公开模板：智造场单页白盒案例卡 5 段结构",
+                  "bullets": [
+                    "1. 解决什么问题：具体哪个岗位、什么高频场景、原来反复卡在哪里？",
+                    "2. 具体怎么做：脱敏输入材料 → 工具组合与关键步骤 → 预期输出样例。",
+                    "3. 踩过哪些坑：列出失败表现、人工必查节点，以及什么情况下必须退回人工重做。",
+                    "4. 原始资源在哪：已检查访问权限的参考模板、提示词或开源脚本入口。",
+                    "5. 复用与公开边界：明确标注可改编、脱敏后再确认或仅社群内部参考。"
+                  ]
+                },
+                {
+                  "heading": "二、企业首单 AI 试点判断 4 问",
+                  "bullets": [
+                    "业务岗位与当前耗时基线是否明确？",
+                    "试点边界是否足够小（1–2 周内能用真实脱敏数据跑出对比结果）？",
+                    "验收指标是否可量化（准确率、返工率、单次处理时间）？",
+                    "是否提前写明停止条件，避免无底洞投入？"
+                  ]
+                }
+              ],
+              "externalLinks": [],
+              "url": ""
+            }
         ]
       };
 
@@ -4559,10 +5167,40 @@
       const tbSearchInput = document.getElementById('tbSearchInput');
       const tbSearchClear = document.getElementById('tbSearchClear');
       const tbModal = document.getElementById('tbModal');
+      const tbModalBox = tbModal.querySelector('.tb-modal-box');
       const tbModalBadge = document.getElementById('tbModalBadge');
+      const tbModalStatus = document.getElementById('tbModalStatus');
       const tbModalTitle = document.getElementById('tbModalTitle');
       const tbModalDesc = document.getElementById('tbModalDesc');
       const tbModalSpecs = document.getElementById('tbModalSpecs');
+      const tbModalRich = document.getElementById('tbModalRich');
+      const tbModalGate = document.getElementById('tbModalGate');
+      const tbModalJoinBtn = document.getElementById('tbModalJoinBtn');
+
+      function escTbHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isPublicAccess(item) {
+        return Boolean(item && item.accessLevel === 'public');
+      }
+
+      function getAccessStatusText(item) {
+        if (isPublicAccess(item)) {
+          return item.status || '✦ 公开阅读';
+        }
+        const raw = String((item && item.status) || '社群专属').trim();
+        return raw.startsWith('🔒') ? raw : `🔒 ${raw}`;
+      }
+
+      function isSafeExternalUrl(url) {
+        return typeof url === 'string' && /^https:\/\//i.test(url.trim());
+      }
 
       let tbMode = 'agents';
       let tbCategory = '全部';
@@ -4597,14 +5235,78 @@
       }
 
       function openTbModal(item) {
+        const isPublic = isPublicAccess(item);
+        const isMemberOnly = item.accessLevel === 'member_only';
         tbModalBadge.textContent = item.badge;
+        tbModalStatus.textContent = getAccessStatusText(item);
+        tbModalStatus.className = `tb-status-tag ${isPublic ? 'is-public' : 'is-locked'}`;
         tbModalTitle.textContent = item.title;
         tbModalDesc.textContent = item.desc;
         tbModalSpecs.innerHTML = `
-          <div class="tb-spec"><span>适用对象</span><strong>${item.audience}</strong></div>
-          <div class="tb-spec"><span>载体位置</span><strong>${item.platform}</strong></div>
-          <div class="tb-spec full-span"><span>预览说明与获取方式</span><strong>${item.usage}</strong></div>
+          <div class="tb-spec"><span>适用对象</span><strong>${escTbHtml(item.audience)}</strong></div>
+          <div class="tb-spec"><span>来源与载体</span><strong>${escTbHtml(item.platform)}</strong></div>
+          <div class="tb-spec full-span"><span>${isPublic ? '公开阅读说明与社群延伸' : '预览说明与社群完整版获取'}</span><strong>${escTbHtml(item.usage)}</strong></div>
         `;
+
+        const richParts = [];
+        if (item.highlights && item.highlights.length) {
+          richParts.push(`
+            <div class="tb-modal-section">
+              <h4>核心亮点</h4>
+              <ul class="tb-modal-list">${item.highlights.map(h => `<li>${escTbHtml(h)}</li>`).join('')}</ul>
+            </div>
+          `);
+        }
+        if (item.sections && item.sections.length) {
+          item.sections.forEach((sec, idx) => {
+            const listHtml = sec.bullets && sec.bullets.length
+              ? `<ul class="tb-modal-list">${sec.bullets.map(b => `<li>${escTbHtml(b)}</li>`).join('')}</ul>`
+              : '';
+            const codeHtml = sec.code
+              ? `<div class="tb-modal-code-wrap"><button type="button" class="tb-copy-code-btn" data-copy-sec="${idx}">复制</button><pre class="tb-modal-code">${escTbHtml(sec.code)}</pre></div>`
+              : '';
+            richParts.push(`<div class="tb-modal-section"><h4>${escTbHtml(sec.heading)}</h4>${listHtml}${codeHtml}</div>`);
+          });
+        }
+        const safeLinks = (item.externalLinks || []).filter(l => l && isSafeExternalUrl(l.url));
+        if (safeLinks.length) {
+          richParts.push(`
+            <div class="tb-modal-section">
+              <h4>${isPublic ? '公开参考外链' : '公开开源参考入口'}</h4>
+              <div class="tb-ext-links">
+                ${safeLinks.map(l => `<a class="tb-ext-link" href="${escTbHtml(l.url)}" target="_blank" rel="noopener noreferrer">↗ ${escTbHtml(l.label)}</a>`).join('')}
+              </div>
+            </div>
+          `);
+        }
+
+        tbModalRich.innerHTML = richParts.join('');
+        tbModalRich.style.display = richParts.length ? 'flex' : 'none';
+        tbModalRich.querySelectorAll('[data-copy-sec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sec = item.sections && item.sections[Number(btn.dataset.copySec)];
+            if (!sec || !sec.code) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(sec.code).then(() => {
+                showToast('已复制提示词/规则模板到剪贴板！');
+              }).catch(() => showToast('请手动选中上方文本复制'));
+            } else {
+              showToast('请手动选中上方文本复制');
+            }
+          });
+        });
+
+        if (isPublic) {
+          tbModalGate.hidden = true;
+          tbModalGate.innerHTML = '';
+        } else {
+          tbModalGate.hidden = false;
+          tbModalGate.innerHTML = isMemberOnly
+            ? '<strong>🔒 社群专属访问限制</strong>该智能体的真实运行入口与工作流配置未对公开网页开放，此处仅展示功能简介；加入社群后可在群内 / 飞书共享空间获取体验权限。'
+            : '<strong>🔒 社群专属分级预览</strong>当前仅展示脱敏大纲与公开精选片段，完整原件、配套配置脚本与飞书知识库链接未下发至公开页面；加入社群后解锁完整权限。';
+        }
+
+        tbModalJoinBtn.textContent = isPublic ? '加入社群 · 获取更多实战资料 →' : '加入社群 · 解锁完整原件与权限 →';
         openDialog(tbModal);
       }
 
@@ -4616,6 +5318,8 @@
             item.category.toLowerCase().includes(q) ||
             item.title.toLowerCase().includes(q) ||
             item.desc.toLowerCase().includes(q) ||
+            (item.badge || '').toLowerCase().includes(q) ||
+            (item.audience || '').toLowerCase().includes(q) ||
             item.tags.some(t => t.toLowerCase().includes(q));
           return catOk && searchOk;
         });
@@ -4625,24 +5329,27 @@
           return;
         }
 
-        tbGrid.innerHTML = items.map(item => `
-          <button type="button" class="tb-card" data-tbid="${item.id}">
+        tbGrid.innerHTML = items.map(item => {
+          const isPublic = isPublicAccess(item);
+          return `
+          <button type="button" class="tb-card" data-tbid="${escTbHtml(item.id)}" data-access="${escTbHtml(item.accessLevel || 'member_only')}">
             <div>
               <div class="tb-card-top">
-                <span class="tb-type-badge">${item.badge}</span>
-                <span class="tb-status-tag">🔒 ${item.status}</span>
+                <span class="tb-type-badge">${escTbHtml(item.badge)}</span>
+                <span class="tb-status-tag ${isPublic ? 'is-public' : 'is-locked'}">${escTbHtml(getAccessStatusText(item))}</span>
               </div>
-              <div class="tb-card-title">${item.title}</div>
-              <div class="tb-card-desc">${item.desc}</div>
+              <div class="tb-card-title">${escTbHtml(item.title)}</div>
+              <div class="tb-card-desc">${escTbHtml(item.desc)}</div>
             </div>
             <div class="tb-card-foot">
               <div class="tb-tags">
-                ${item.tags.map(t => `<span class="tb-mini-tag">${t}</span>`).join('')}
+                ${item.tags.map(t => `<span class="tb-mini-tag">${escTbHtml(t)}</span>`).join('')}
               </div>
-              <span class="tb-open-hint">查看简介 →</span>
+              <span class="tb-open-hint">${escTbHtml(item.openHint || '查看简介 →')}</span>
             </div>
           </button>
-        `).join('');
+        `;
+        }).join('');
 
         tbGrid.querySelectorAll('.tb-card').forEach(card => {
           card.addEventListener('click', () => {
