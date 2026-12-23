@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI FORGE｜智造场 — 东莞 AI 实战共创社群</title>
+  <style>
+    :root {
+      --bg-deep: #090A09;
+      --black: #111211;
+      --panel: rgba(18, 19, 18, 0.78);
+      --panel-solid: #141514;
+      --orange: #FF541B;
+      --orange-soft: rgba(255, 84, 27, 0.16);
+      --orange-border: rgba(255, 84, 27, 0.52);
+      --paper: #F3F2ED;
+      --white: #FFFFFF;
+      --muted: #9A9A93;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Persistent Tech Shell Background */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 68% 54% at 50% 24%, rgba(255, 84, 27, 0.08) 0%, rgba(255, 84, 27, 0.02) 40%, transparent 72%),
+        radial-gradient(circle at 50% 45%, #151716 0%, #0C0D0C 54%, #070807 100%);
+    }
+
+    .global-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+    }
+
+    .hud-frame {
+      position: fixed;
+      inset: 14px;
+      z-index: 3;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      border-radius: 12px;
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(255, 255, 255, 0.26);
+      border-style: solid;
+    }
+    .corner.tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .corner.tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .corner.bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+    /* Fixed Global Header */
+    .site-header {
+      position: fixed;
+      top: 24px;
+      left: 30px;
+      right: 30px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+      transition: border-color 0.2s ease;
+    }
+
+    .brand-lockup:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .brand-lockup svg {
+      width: 20px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 5px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+
+    .nav-item {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.64);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-item.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      box-shadow: inset 0 0 0 1px var(--orange-border);
+    }
+
+    .header-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      pointer-events: auto;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Page Switching */
+    .page-view {
+      display: none;
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageFadeIn 0.35s ease;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======================================================
+       PAGE 1: HOME (TECH PARTICLE HERO)
+       ====================================================== */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .perspective-floor {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -14%;
+      height: 46%;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 84, 27, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 64px 42px;
+      transform: perspective(560px) rotateX(68deg);
+      transform-origin: center top;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 0.15) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 0.15) 100%);
+      opacity: 0.55;
+    }
+
+    #bgTechCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 84, 27, 0.18) 28%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 84, 27, 0.18) 72%, transparent 100%);
+      box-shadow: 0 0 18px rgba(255, 84, 27, 0.22);
+      opacity: 0;
+      animation: scanSweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes scanSweep {
+      0%   { top: -4%; opacity: 0; }
+      10%  { opacity: 0.7; }
+      82%  { opacity: 0.45; }
+      100% { top: 104%; opacity: 0; }
+    }
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      display: block;
+      cursor: none;
+    }
+
+    .hero-tagline {
+      position: absolute;
+      left: 50%;
+      bottom: 132px;
+      transform: translateX(-50%);
+      z-index: 8;
+      text-align: center;
+      pointer-events: none;
+      width: max-content;
+      max-width: 90vw;
+    }
+
+    .tagline-main {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: rgba(243, 242, 237, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .tagline-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: rgba(154, 154, 147, 0.72);
+    }
+
+    .tagline-sub strong {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 28px;
+      left: 32px;
+      right: 32px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .telemetry-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(154, 154, 147, 0.78);
+    }
+
+    .telemetry-left span b {
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 600;
+    }
+
+    .center-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      background: rgba(20, 21, 20, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    .enter-btn:hover {
+      border-color: var(--orange);
+      background: rgba(255, 84, 27, 0.16);
+      box-shadow: 0 0 24px rgba(255, 84, 27, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .enter-btn .arrow {
+      color: var(--orange);
+      font-size: 14px;
+      display: inline-block;
+      animation: floatRight 1.7s ease-in-out infinite;
+    }
+
+    @keyframes floatRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(3px); }
+    }
+
+    .micro-controls {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      pointer-events: auto;
+    }
+
+    .mini-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      background: rgba(14, 15, 14, 0.68);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mini-pill:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .mini-pill.active {
+      color: var(--white);
+      border-color: rgba(255, 84, 27, 0.75);
+      background: rgba(255, 84, 27, 0.2);
+    }
+
+    /* ======================================================
+       PAGE 2: MISSION & VISION (宗旨与愿景)
+       ====================================================== */
+    .vision-page {
+      min-height: 100vh;
+      padding: 96px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .vision-hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .page-kicker::before {
+      content: '';
+      width: 18px;
+      height: 1.5px;
+      background: var(--orange);
+    }
+
+    .vision-headline {
+      font-size: clamp(28px, 3.8vw, 44px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .vision-headline .accent {
+      color: var(--orange);
+    }
+
+    .vision-lead-box {
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .vision-lead-box p {
+      font-size: 14px;
+      line-height: 1.72;
+      color: rgba(243, 242, 237, 0.84);
+    }
+
+    .vision-lead-box .quote-tag {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* Interactive Section Tabs */
+    .vision-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .v-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.65);
+      background: rgba(18, 19, 18, 0.72);
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+    }
+
+    .v-tab .num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .v-tab:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .v-tab.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      box-shadow: 0 0 20px rgba(255, 84, 27, 0.14);
+    }
+
+    .v-tab.active .num {
+      color: var(--orange);
+    }
+
+    /* Interactive Stage Panels */
+    .v-panel {
+      display: none;
+      min-height: 330px;
+    }
+
+    .v-panel.active {
+      display: block;
+      animation: panelSlide 0.28s ease;
+    }
+
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TAB 1: Four Core Principles Interactive Split */
+    .principles-split {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .principle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p-selector {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p-selector:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateX(2px);
+    }
+
+    .p-selector.active {
+      background: linear-gradient(135deg, rgba(255, 84, 27, 0.16) 0%, rgba(18, 19, 18, 0.9) 100%);
+      border-color: var(--orange-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .p-selector-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .p-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .p-selector.active .p-idx {
+      color: var(--white);
+      background: var(--orange);
+    }
+
+    .p-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .p-layer {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .p-arrow {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .p-selector.active .p-arrow {
+      color: var(--orange);
+      transform: translateX(3px);
+    }
+
+    .principle-detail {
+      position: relative;
+      padding: 28px 32px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(24, 26, 25, 0.92) 0%, rgba(13, 14, 13, 0.96) 100%);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .principle-detail::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 84, 27, 0.15) 60%, transparent 100%);
+    }
+
+    .detail-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .detail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+      background: rgba(255, 84, 27, 0.12);
+      border: 1px solid rgba(255, 84, 27, 0.35);
+    }
+
+    .detail-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .detail-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .detail-body {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: rgba(243, 242, 237, 0.88);
+      margin-bottom: 22px;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .d-tag {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--paper);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .d-tag strong {
+      color: var(--orange);
+      margin-right: 4px;
+    }
+
+    /* TAB 2: Origin & Three Tensions Convergence */
+    .origin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tension-card {
+      text-align: left;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .tension-card:hover,
+    .tension-card.active {
+      border-color: var(--orange-border);
+      background: linear-gradient(180deg, rgba(255, 84, 27, 0.12) 0%, rgba(16, 17, 16, 0.92) 100%);
+      transform: translateY(-2px);
+    }
+
+    .t-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .t-problem {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .t-answer {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .tension-card.active .t-answer {
+      color: rgba(243, 242, 237, 0.9);
+    }
+
+    .convergence-banner {
+      padding: 20px 26px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(255, 84, 27, 0.14) 0%, rgba(20, 21, 20, 0.9) 55%, rgba(20, 21, 20, 0.95) 100%);
+      border: 1px solid var(--orange-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .conv-left .conv-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 5px;
+    }
+
+    .conv-left h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .conv-right {
+      font-size: 13.5px;
+      color: rgba(243, 242, 237, 0.82);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    /* TAB 3: Interactive Cube Anatomy & Brand Meaning */
+    .cube-anatomy {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .cube-blueprint-box {
+      position: relative;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 84, 27, 0.11) 0%, rgba(14, 15, 14, 0.94) 68%);
+      border: 1px solid var(--line-strong);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .cube-svg-interactive {
+      width: 170px;
+      height: 185px;
+      overflow: visible;
+    }
+
+    .cube-face {
+      cursor: pointer;
+      transition: opacity 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+      transform-origin: center;
+    }
+
+    .cube-face.dimmed {
+      opacity: 0.24;
+    }
+
+    .cube-face.highlighted {
+      filter: drop-shadow(0 0 14px rgba(255, 84, 27, 0.65));
+    }
+
+    .cube-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .anatomy-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .anatomy-item {
+      text-align: left;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+    }
+
+    .anatomy-item:hover,
+    .anatomy-item.active {
+      border-color: var(--orange-border);
+      background: rgba(255, 84, 27, 0.1);
+    }
+
+    .anatomy-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .anatomy-item h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .anatomy-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--orange);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.14);
+    }
+
+    .anatomy-item p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(243, 242, 237, 0.8);
+    }
+
+    /* Bottom Page Navigation Bar */
+    .page-footer-nav {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(18, 19, 18, 0.8);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+
+    .footer-btn:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .footer-btn.primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      box-shadow: 0 6px 22px rgba(255, 84, 27, 0.28);
+    }
+
+    .footer-btn.primary:hover {
+      background: #E84712;
+      transform: translateY(-1px);
+    }
+
+    .page-progress {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .page-progress b {
+      color: var(--orange);
+    }
+
+    /* Toast */
+    .page-toast {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 40;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(18, 19, 18, 0.94);
+      border: 1px solid var(--orange-border);
+      color: var(--paper);
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .page-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .nav-pills, .header-status {
+        display: none;
+      }
+      .vision-page {
+        padding: 86px 22px 36px;
+      }
+      .vision-hero,
+      .principles-split,
+      .origin-grid,
+      .cube-anatomy {
+        grid-template-columns: 1fr;
+      }
+      .hud-bottom {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .telemetry-left {
+        display: none;
+      }
+      .micro-controls {
+        justify-self: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #particleCanvas { cursor: auto; }
+      .site-header { top: 16px; left: 16px; right: 16px; }
+      .hud-frame { inset: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="global-grid" aria-hidden="true"></div>
+    <div class="hud-frame" aria-hidden="true">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+    </div>
+
+    <!-- Global Persistent Header -->
+    <header class="site-header">
+      <button type="button" class="brand-lockup" data-go="home" aria-label="返回首页">
+        <svg viewBox="0 0 240 260.96232" fill="none" aria-hidden="true">
+          <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+          <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+          <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
+        </svg>
+        <div class="brand-text">AI FORGE<span>|</span>智造场</div>
+      </button>
+
+      <nav class="nav-pills" aria-label="主导航">
+        <button type="button" class="nav-item" data-go="home">首页</button>
+        <button type="button" class="nav-item active" data-go="vision">宗旨与愿景</button>
+        <button type="button" class="nav-item" data-go="roles">三类角色</button>
+        <button type="button" class="nav-item" data-go="mechanisms">共创玩法</button>
+        <button type="button" class="nav-item" data-go="join">加入社群</button>
+      </nav>
+
+      <div class="header-status">
+        <span class="pulse-dot"></span>
+        <span id="statusLabel">PAGE 02 // VISION</span>
+      </div>
+    </header>
+
+    <!-- ======================================================
+         PAGE 1: HOME (TECH PARTICLE HERO)
+         ====================================================== -->
+    <section class="page-view" id="page-home" aria-label="第1页 首页主视觉">
+      <div class="hero-stage" id="heroStage">
+        <div class="perspective-floor" aria-hidden="true"></div>
+        <canvas id="bgTechCanvas" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="hero-tagline">
+          <div class="tagline-main">让真问题，遇见真解法</div>
+          <div class="tagline-sub"><strong>企业出题</strong> · 技术解题 · 小白学题</div>
+        </div>
+
+        <footer class="hud-bottom">
+          <div class="telemetry-left">
+            <span>NODE // <b>DONGGUAN.FORGE</b></span>
+            <span id="coordReadout">CURSOR // <b>--- , ---</b></span>
+          </div>
+
+          <div class="center-cta">
+            <button type="button" class="enter-btn" data-go="vision">
+              <span>探索宗旨与愿景</span>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="micro-controls" role="group" aria-label="粒子视图微调">
+            <button type="button" class="mini-pill active" data-mode="combo">Logo + 字标</button>
+            <button type="button" class="mini-pill" data-mode="logo">纯 Logo</button>
+            <button type="button" class="mini-pill" data-mode="slogan">品牌标语</button>
+            <button type="button" class="mini-pill" id="brushBtn">划过：精准</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 2: MISSION & VISION (宗旨与愿景)
+         ====================================================== -->
+    <section class="page-view active" id="page-vision" aria-label="第2页 社群宗旨与愿景">
+      <div class="vision-page">
+        <div>
+          <!-- Top Manifesto Hero -->
+          <div class="vision-hero">
+            <div>
+              <div class="page-kicker">02 // MISSION & VISION · 社群宗旨与愿景</div>
+              <h1 class="vision-headline">
+                一个人，可以探索未来。<br />
+                <span class="accent">一群人，可以创造未来。</span>
+              </h1>
+            </div>
+            <div class="vision-lead-box">
+              <p>
+                曾经，东莞用制造连接世界。今天，我们用 AI 连接彼此。不做发完广告就沉寂的聊天群，而是做扎根东莞产业、跑通 AI 真实落地的实战智造场。
+              </p>
+              <div class="quote-tag">CORE MANIFESTO // 扎根东莞 · 实战共创</div>
+            </div>
+          </div>
+
+          <!-- Interactive View Switcher -->
+          <div class="vision-tabs" role="tablist" aria-label="宗旨与愿景维度切换">
+            <button type="button" class="v-tab active" data-vtab="principles" role="tab" aria-selected="true">
+              <span class="num">01</span> 四大核心信条
+            </button>
+            <button type="button" class="v-tab" data-vtab="origin" role="tab" aria-selected="false">
+              <span class="num">02</span> 为什么建智造场
+            </button>
+            <button type="button" class="v-tab" data-vtab="cube" role="tab" aria-selected="false">
+              <span class="num">03</span> 品牌与立方体寓意
+            </button>
+          </div>
+
+          <!-- Panel 1: Four Core Principles -->
+          <div class="v-panel active" id="vpanel-principles">
+            <div class="principles-split">
+              <div class="principle-list" role="list">
+                <button type="button" class="p-selector active" data-principle="0">
+                  <div class="p-selector-left">
+                    <span class="p-idx">01</span>
+                    <div>
+                      <div class="p-name">真题驱动</div>
+                      <div class="p-layer">面向企业层 · 出题人</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+
+                <button type="button" class="p-selector" data-principle="1">
+                  <div class="p-selector-left">
+                    <span class="p-idx">02</span>
+                    <div>
+                      <div class="p-name">实干交付</div>
+                      <div class="p-layer">面向技术层 · 解题人</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+
+                <button type="button" class="p-selector" data-principle="2">
+                  <div class="p-selector-left">
+                    <span class="p-idx">03</span>
+                    <div>
+                      <div class="p-name">动手造血</div>
+                      <div class="p-layer">面向学习层 · 学题人</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+
+                <button type="button" class="p-selector" data-principle="3">
+                  <div class="p-selector-left">
+                    <span class="p-idx">04</span>
+                    <div>
+                      <div class="p-name">规则共有</div>
+                      <div class="p-layer">面向全体共建者</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+              </div>
+
+              <div class="principle-detail" id="principleDetail">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Why AI FORGE Exists -->
+          <div class="v-panel" id="vpanel-origin">
+            <div class="origin-grid">
+              <button type="button" class="tension-card active" data-tension="0">
+                <span class="t-tag">REALITY 01 // 企业侧</span>
+                <div class="t-problem">有人拥有企业，却不知道如何让 AI 真正创造价值。</div>
+                <div class="t-answer">在这里，把真实业务痛点和脱敏样本摆上桌，拒绝纸上谈兵，直接验证 AI 降本提效的真实解法。</div>
+              </button>
+
+              <button type="button" class="tension-card" data-tension="1">
+                <span class="t-tag">REALITY 02 // 技术侧</span>
+                <div class="t-problem">有人掌握技术，却找不到施展能力的舞台。</div>
+                <div class="t-answer">在这里，直面制造业、电商、外贸与实体商业的真实需求，把硬核本事亮出来，沉淀可验证的实战案例。</div>
+              </button>
+
+              <button type="button" class="tension-card" data-tension="2">
+                <span class="t-tag">REALITY 03 // 学习侧</span>
+                <div class="t-problem">有人渴望改变，却不知道第一步应该走向哪里。</div>
+                <div class="t-answer">在这里，把真好奇留下来，跟着真实课题一起动手做、拿反馈，从零散围观成长为能并肩作战的伙伴。</div>
+              </button>
+            </div>
+
+            <div class="convergence-banner">
+              <div class="conv-left">
+                <div class="conv-kicker">IF THEY MEET // 如果这些人，能够相遇呢？</div>
+                <h3>真问题摆上桌，真本事亮出来，真好奇留下来。</h3>
+              </div>
+              <div class="conv-right">
+                让产业与技术相遇，让经验与创意碰撞，让一个人的想法成为一群人的作品——每个人都贡献自己的 Idea，一起把难题跑通。
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Interactive Cube Anatomy -->
+          <div class="v-panel" id="vpanel-cube">
+            <div class="cube-anatomy">
+              <div class="cube-blueprint-box">
+                <svg class="cube-svg-interactive" viewBox="0 0 240 260.96232" fill="none" aria-label="智造场三面咬合立方体结构图">
+                  <path id="face-left" class="cube-face highlighted" data-face="left"
+                    d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z"
+                    fill="#FFFFFF" fill-rule="evenodd"/>
+                  <path id="face-right" class="cube-face" data-face="right"
+                    d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z"
+                    fill="#FFFFFF" fill-rule="evenodd"/>
+                  <path id="face-top" class="cube-face" data-face="top"
+                    d="M120 0L240 69.28203L204 90.06664L84 20.78461Z"
+                    fill="#FF541B" fill-rule="evenodd"/>
+                </svg>
+                <div class="cube-hint">点击立方体不同立面或右侧卡片 · 查看结构寓意</div>
+              </div>
+
+              <div class="anatomy-cards">
+                <button type="button" class="anatomy-item active" data-face="left">
+                  <div class="anatomy-item-head">
+                    <h4>「智造」底色 · 扎根东莞产业</h4>
+                    <span class="anatomy-chip">左立面 · 企业出题</span>
+                  </div>
+                  <p>承接东莞「世界制造」的实业基因，指向 AI 时代的智能创造与业务真实升级——不空谈概念，从制造业、电商零售、跨境外贸与实体商业的真问题出发。</p>
+                </button>
+
+                <button type="button" class="anatomy-item" data-face="right">
+                  <div class="anatomy-item-head">
+                    <h4>「FORGE 锻造」 · 硬核技术落地</h4>
+                    <span class="anatomy-chip">右立面 · 技术解题</span>
+                  </div>
+                  <p>FORGE 意为锻造坊。技术不只停留在聊天与演示，而是在真实需求与验收标准的锤炼下，打磨成可复用、可验证的方法与实战交付能力。</p>
+                </button>
+
+                <button type="button" class="anatomy-item" data-face="top">
+                  <div class="anatomy-item-head">
+                    <h4>「场」的咬合 · 炉火连接三方共建</h4>
+                    <span class="anatomy-chip">顶梁橙 · 生态协同</span>
+                  </div>
+                  <p>炉火橙顶梁将左右立面紧密咬合，象征企业出题、技术解题与学习者动手造血形成闭环，让跨圈层的人在同一个实战场域里彼此成就。</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Progression Bar -->
+        <div class="page-footer-nav">
+          <button type="button" class="footer-btn" data-go="home">← 返回第 1 页 · 首页</button>
+          <div class="page-progress">PAGE <b>02</b> / 05 · 宗旨与愿景</div>
+          <button type="button" class="footer-btn primary" data-go="roles">下一页：三类角色（对号入座） →</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-toast" id="pageToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      /* ======================================================
+         1. PAGE ROUTING & TOAST
+         ====================================================== */
+      const toastEl = document.getElementById('pageToast');
+      const statusLabel = document.getElementById('statusLabel');
+      let toastTimer = null;
+      let currentPage = 'vision'; // Open directly on Page 2 for immediate review
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      function navigateTo(pageKey) {
+        if (pageKey === 'home' || pageKey === 'vision') {
+          currentPage = pageKey;
+          document.querySelectorAll('.page-view').forEach(el => {
+            el.classList.toggle('active', el.id === `page-${pageKey}`);
+          });
+          document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.go === pageKey);
+          });
+          statusLabel.textContent = pageKey === 'home' ? 'PAGE 01 // HOME' : 'PAGE 02 // VISION';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          if (pageKey === 'home') {
+            startParticleEngine();
+          } else {
+            stopParticleEngine();
+          }
+        } else {
+          const names = { roles: '第 3 页 · 三类角色（对号入座）', mechanisms: '第 4 页 · 共创玩法', join: '第 5 页 · 加入社群' };
+          showToast(`${names[pageKey] || '该页面'} 将在下一步逐页搭建并接通`);
+        }
+      }
+
+      document.querySelectorAll('[data-go]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.go));
+      });
+
+      /* ======================================================
+         2. PAGE 2 INTERACTIVE CONTENT (PRINCIPLES / ORIGIN / CUBE)
+         ====================================================== */
+      const PRINCIPLES_DATA = [
+        {
+          code: 'PRINCIPLE 01 // REAL PROBLEMS',
+          badge: '面向企业层 · 出题人',
+          title: '真题驱动：从真实业务痛点出发',
+          body: '拒绝空谈趋势与纸上谈兵。一切实践都从东莞本地大中小企业与实体店的真实业务痛点、脱敏样本和明确验收标准出发，让 AI 真正服务于降本、提效与增长，而不是停留在 PPT 概念里。',
+          tags: [
+            { k: '核心立场', v: '拒绝空谈焦虑' },
+            { k: '起点标准', v: '真实痛点 + 脱敏样本' },
+            { k: '验收导向', v: '服务降本与提效' }
+          ]
+        },
+        {
+          code: 'PRINCIPLE 02 // REAL DELIVERY',
+          badge: '面向技术层 · 解题人',
+          title: '实干交付：把能力沉淀为可验证资产',
+          body: '不止于分享工具和展示一次性 Demo。打通「需求拆解 — 工具赋能 — 方案落地 — 案例沉淀」全链路，把每一次实战转化为可复用、可验证的方法与白盒经验资产，让真本事看得见。',
+          tags: [
+            { k: '全链路', v: '拆解 → 赋能 → 落地 → 沉淀' },
+            { k: '拒绝水货', v: '不止于Demo展示' },
+            { k: '成果留存', v: '白盒经验与方法复用' }
+          ]
+        },
+        {
+          code: 'PRINCIPLE 03 // LEARN BY BUILDING',
+          badge: '面向学习层 · 学题人',
+          title: '动手造血：从围观者成长为项目伙伴',
+          body: '不做单向灌输的听课群。通过真实脱敏作业、技术与业务双视角点评、迭代打磨与助教成长机制，让大学生、上班族与企业新人带着好奇动手实操，逐步成长为能并肩落地的实战伙伴。',
+          tags: [
+            { k: '拒绝纯听课', v: '真实脱敏任务实操' },
+            { k: '双视角反馈', v: '技术点评 + 业务点评' },
+            { k: '成长路径', v: '围观者 → 实践者 → 伙伴' }
+          ]
+        },
+        {
+          code: 'PRINCIPLE 04 // SHARED GOVERNANCE',
+          badge: '面向全体共建者 · 长期生态',
+          title: '规则共有：有边界、有署名、有回报',
+          body: '生态要长久运转，必须有清晰的边界、规则与资源流动。坚持发起人平等共治、品牌共有、贡献永久署名、权责清晰，让每一位靠谱的共建者都能在「名、人、学、事、利」中获得真实价值。',
+          tags: [
+            { k: '名', v: '身份背书与署名' },
+            { k: '人', v: '跨圈真实人脉' },
+            { k: '学', v: '实战判断力' },
+            { k: '事', v: '组队项目共创' },
+            { k: '利', v: '长期价值回报' }
+          ]
+        }
+      ];
+
+      const principleDetailEl = document.getElementById('principleDetail');
+
+      function renderPrinciple(index) {
+        const item = PRINCIPLES_DATA[index];
+        principleDetailEl.innerHTML = `
+          <div>
+            <div class="detail-top-meta">
+              <span class="detail-badge">${item.badge}</span>
+              <span class="detail-code">${item.code}</span>
+            </div>
+            <h2 class="detail-title">${item.title}</h2>
+            <p class="detail-body">${item.body}</p>
+          </div>
+          <div class="detail-tags">
+            ${item.tags.map(t => `<span class="d-tag"><strong>${t.k}</strong>${t.v}</span>`).join('')}
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.p-selector').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.principle);
+          document.querySelectorAll('.p-selector').forEach(b => b.classList.toggle('active', b === btn));
+          renderPrinciple(idx);
+        });
+      });
+      renderPrinciple(0);
+
+      // Sub-tabs on Page 2
+      document.querySelectorAll('.v-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.vtab;
+          document.querySelectorAll('.v-tab').forEach(t => {
+            const isAct = t === tab;
+            t.classList.toggle('active', isAct);
+            t.setAttribute('aria-selected', String(isAct));
+          });
+          document.querySelectorAll('.v-panel').forEach(p => {
+            p.classList.toggle('active', p.id === `vpanel-${target}`);
+          });
+        });
+      });
+
+      // Tension cards highlight toggle
+      document.querySelectorAll('.tension-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.tension-card').forEach(c => c.classList.toggle('active', c === card));
+        });
+      });
+
+      // Interactive Cube Anatomy faces
+      function setCubeFace(faceKey) {
+        document.querySelectorAll('.anatomy-item').forEach(item => {
+          item.classList.toggle('active', item.dataset.face === faceKey);
+        });
+        document.querySelectorAll('.cube-face').forEach(path => {
+          const isMatch = path.dataset.face === faceKey;
+          path.classList.toggle('highlighted', isMatch);
+          path.classList.toggle('dimmed', !isMatch);
+        });
+      }
+
+      document.querySelectorAll('.anatomy-item, .cube-face').forEach(el => {
+        el.addEventListener('click', () => setCubeFace(el.dataset.face));
+      });
+      setCubeFace('left');
+
+      /* ======================================================
+         3. PAGE 1 ENGINE: FINE-GRAIN MICRO-PARTICLES + TECH BACKDROP
+         ====================================================== */
+      const stage = document.getElementById('heroStage');
+      const bgCanvas = document.getElementById('bgTechCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const pCanvas = document.getElementById('particleCanvas');
+      const ctx = pCanvas.getContext('2d');
+      const coordReadout = document.getElementById('coordReadout');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let particles = [];
+      let techNodes = [];
+      let rafId = null;
+      let currentMode = 'combo';
+      let lastTime = 0;
+      let tick = 0;
+      let isEngineRunning = false;
+
+      const BRUSH_PRESETS = [
+        { label: '超细', radius: 38, maxSpeedBonus: 10, radialForce: 15, swipeFactor: 0.78, curl: 0.28, springMin: 0.015, springMax: 0.028, frictionMin: 0.91, frictionMax: 0.945, trailAlpha: 0.36, graceFrames: 18 },
+        { label: '精准', radius: 58, maxSpeedBonus: 14, radialForce: 18, swipeFactor: 0.85, curl: 0.32, springMin: 0.013, springMax: 0.026, frictionMin: 0.915, frictionMax: 0.95, trailAlpha: 0.32, graceFrames: 22 },
+        { label: '适中', radius: 90, maxSpeedBonus: 20, radialForce: 21, swipeFactor: 0.92, curl: 0.35, springMin: 0.011, springMax: 0.023, frictionMin: 0.92, frictionMax: 0.955, trailAlpha: 0.28, graceFrames: 26 }
+      ];
+      let brushIndex = 1;
+
+      const PATH_D = new Path2D('M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z');
+      const PATH_G = new Path2D('M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z');
+      const PATH_TOP = new Path2D('M120 0L240 69.28203L204 90.06664L84 20.78461Z');
+
+      const pointer = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, vx: 0, vy: 0, active: false, justEntered: true };
+      const shockwaves = [];
+
+      function buildTechNodes() {
+        const count = Math.min(34, Math.max(16, Math.floor((width * height) / 36000)));
+        techNodes = [];
+        for (let i = 0; i < count; i++) {
+          techNodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.24,
+            vy: (Math.random() - 0.5) * 0.24,
+            r: 1 + Math.random() * 1.2,
+            orange: Math.random() < 0.26
+          });
+        }
+      }
+
+      function sampleCanvasRegion(drawFn, step, isText) {
+        const off = document.createElement('canvas');
+        off.width = width;
+        off.height = height;
+        const octx = off.getContext('2d');
+        octx.clearRect(0, 0, width, height);
+        drawFn(octx);
+        const imgData = octx.getImageData(0, 0, width, height).data;
+        const pts = [];
+        for (let y = 0; y < height; y += step) {
+          for (let x = 0; x < width; x += step) {
+            const idx = (y * width + x) * 4;
+            if (imgData[idx + 3] > 135) {
+              const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+              pts.push({ x, y, isOrange: r > 200 && g < 140 && b < 90, isText });
+            }
+          }
+        }
+        return pts;
+      }
+
+      function sampleTargets(mode) {
+        const minSide = Math.min(width, height);
+        let targets = [];
+        if (mode === 'combo') {
+          const cubeScale = Math.max(0.42, Math.min(minSide / 540, 0.96));
+          const cubeW = 240 * cubeScale, cubeH = 261 * cubeScale;
+          const cx = (width - cubeW) / 2, cy = height * 0.37 - cubeH * 0.54;
+          const cubePts = sampleCanvasRegion((octx) => {
+            octx.save(); octx.translate(cx, cy); octx.scale(cubeScale, cubeScale);
+            octx.fillStyle = '#FFFFFF'; octx.fill(PATH_D, 'evenodd'); octx.fill(PATH_G, 'evenodd');
+            octx.fillStyle = '#FF541B'; octx.fill(PATH_TOP, 'evenodd'); octx.restore();
+          }, 3, false);
+          const textPts = sampleCanvasRegion((octx) => {
+            const fontSize = Math.max(24, Math.min(width * 0.048, 50));
+            octx.font = `700 ${fontSize}px Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+            octx.textAlign = 'center'; octx.textBaseline = 'middle';
+            octx.fillStyle = '#FFFFFF';
+            octx.fillText('AI FORGE | 智造场', width / 2, cy + cubeH + Math.max(44, fontSize * 1.12));
+          }, 2, true);
+          targets = cubePts.concat(textPts);
+        } else if (mode === 'logo') {
+          const cubeScale = Math.max(0.64, Math.min(minSide / 380, 1.35));
+          const cubeW = 240 * cubeScale, cubeH = 261 * cubeScale;
+          const cx = (width - cubeW) / 2, cy = height * 0.44 - cubeH * 0.5;
+          targets = sampleCanvasRegion((octx) => {
+            octx.save(); octx.translate(cx, cy); octx.scale(cubeScale, cubeScale);
+            octx.fillStyle = '#FFFFFF'; octx.fill(PATH_D, 'evenodd'); octx.fill(PATH_G, 'evenodd');
+            octx.fillStyle = '#FF541B'; octx.fill(PATH_TOP, 'evenodd'); octx.restore();
+          }, 3, false);
+        } else {
+          targets = sampleCanvasRegion((octx) => {
+            const f1 = Math.max(28, Math.min(width * 0.062, 66));
+            octx.textAlign = 'center'; octx.textBaseline = 'middle';
+            octx.font = `800 ${f1}px Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+            octx.fillStyle = '#FFFFFF'; octx.fillText('让真问题，', width / 2, height * 0.39);
+            octx.fillStyle = '#FF541B'; octx.fillText('遇见真解法。', width / 2, height * 0.39 + f1 * 1.38);
+          }, width < 760 ? 2 : 3, true);
+        }
+        if (targets.length > 9500) {
+          const keepRatio = 9500 / targets.length;
+          return targets.filter((t) => t.isText || Math.random() < keepRatio);
+        }
+        return targets;
+      }
+
+      function applyTargets(targets, explodeStart) {
+        const nextParticles = [];
+        const existingCount = particles.length;
+        const cfg = BRUSH_PRESETS[brushIndex];
+        for (let i = 0; i < targets.length; i++) {
+          const t = targets[i];
+          const randMass = 0.68 + Math.random() * 0.88;
+          const randT = Math.random();
+          const springBase = cfg.springMin + randT * (cfg.springMax - cfg.springMin);
+          const frictionBase = cfg.frictionMin + (1 - randT) * (cfg.frictionMax - cfg.frictionMin);
+          const baseSize = t.isText ? 1.45 : (t.isOrange ? 1.9 : 1.75);
+          if (!explodeStart && existingCount > 0) {
+            const prev = particles[i % existingCount];
+            nextParticles.push({
+              x: prev.x, y: prev.y, vx: prev.vx * 0.6 + (Math.random() - 0.5) * 1.8, vy: prev.vy * 0.6 + (Math.random() - 0.5) * 1.8,
+              ox: t.x, oy: t.y, isOrange: t.isOrange, isText: t.isText, mass: randMass, springNorm: randT,
+              spring: springBase, friction: frictionBase, size: baseSize, phase: Math.random() * Math.PI * 2,
+              grace: 4 + Math.floor(Math.random() * 8), spin: Math.random() < 0.5 ? -1 : 1
+            });
+          } else {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 70 + Math.random() * Math.min(width, height) * 0.34;
+            nextParticles.push({
+              x: t.x + Math.cos(angle) * dist, y: t.y + Math.sin(angle) * dist,
+              vx: (Math.random() - 0.5) * 3.2, vy: (Math.random() - 0.5) * 3.2,
+              ox: t.x, oy: t.y, isOrange: t.isOrange, isText: t.isText, mass: randMass, springNorm: randT,
+              spring: springBase, friction: frictionBase, size: baseSize, phase: Math.random() * Math.PI * 2,
+              grace: 0, spin: Math.random() < 0.5 ? -1 : 1
+            });
+          }
+        }
+        particles = nextParticles;
+      }
+
+      function updateParticlePhysicsParams() {
+        const cfg = BRUSH_PRESETS[brushIndex];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.spring = cfg.springMin + p.springNorm * (cfg.springMax - cfg.springMin);
+          p.friction = cfg.frictionMin + (1 - p.springNorm) * (cfg.frictionMax - cfg.frictionMin);
+        }
+      }
+
+      function triggerBurst(cx, cy, strength) {
+        const cfg = BRUSH_PRESETS[brushIndex];
+        const radius = Math.max(115, cfg.radius * 2.2);
+        shockwaves.push({ x: cx, y: cy, r: 8, maxR: radius * 0.9, alpha: 0.55 });
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx = p.x - cx, dy = p.y - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (dist < radius) {
+            const ratio = 1 - dist / radius;
+            const force = (0.3 + ratio * 0.9) * strength / p.mass;
+            const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.55;
+            p.vx += Math.cos(angle) * force;
+            p.vy += Math.sin(angle) * force;
+            p.grace = Math.max(p.grace, Math.floor(cfg.graceFrames * (0.65 + Math.random() * 0.75)));
+          }
+        }
+      }
+
+      function resizeCanvas() {
+        if (currentPage !== 'home') return;
+        const rect = stage.getBoundingClientRect();
+        width = Math.max(320, Math.floor(rect.width));
+        height = Math.max(520, Math.floor(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        bgCanvas.width = width * dpr; bgCanvas.height = height * dpr;
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pCanvas.width = width * dpr; pCanvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        buildTechNodes();
+        applyTargets(sampleTargets(currentMode), particles.length === 0);
+      }
+
+      function distToSegmentSq(px, py, ax, ay, bx, by) {
+        const abx = bx - ax, aby = by - ay, abLenSq = abx * abx + aby * aby;
+        if (abLenSq < 0.0001) {
+          const dx = px - ax, dy = py - ay;
+          return { dSq: dx * dx + dy * dy, cx: ax, cy: ay };
+        }
+        let t = ((px - ax) * abx + (py - ay) * aby) / abLenSq;
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        const cx = ax + abx * t, cy = ay + aby * t;
+        const dx = px - cx, dy = py - cy;
+        return { dSq: dx * dx + dy * dy, cx, cy };
+      }
+
+      function renderTechBackdrop(t, dt) {
+        bgCtx.clearRect(0, 0, width, height);
+        const cx = width * 0.5, cy = height * 0.42;
+        const baseR = Math.min(width, height) * 0.34;
+
+        if (pointer.active) {
+          const spot = bgCtx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
+          spot.addColorStop(0, 'rgba(255, 84, 27, 0.09)');
+          spot.addColorStop(0.45, 'rgba(255, 255, 255, 0.025)');
+          spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          bgCtx.fillStyle = spot;
+          bgCtx.fillRect(pointer.x - 240, pointer.y - 240, 480, 480);
+
+          const step = 56;
+          const startX = Math.floor((pointer.x - 180) / step) * step, endX = pointer.x + 180;
+          const startY = Math.floor((pointer.y - 180) / step) * step, endY = pointer.y + 180;
+          bgCtx.lineWidth = 1;
+          for (let gx = startX; gx <= endX; gx += step) {
+            for (let gy = startY; gy <= endY; gy += step) {
+              const d = Math.hypot(gx - pointer.x, gy - pointer.y);
+              if (d < 175) {
+                bgCtx.strokeStyle = `rgba(255, 84, 27, ${(1 - d / 175) * 0.35})`;
+                bgCtx.beginPath();
+                bgCtx.moveTo(gx - 3.5, gy); bgCtx.lineTo(gx + 3.5, gy);
+                bgCtx.moveTo(gx, gy - 3.5); bgCtx.lineTo(gx, gy + 3.5);
+                bgCtx.stroke();
+              }
+            }
+          }
+        }
+
+        bgCtx.save();
+        bgCtx.translate(cx, cy);
+        bgCtx.save();
+        bgCtx.rotate(t * 0.09);
+        bgCtx.beginPath(); bgCtx.setLineDash([4, 14]);
+        bgCtx.arc(0, 0, baseR * 1.18, 0, Math.PI * 2);
+        bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.065)'; bgCtx.lineWidth = 1; bgCtx.stroke();
+        bgCtx.setLineDash([]); bgCtx.restore();
+
+        bgCtx.save();
+        bgCtx.rotate(-t * 0.14);
+        bgCtx.strokeStyle = 'rgba(255, 84, 27, 0.24)'; bgCtx.lineWidth = 1.2;
+        for (let k = 0; k < 3; k++) {
+          const a = k * (Math.PI * 2 / 3);
+          bgCtx.beginPath(); bgCtx.arc(0, 0, baseR * 0.96, a, a + 0.38); bgCtx.stroke();
+        }
+        bgCtx.restore();
+        bgCtx.restore();
+
+        const maxLinkDist = 135;
+        for (let i = 0; i < techNodes.length; i++) {
+          const n = techNodes[i];
+          n.x += n.vx * dt; n.y += n.vy * dt;
+          if (n.x < 20 || n.x > width - 20) n.vx *= -1;
+          if (n.y < 20 || n.y > height - 20) n.vy *= -1;
+          for (let j = i + 1; j < techNodes.length; j++) {
+            const m = techNodes[j];
+            const dx = n.x - m.x, dy = n.y - m.y, dSq = dx * dx + dy * dy;
+            if (dSq < maxLinkDist * maxLinkDist) {
+              const a = (1 - Math.sqrt(dSq) / maxLinkDist) * 0.085;
+              bgCtx.strokeStyle = (n.orange || m.orange) ? `rgba(255, 84, 27, ${a * 1.25})` : `rgba(255, 255, 255, ${a})`;
+              bgCtx.lineWidth = 0.8;
+              bgCtx.beginPath(); bgCtx.moveTo(n.x, n.y); bgCtx.lineTo(m.x, m.y); bgCtx.stroke();
+            }
+          }
+          bgCtx.fillStyle = n.orange ? 'rgba(255, 84, 27, 0.42)' : 'rgba(255, 255, 255, 0.24)';
+          bgCtx.beginPath(); bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2); bgCtx.fill();
+        }
+
+        for (let s = shockwaves.length - 1; s >= 0; s--) {
+          const sw = shockwaves[s];
+          sw.r += (sw.maxR - sw.r) * 0.16 * dt + 4 * dt;
+          sw.alpha *= Math.pow(0.87, dt);
+          bgCtx.beginPath(); bgCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          bgCtx.strokeStyle = `rgba(255, 84, 27, ${sw.alpha})`; bgCtx.lineWidth = 1.4; bgCtx.stroke();
+          if (sw.alpha < 0.015) shockwaves.splice(s, 1);
+        }
+      }
+
+      function animate(now) {
+        if (!isEngineRunning) return;
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 16.6667, 2.0);
+        lastTime = now;
+        tick += 0.015 * dt;
+
+        const cfg = BRUSH_PRESETS[brushIndex];
+        renderTechBackdrop(tick, dt);
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = `rgba(0, 0, 0, ${cfg.trailAlpha})`;
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over';
+
+        const pvx = pointer.active ? pointer.vx : 0;
+        const pvy = pointer.active ? pointer.vy : 0;
+        const pointerSpeed = Math.sqrt(pvx * pvx + pvy * pvy);
+        const effRadius = cfg.radius + Math.min(pointerSpeed * 0.3, cfg.maxSpeedBonus);
+        const rSq = effRadius * effRadius;
+
+        ctx.fillStyle = '#F4F3EE';
+        const orangeQueue = [];
+        const emberQueue = [];
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const jitter = p.isText ? 0.12 : 0.25;
+          const targetX = p.ox + Math.cos(tick + p.phase) * jitter;
+          const targetY = p.oy + Math.sin(tick * 1.1 + p.phase) * jitter;
+
+          if (pointer.active) {
+            const hit = distToSegmentSq(p.x, p.y, pointer.prevX, pointer.prevY, pointer.x, pointer.y);
+            if (hit.dSq < rSq && hit.dSq > 0.0001) {
+              const dist = Math.sqrt(hit.dSq);
+              const ratio = 1 - dist / effRadius;
+              const smooth = ratio * (1.2 - 0.2 * ratio);
+              const nx = (p.x - hit.cx) / dist, ny = (p.y - hit.cy) / dist;
+              const blast = (smooth * cfg.radialForce) / p.mass;
+              const curlX = -ny * p.spin * smooth * cfg.radialForce * cfg.curl / p.mass;
+              const curlY = nx * p.spin * smooth * cfg.radialForce * cfg.curl / p.mass;
+              const momentum = (smooth * cfg.swipeFactor) / p.mass;
+
+              p.vx += (nx * blast + curlX + pvx * momentum) * dt;
+              p.vy += (ny * blast + curlY + pvy * momentum) * dt;
+              const newGrace = Math.floor(cfg.graceFrames * smooth * (0.65 + Math.random() * 0.55));
+              if (newGrace > p.grace) p.grace = newGrace;
+            }
+          }
+
+          let springMult = 1.0;
+          if (p.grace > 0) { p.grace -= dt; springMult = 0.08; }
+          p.vx += (targetX - p.x) * p.spring * springMult * dt;
+          p.vy += (targetY - p.y) * p.spring * springMult * dt;
+
+          const damp = Math.pow(p.friction, dt);
+          p.vx *= damp; p.vy *= damp;
+
+          const speedSq = p.vx * p.vx + p.vy * p.vy;
+          if (speedSq > 2025) {
+            const s = 45 / Math.sqrt(speedSq);
+            p.vx *= s; p.vy *= s;
+          }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+
+          if (p.isOrange) orangeQueue.push(p);
+          else if (speedSq > 85) emberQueue.push(p);
+          else ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        }
+
+        ctx.fillStyle = '#FF541B';
+        for (let i = 0; i < orangeQueue.length; i++) {
+          const p = orangeQueue[i];
+          ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        }
+
+        ctx.fillStyle = '#FF8A5B';
+        for (let i = 0; i < emberQueue.length; i++) {
+          const p = emberQueue[i];
+          const sz = p.size * 1.15;
+          ctx.fillRect(p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+        }
+
+        if (pointer.active) {
+          bgCtx.beginPath(); bgCtx.arc(pointer.x, pointer.y, 3, 0, Math.PI * 2);
+          bgCtx.fillStyle = '#FF541B'; bgCtx.fill();
+          bgCtx.beginPath(); bgCtx.arc(pointer.x, pointer.y, effRadius * 0.42, 0, Math.PI * 2);
+          bgCtx.strokeStyle = 'rgba(255, 84, 27, 0.34)'; bgCtx.lineWidth = 1; bgCtx.stroke();
+        }
+
+        pointer.prevX = pointer.x; pointer.prevY = pointer.y;
+        pointer.vx *= Math.pow(0.74, dt); pointer.vy *= Math.pow(0.74, dt);
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function startParticleEngine() {
+        if (isEngineRunning) return;
+        isEngineRunning = true;
+        resizeCanvas();
+        lastTime = 0;
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function stopParticleEngine() {
+        isEngineRunning = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = pCanvas.getBoundingClientRect();
+        const nx = clientX - rect.left, ny = clientY - rect.top;
+        if (pointer.justEntered || !pointer.active) {
+          pointer.x = nx; pointer.y = ny; pointer.prevX = nx; pointer.prevY = ny;
+          pointer.vx = 0; pointer.vy = 0; pointer.justEntered = false;
+        } else {
+          pointer.vx = Math.max(-55, Math.min(55, (nx - pointer.x) * 1.1));
+          pointer.vy = Math.max(-55, Math.min(55, (ny - pointer.y) * 1.1));
+          pointer.x = nx; pointer.y = ny;
+        }
+        pointer.active = true;
+        coordReadout.innerHTML = `CURSOR // <b>${String(Math.round(nx)).padStart(4, '0')} , ${String(Math.round(ny)).padStart(4, '0')}</b>`;
+      }
+
+      pCanvas.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+      pCanvas.addEventListener('mouseleave', () => {
+        pointer.active = false; pointer.justEntered = true;
+        coordReadout.innerHTML = 'CURSOR // <b>--- , ---</b>';
+      });
+      pCanvas.addEventListener('click', (e) => {
+        const rect = pCanvas.getBoundingClientRect();
+        triggerBurst(e.clientX - rect.left, e.clientY - rect.top, 26);
+      });
+      pCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0]; pointer.justEntered = true; updatePointer(t.clientX, t.clientY);
+          const rect = pCanvas.getBoundingClientRect();
+          triggerBurst(t.clientX - rect.left, t.clientY - rect.top, 22);
+        }
+      }, { passive: true });
+      pCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      pCanvas.addEventListener('touchend', () => { pointer.active = false; pointer.justEntered = true; });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+          applyTargets(sampleTargets(currentMode), false);
+        });
+      });
+
+      const brushBtn = document.getElementById('brushBtn');
+      brushBtn.addEventListener('click', () => {
+        brushIndex = (brushIndex + 1) % BRUSH_PRESETS.length;
+        brushBtn.textContent = `划过：${BRUSH_PRESETS[brushIndex].label}`;
+        updateParticlePhysicsParams();
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 120);
+      });
+    })();
+  </script>
+</body>
+</html>
