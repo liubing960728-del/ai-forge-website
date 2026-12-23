@@ -1,0 +1,4780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI FORGE｜智造场 — 东莞 AI 实战共创社群</title>
+  <style>
+    :root {
+      --bg-deep: #090A09;
+      --black: #111211;
+      --panel: rgba(18, 19, 18, 0.78);
+      --panel-solid: #141514;
+      --orange: #FF541B;
+      --orange-soft: rgba(255, 84, 27, 0.16);
+      --orange-border: rgba(255, 84, 27, 0.52);
+      --paper: #F3F2ED;
+      --white: #FFFFFF;
+      --muted: #9A9A93;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'SFMono-Regular', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background: var(--bg-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Persistent Tech Shell Background */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 68% 54% at 50% 24%, rgba(255, 84, 27, 0.08) 0%, rgba(255, 84, 27, 0.02) 40%, transparent 72%),
+        radial-gradient(circle at 50% 45%, #151716 0%, #0C0D0C 54%, #070807 100%);
+    }
+
+    .global-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 44%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 68%, transparent 100%);
+    }
+
+    .hud-frame {
+      position: fixed;
+      inset: 14px;
+      z-index: 3;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      border-radius: 12px;
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(255, 255, 255, 0.26);
+      border-style: solid;
+    }
+    .corner.tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .corner.tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .corner.bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
+    /* Fixed Global Header */
+    .site-header {
+      position: fixed;
+      top: 24px;
+      left: 30px;
+      right: 30px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+      transition: border-color 0.2s ease;
+    }
+
+    .brand-lockup:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .brand-lockup svg {
+      width: 20px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-weight: 500;
+      margin: 0 5px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      pointer-events: auto;
+    }
+
+    .nav-item {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.64);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-item.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      box-shadow: inset 0 0 0 1px var(--orange-border);
+    }
+
+    .header-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.78);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      pointer-events: auto;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    /* Page Switching */
+    .page-view {
+      display: none;
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageFadeIn 0.35s ease;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======================================================
+       PAGE 1: HOME (TECH PARTICLE HERO)
+       ====================================================== */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .perspective-floor {
+      position: absolute;
+      left: -25%;
+      right: -25%;
+      bottom: -14%;
+      height: 46%;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 84, 27, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 64px 42px;
+      transform: perspective(560px) rotateX(68deg);
+      transform-origin: center top;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 0.15) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 0.15) 100%);
+      opacity: 0.55;
+    }
+
+    #bgTechCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 84, 27, 0.18) 28%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 84, 27, 0.18) 72%, transparent 100%);
+      box-shadow: 0 0 18px rgba(255, 84, 27, 0.22);
+      opacity: 0;
+      animation: scanSweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes scanSweep {
+      0%   { top: -4%; opacity: 0; }
+      10%  { opacity: 0.7; }
+      82%  { opacity: 0.45; }
+      100% { top: 104%; opacity: 0; }
+    }
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      display: block;
+      cursor: none;
+    }
+
+    .hero-tagline {
+      position: absolute;
+      left: 50%;
+      bottom: 132px;
+      transform: translateX(-50%);
+      z-index: 8;
+      text-align: center;
+      pointer-events: none;
+      width: max-content;
+      max-width: 90vw;
+    }
+
+    .tagline-main {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: rgba(243, 242, 237, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .tagline-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: rgba(154, 154, 147, 0.72);
+    }
+
+    .tagline-sub strong {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 28px;
+      left: 32px;
+      right: 32px;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .telemetry-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(154, 154, 147, 0.78);
+    }
+
+    .telemetry-left span b {
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 600;
+    }
+
+    .center-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .enter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      background: rgba(20, 21, 20, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    .enter-btn:hover {
+      border-color: var(--orange);
+      background: rgba(255, 84, 27, 0.16);
+      box-shadow: 0 0 24px rgba(255, 84, 27, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .enter-btn .arrow {
+      color: var(--orange);
+      font-size: 14px;
+      display: inline-block;
+      animation: floatRight 1.7s ease-in-out infinite;
+    }
+
+    @keyframes floatRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(3px); }
+    }
+
+    .micro-controls {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      pointer-events: auto;
+    }
+
+    .mini-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      background: rgba(14, 15, 14, 0.68);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .mini-pill:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .mini-pill.active {
+      color: var(--white);
+      border-color: rgba(255, 84, 27, 0.75);
+      background: rgba(255, 84, 27, 0.2);
+    }
+
+    /* ======================================================
+       PAGE 2: MISSION & VISION (宗旨与愿景)
+       ====================================================== */
+    .vision-page {
+      min-height: 100vh;
+      padding: 96px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .vision-hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .page-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .page-kicker::before {
+      content: '';
+      width: 18px;
+      height: 1.5px;
+      background: var(--orange);
+    }
+
+    .vision-headline {
+      font-size: clamp(28px, 3.8vw, 44px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .vision-headline .accent {
+      color: var(--orange);
+    }
+
+    .vision-subline {
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: rgba(243, 242, 237, 0.84);
+      letter-spacing: 0.02em;
+    }
+
+    /* Floating Interactive Cube Logo replacing top-right paragraph */
+    .vision-logo-dock {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 148px;
+      padding-right: 12px;
+    }
+
+    .floating-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .floating-logo-stage {
+      position: relative;
+      width: 162px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: cubeFloat 4.6s ease-in-out infinite;
+    }
+
+    .floating-logo-stage::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 84, 27, 0.22) 0%, rgba(255, 84, 27, 0.04) 55%, transparent 75%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    @keyframes cubeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    .floating-cube-svg {
+      position: relative;
+      z-index: 2;
+      width: 146px;
+      height: 159px;
+      overflow: visible;
+    }
+
+    .hero-cube-face {
+      cursor: pointer;
+      transition: opacity 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hero-cube-face.dimmed {
+      opacity: 0.26;
+    }
+
+    .hero-cube-face.highlighted {
+      filter: drop-shadow(0 0 14px rgba(255, 84, 27, 0.72));
+      transform: scale(1.035);
+    }
+
+    .floating-logo-hint {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floating-logo-hint .dot-mini {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px var(--orange);
+    }
+
+    /* Dynamic Popover Tag beside the Floating Cube */
+    .cube-popover {
+      position: absolute;
+      right: calc(100% + 18px);
+      top: 50%;
+      transform: translateY(-50%) translateX(8px);
+      width: 280px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(15, 16, 15, 0.95);
+      border: 1px solid var(--orange-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 84, 27, 0.14);
+      backdrop-filter: blur(14px);
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .cube-popover.visible {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .cube-popover::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      background: rgba(15, 16, 15, 0.95);
+      border-top: 1px solid var(--orange-border);
+      border-right: 1px solid var(--orange-border);
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .pop-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.15);
+      margin-bottom: 7px;
+    }
+
+    .pop-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+
+    .pop-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(243, 242, 237, 0.84);
+    }
+
+    /* Interactive Section Tabs */
+    .vision-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .v-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.65);
+      background: rgba(18, 19, 18, 0.72);
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+    }
+
+    .v-tab .num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .v-tab:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .v-tab.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      box-shadow: 0 0 20px rgba(255, 84, 27, 0.14);
+    }
+
+    .v-tab.active .num {
+      color: var(--orange);
+    }
+
+    /* Interactive Stage Panels */
+    .v-panel {
+      display: none;
+      min-height: 330px;
+    }
+
+    .v-panel.active {
+      display: block;
+      animation: panelSlide 0.28s ease;
+    }
+
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TAB 1: Four Core Principles Interactive Split */
+    .principles-split {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .principle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .p-selector {
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .p-selector:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateX(2px);
+    }
+
+    .p-selector.active {
+      background: linear-gradient(135deg, rgba(255, 84, 27, 0.16) 0%, rgba(18, 19, 18, 0.9) 100%);
+      border-color: var(--orange-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .p-selector-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .p-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .p-selector.active .p-idx {
+      color: var(--white);
+      background: var(--orange);
+    }
+
+    .p-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .p-layer {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .p-arrow {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .p-selector.active .p-arrow {
+      color: var(--orange);
+      transform: translateX(3px);
+    }
+
+    .principle-detail {
+      position: relative;
+      padding: 28px 32px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(24, 26, 25, 0.92) 0%, rgba(13, 14, 13, 0.96) 100%);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .principle-detail::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 84, 27, 0.15) 60%, transparent 100%);
+    }
+
+    .detail-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .detail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+      background: rgba(255, 84, 27, 0.12);
+      border: 1px solid rgba(255, 84, 27, 0.35);
+    }
+
+    .detail-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .detail-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .detail-body {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: rgba(243, 242, 237, 0.88);
+      margin-bottom: 22px;
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .d-tag {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--paper);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .d-tag strong {
+      color: var(--orange);
+      margin-right: 4px;
+    }
+
+    /* TAB 2: Origin & Three Tensions Convergence */
+    .origin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .tension-card {
+      text-align: left;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .tension-card:hover,
+    .tension-card.active {
+      border-color: var(--orange-border);
+      background: linear-gradient(180deg, rgba(255, 84, 27, 0.12) 0%, rgba(16, 17, 16, 0.92) 100%);
+      transform: translateY(-2px);
+    }
+
+    .t-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .t-problem {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .t-answer {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .tension-card.active .t-answer {
+      color: rgba(243, 242, 237, 0.9);
+    }
+
+    .convergence-banner {
+      padding: 20px 26px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(255, 84, 27, 0.14) 0%, rgba(20, 21, 20, 0.9) 55%, rgba(20, 21, 20, 0.95) 100%);
+      border: 1px solid var(--orange-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .conv-left .conv-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 5px;
+    }
+
+    .conv-left h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .conv-right {
+      font-size: 13.5px;
+      color: rgba(243, 242, 237, 0.82);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    /* TAB 3: Interactive Cube Anatomy & Brand Meaning */
+    .cube-anatomy,
+      .role-selector-grid,
+      .role-workbench,
+      .manifesto-columns,
+      .tb-grid,
+      .tb-modal-specs,
+      .join-grid,
+      .join-steps {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .cube-blueprint-box {
+      position: relative;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 84, 27, 0.11) 0%, rgba(14, 15, 14, 0.94) 68%);
+      border: 1px solid var(--line-strong);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .cube-svg-interactive {
+      width: 170px;
+      height: 185px;
+      overflow: visible;
+    }
+
+    .cube-face {
+      cursor: pointer;
+      transition: opacity 0.22s ease, filter 0.22s ease, transform 0.22s ease;
+      transform-origin: center;
+    }
+
+    .cube-face.dimmed {
+      opacity: 0.24;
+    }
+
+    .cube-face.highlighted {
+      filter: drop-shadow(0 0 14px rgba(255, 84, 27, 0.65));
+    }
+
+    .cube-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .anatomy-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .anatomy-item {
+      text-align: left;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+    }
+
+    .anatomy-item:hover,
+    .anatomy-item.active {
+      border-color: var(--orange-border);
+      background: rgba(255, 84, 27, 0.1);
+    }
+
+    .anatomy-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .anatomy-item h4 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .anatomy-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--orange);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.14);
+    }
+
+    .anatomy-item p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(243, 242, 237, 0.8);
+    }
+
+    
+    
+    /* TAB 3: Full Manifesto Editorial Panel */
+    .manifesto-card {
+      position: relative;
+      padding: 30px 36px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(22, 24, 23, 0.94) 0%, rgba(12, 13, 12, 0.97) 100%);
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+    }
+
+    .manifesto-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 84, 27, 0.2) 55%, transparent 100%);
+    }
+
+    .manifesto-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .manifesto-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+    }
+
+    .manifesto-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .manifesto-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 40px;
+      align-items: start;
+    }
+
+    .manifesto-col p {
+      font-size: 14.5px;
+      line-height: 1.92;
+      color: rgba(243, 242, 237, 0.86);
+      margin-bottom: 14px;
+    }
+
+    .manifesto-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    .manifesto-highlight {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .manifesto-signoff {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .manifesto-signoff-main {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.03em;
+    }
+
+    .manifesto-signoff-main span {
+      color: var(--orange);
+    }
+
+    .manifesto-signoff-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    
+    /* TAB 3: Obsidian-Style Interactive Ecosystem Graph (03 AI FORGE 生态圈) */
+    .eco-graph-stage {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 84, 27, 0.065) 0%, rgba(12, 13, 12, 0.35) 58%, rgba(9, 10, 9, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #ecoGraphCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #ecoGraphCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .eco-toolbar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .eco-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .eco-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      background: rgba(14, 15, 14, 0.76);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      transition: all 0.18s ease;
+    }
+
+    .eco-filter-btn:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .eco-filter-btn.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+    }
+
+    .eco-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .eco-hint-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(14, 15, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+    }
+
+    /* Floating Obsidian-style Node Bio Popover (follows hovered/selected node) */
+    .eco-node-card {
+      position: absolute;
+      z-index: 12;
+      width: 268px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(14, 15, 14, 0.94);
+      border: 1px solid var(--orange-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 20px rgba(255, 84, 27, 0.14);
+      backdrop-filter: blur(14px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0) scale(0.97);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .eco-node-card.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .eco-card-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .eco-card-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid var(--orange-border);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .eco-card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .eco-card-head-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .eco-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .eco-card-group {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--orange);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.15);
+    }
+
+    .eco-card-slot {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .eco-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+
+    .eco-card-bio {
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: rgba(243, 242, 237, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .eco-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .eco-card-link-tag {
+      font-size: 11px;
+      color: rgba(243, 242, 237, 0.74);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    /* ======================================================
+       PAGE 3: THREE ROLES (三类角色 · 对号入座)
+       ====================================================== */
+    .roles-page {
+      min-height: 100vh;
+      padding: 96px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .roles-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .roles-headline {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .roles-headline .accent {
+      color: var(--orange);
+    }
+
+    .roles-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    /* 3 Interactive Role Selector Cards */
+    .role-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .role-card-btn {
+      position: relative;
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      transition: all 0.22s ease;
+      overflow: hidden;
+    }
+
+    .role-card-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      transition: background 0.22s ease;
+    }
+
+    .role-card-btn:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .role-card-btn.active {
+      background: linear-gradient(155deg, rgba(255, 84, 27, 0.16) 0%, rgba(16, 17, 16, 0.94) 100%);
+      border-color: var(--orange-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .role-card-btn.active::before {
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 84, 27, 0.2) 100%);
+    }
+
+    .role-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .role-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .role-card-btn.active .role-num {
+      color: var(--orange);
+    }
+
+    .role-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(243, 242, 237, 0.78);
+    }
+
+    .role-card-btn.active .role-badge {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .role-card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+
+    .role-card-who {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .role-card-btn.active .role-card-who {
+      color: rgba(243, 242, 237, 0.82);
+    }
+
+    /* Dynamic Role Workbench Panel */
+    .role-workbench {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: stretch;
+      animation: panelSlide 0.28s ease;
+    }
+
+    .role-panel-box {
+      padding: 24px 26px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(22, 24, 23, 0.92) 0%, rgba(12, 13, 12, 0.96) 100%);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .rw-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .rw-pain {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--white);
+      padding-left: 14px;
+      border-left: 2.5px solid var(--orange);
+      margin-bottom: 18px;
+    }
+
+    .rw-steps-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .rw-step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rw-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .rw-step-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange);
+      background: rgba(255, 84, 27, 0.14);
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .rw-step-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(243, 242, 237, 0.88);
+    }
+
+    .rw-step-text strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .rw-example-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 84, 27, 0.06);
+      border: 1px dashed rgba(255, 84, 27, 0.32);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(243, 242, 237, 0.82);
+    }
+
+    .rw-example-box span {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-right: 6px;
+    }
+
+    /* Right Column: Gains + Ecosystem Loop */
+    .gain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .gain-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid var(--line);
+    }
+
+    .gain-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .gain-head h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .gain-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--orange);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.14);
+    }
+
+    .gain-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(243, 242, 237, 0.78);
+    }
+
+    /* Ecosystem Flow Highlight */
+    .eco-loop {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(10, 11, 10, 0.85);
+      border: 1px solid var(--line);
+    }
+
+    .eco-loop-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .eco-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .eco-node {
+      flex: 1;
+      min-width: 82px;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+    }
+
+    .eco-node.current {
+      color: var(--white);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+      box-shadow: 0 0 14px rgba(255, 84, 27, 0.18);
+    }
+
+    .eco-arrow {
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+    }
+
+    
+    /* ======================================================
+       PAGE 4: AI FORGE TOOLBOX (AI FORGE 百宝箱)
+       ====================================================== */
+    .toolbox-page {
+      min-height: 100vh;
+      padding: 96px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .toolbox-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toolbox-headline {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .toolbox-headline .accent {
+      color: var(--orange);
+    }
+
+    .toolbox-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 430px;
+      line-height: 1.65;
+    }
+
+    /* Top Control Bar: Primary Switch + Search */
+    .toolbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tb-primary-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(16, 17, 16, 0.85);
+      border: 1px solid var(--line);
+    }
+
+    .tb-main-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.64);
+      transition: all 0.2s ease;
+    }
+
+    .tb-main-tab .cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .tb-main-tab:hover {
+      color: var(--white);
+    }
+
+    .tb-main-tab.active {
+      color: var(--white);
+      background: var(--orange);
+      box-shadow: 0 4px 16px rgba(255, 84, 27, 0.28);
+    }
+
+    .tb-main-tab.active .cnt {
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--white);
+    }
+
+    .tb-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+    }
+
+    .tb-search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: 10px;
+      background: rgba(16, 17, 16, 0.85);
+      border: 1px solid var(--line-strong);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tb-search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .tb-search-input:focus {
+      border-color: var(--orange-border);
+      box-shadow: 0 0 0 3px rgba(255, 84, 27, 0.14);
+    }
+
+    .tb-search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* Sub-category Filter Pills */
+    .tb-filters {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tb-filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.68);
+      background: rgba(18, 19, 18, 0.78);
+      border: 1px solid var(--line);
+      transition: all 0.18s ease;
+    }
+
+    .tb-filter-pill:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .tb-filter-pill.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+    }
+
+    /* Cards Grid */
+    .tb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      min-height: 290px;
+      align-content: start;
+    }
+
+    .tb-card {
+      position: relative;
+      text-align: left;
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(22, 24, 23, 0.9) 0%, rgba(13, 14, 13, 0.95) 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+      overflow: hidden;
+    }
+
+    .tb-card:hover {
+      border-color: var(--orange-border);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .tb-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tb-type-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--orange);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.14);
+      border: 1px solid rgba(255, 84, 27, 0.32);
+    }
+
+    .tb-status-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .tb-card-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .tb-card-desc {
+      font-size: 13px;
+      line-height: 1.62;
+      color: rgba(243, 242, 237, 0.78);
+    }
+
+    .tb-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .tb-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tb-mini-tag {
+      font-size: 11px;
+      color: rgba(243, 242, 237, 0.72);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tb-open-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      white-space: nowrap;
+    }
+
+    .tb-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      border-radius: 14px;
+      border: 1px dashed var(--line-strong);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Toolbox Item Detail Drawer / Modal */
+    .tb-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 6, 5, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .tb-modal.open {
+      display: flex;
+      animation: pageFadeIn 0.2s ease;
+    }
+
+    .tb-modal-box {
+      width: 100%;
+      max-width: 520px;
+      padding: 26px 28px;
+      border-radius: 16px;
+      background: #141514;
+      border: 1px solid var(--orange-border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .tb-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tb-modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      margin-top: 6px;
+    }
+
+    .tb-modal-desc {
+      font-size: 14px;
+      line-height: 1.72;
+      color: rgba(243, 242, 237, 0.86);
+      margin-bottom: 16px;
+    }
+
+    .tb-modal-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tb-spec {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+    }
+
+    .tb-spec span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .tb-spec strong {
+      font-size: 13px;
+      color: var(--paper);
+    }
+
+    .tb-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+
+    /* ======================================================
+       PAGE 5: JOIN COMMUNITY (加入社群)
+       ====================================================== */
+    .join-page {
+      min-height: 100vh;
+      padding: 96px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .join-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .join-headline {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .join-headline .accent {
+      color: var(--orange);
+    }
+
+    .join-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .join-card {
+      position: relative;
+      padding: 26px 28px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(22, 24, 23, 0.93) 0%, rgba(12, 13, 12, 0.97) 100%);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    .join-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(255, 84, 27, 0.15) 60%, transparent 100%);
+    }
+
+    .intro-builder-group {
+      margin-bottom: 14px;
+    }
+
+    .ib-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .ib-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ib-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      transition: all 0.18s ease;
+    }
+
+    .ib-pill:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .ib-pill.active {
+      color: var(--white);
+      background: var(--orange-soft);
+      border-color: var(--orange-border);
+    }
+
+    .intro-preview-box {
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(9, 10, 9, 0.85);
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .intro-preview-text {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--paper);
+      margin-bottom: 12px;
+    }
+
+    .copy-intro-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .copy-intro-btn:hover {
+      background: #E84712;
+      transform: translateY(-1px);
+    }
+
+    .join-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .j-step {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .j-step span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .j-step strong {
+      display: block;
+      font-size: 13px;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .j-step p {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* Right QR Column */
+    .qr-panel {
+      align-items: center;
+      text-align: center;
+    }
+
+    .qr-frame-btn {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      border-radius: 16px;
+      background: rgba(10, 11, 10, 0.92);
+      border: 1px dashed var(--orange-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      transition: all 0.22s ease;
+      margin: 6px auto 4px;
+    }
+
+    .qr-frame-btn:hover {
+      border-style: solid;
+      box-shadow: 0 0 28px rgba(255, 84, 27, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .qr-placeholder-svg {
+      width: 68px;
+      height: 74px;
+      opacity: 0.92;
+    }
+
+    .qr-slot-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .qr-slot-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+    }
+
+    .qr-keyword-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(255, 84, 27, 0.1);
+      border: 1px solid rgba(255, 84, 27, 0.35);
+      font-size: 13px;
+      color: var(--paper);
+      line-height: 1.6;
+    }
+
+    .qr-keyword-box strong {
+      color: var(--orange);
+    }
+
+    .pledge-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pledge-item {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pledge-item::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    /* QR Zoom Lightbox Modal */
+    .qr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 6, 5, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .qr-modal.open {
+      display: flex;
+      animation: pageFadeIn 0.2s ease;
+    }
+
+    .qr-modal-box {
+      width: 100%;
+      max-width: 340px;
+      padding: 28px 24px;
+      border-radius: 18px;
+      background: #141514;
+      border: 1px solid var(--orange-border);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .qr-modal-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .qr-modal-box p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .qr-modal-preview {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 18px;
+      border-radius: 14px;
+      background: #0B0C0B;
+      border: 1px dashed var(--orange-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .qr-close-btn {
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line-strong);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .qr-close-btn:hover {
+      border-color: var(--orange);
+    }
+
+    /* Bottom Page Navigation Bar */
+    .page-footer-nav {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(18, 19, 18, 0.8);
+      border: 1px solid var(--line-strong);
+      transition: all 0.2s ease;
+    }
+
+    .footer-btn:hover {
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .footer-btn.primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      box-shadow: 0 6px 22px rgba(255, 84, 27, 0.28);
+    }
+
+    .footer-btn.primary:hover {
+      background: #E84712;
+      transform: translateY(-1px);
+    }
+
+    .page-progress {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .page-progress b {
+      color: var(--orange);
+    }
+
+    /* Toast */
+    .page-toast {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 40;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(18, 19, 18, 0.94);
+      border: 1px solid var(--orange-border);
+      color: var(--paper);
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .page-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .nav-pills, .header-status {
+        display: none;
+      }
+      .vision-page,
+      .roles-page,
+      .toolbox-page,
+      .join-page {
+        padding: 86px 22px 36px;
+      }
+      .vision-logo-dock {
+        align-items: flex-start;
+        padding-right: 0;
+        min-height: auto;
+      }
+      .cube-popover {
+        right: auto;
+        left: 0;
+        top: calc(100% + 12px);
+        transform: translateY(6px);
+      }
+      .cube-popover.visible {
+        transform: translateY(0);
+      }
+      .cube-popover::after {
+        display: none;
+      }
+      .vision-hero,
+      .principles-split,
+      .origin-grid,
+      .cube-anatomy {
+        grid-template-columns: 1fr;
+      }
+      .hud-bottom {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .telemetry-left {
+        display: none;
+      }
+      .micro-controls {
+        justify-self: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #particleCanvas { cursor: auto; }
+      .site-header { top: 16px; left: 16px; right: 16px; }
+      .hud-frame { inset: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="global-grid" aria-hidden="true"></div>
+    <div class="hud-frame" aria-hidden="true">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+    </div>
+
+    <!-- Global Persistent Header -->
+    <header class="site-header">
+      <button type="button" class="brand-lockup" data-go="home" aria-label="返回首页">
+        <svg viewBox="0 0 240 260.96232" fill="none" aria-hidden="true">
+          <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+          <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+          <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
+        </svg>
+        <div class="brand-text">AI FORGE<span>|</span>智造场</div>
+      </button>
+
+      <nav class="nav-pills" aria-label="主导航">
+        <button type="button" class="nav-item active" data-go="home">首页</button>
+        <button type="button" class="nav-item" data-go="vision">宗旨与愿景</button>
+        <button type="button" class="nav-item" data-go="roles">三类角色</button>
+        <button type="button" class="nav-item" data-go="mechanisms">AI FORGE 百宝箱</button>
+        <button type="button" class="nav-item" data-go="join">加入社群</button>
+      </nav>
+
+      <div class="header-status">
+        <span class="pulse-dot"></span>
+        <span id="statusLabel">PAGE 01 // HOME</span>
+      </div>
+    </header>
+
+    <!-- ======================================================
+         PAGE 1: HOME (TECH PARTICLE HERO)
+         ====================================================== -->
+    <section class="page-view active" id="page-home" aria-label="第1页 首页主视觉">
+      <div class="hero-stage" id="heroStage">
+        <div class="perspective-floor" aria-hidden="true"></div>
+        <canvas id="bgTechCanvas" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="hero-tagline">
+          <div class="tagline-main">让真问题，遇见真解法</div>
+          <div class="tagline-sub"><strong>企业出题</strong> · 技术解题 · 小白学题</div>
+        </div>
+
+        <footer class="hud-bottom">
+          <div class="telemetry-left">
+            <span>NODE // <b>DONGGUAN.FORGE</b></span>
+            <span id="coordReadout">CURSOR // <b>--- , ---</b></span>
+          </div>
+
+          <div class="center-cta">
+            <button type="button" class="enter-btn" data-go="vision">
+              <span>探索宗旨与愿景</span>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <div class="micro-controls" role="group" aria-label="粒子视图微调">
+            <button type="button" class="mini-pill active" data-mode="combo">Logo + 字标</button>
+            <button type="button" class="mini-pill" data-mode="logo">纯 Logo</button>
+            <button type="button" class="mini-pill" data-mode="slogan">品牌标语</button>
+            <button type="button" class="mini-pill" id="brushBtn">划过：精准</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PAGE 2: MISSION & VISION (宗旨与愿景)
+         ====================================================== -->
+    <section class="page-view" id="page-vision" aria-label="第2页 社群宗旨与愿景">
+      <div class="vision-page">
+        <div>
+          <!-- Top Manifesto Hero -->
+          <div class="vision-hero">
+            <div>
+              <div class="page-kicker">02 // MISSION & VISION · 社群宗旨与愿景</div>
+              <h1 class="vision-headline">
+                打造 <span class="accent">AI FORGE</span> 生态圈
+              </h1>
+              <p class="vision-subline">
+                让技术的人找到市场，让市场的人找到技术，让学习的人找到方向。
+              </p>
+            </div>
+            <div class="vision-logo-dock">
+              <div class="floating-logo-wrap" id="floatingLogoWrap">
+                <div class="cube-popover" id="cubePopover" role="tooltip" aria-live="polite">
+                  <span class="pop-chip" id="popChip">左立面 · 企业出题</span>
+                  <div class="pop-title" id="popTitle">「智造」底色 · 扎根东莞产业</div>
+                  <div class="pop-desc" id="popDesc">承接东莞制造实业基因，从本地企业的真实业务痛点出发，拒绝空谈概念。</div>
+                </div>
+
+                <div class="floating-logo-stage">
+                  <svg class="floating-cube-svg" viewBox="0 0 240 260.96232" fill="none" aria-label="AI FORGE 智造场悬浮立方体 Logo">
+                    <path class="hero-cube-face" data-hface="left"
+                      d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z"
+                      fill="#FFFFFF" fill-rule="evenodd"/>
+                    <path class="hero-cube-face" data-hface="right"
+                      d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z"
+                      fill="#FFFFFF" fill-rule="evenodd"/>
+                    <path class="hero-cube-face" data-hface="top"
+                      d="M120 0L240 69.28203L204 90.06664L84 20.78461Z"
+                      fill="#FF541B" fill-rule="evenodd"/>
+                  </svg>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive View Switcher -->
+          <div class="vision-tabs" role="tablist" aria-label="宗旨与愿景维度切换">
+            <button type="button" class="v-tab" data-vtab="manifesto" role="tab" aria-selected="false">
+              <span class="num">01</span> 社群宗旨与愿景
+            </button>
+            <button type="button" class="v-tab" data-vtab="principles" role="tab" aria-selected="false">
+              <span class="num">02</span> 四大核心信条
+            </button>
+            <button type="button" class="v-tab active" data-vtab="ecosystem" role="tab" aria-selected="true">
+              <span class="num">03</span> AI FORGE 生态圈
+            </button>
+          </div>
+
+          <!-- Panel 1: Four Core Principles -->
+          <div class="v-panel" id="vpanel-principles">
+            <div class="principles-split">
+              <div class="principle-list" role="list">
+                <button type="button" class="p-selector active" data-principle="0">
+                  <div class="p-selector-left">
+                    <span class="p-idx">01</span>
+                    <div>
+                      <div class="p-name">真题驱动</div>
+                      <div class="p-layer">面向企业层 · 出题人</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+
+                <button type="button" class="p-selector" data-principle="1">
+                  <div class="p-selector-left">
+                    <span class="p-idx">02</span>
+                    <div>
+                      <div class="p-name">实干交付</div>
+                      <div class="p-layer">面向技术层 · 解题人</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+
+                <button type="button" class="p-selector" data-principle="2">
+                  <div class="p-selector-left">
+                    <span class="p-idx">03</span>
+                    <div>
+                      <div class="p-name">动手造血</div>
+                      <div class="p-layer">面向学习层 · 学题人</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+
+                <button type="button" class="p-selector" data-principle="3">
+                  <div class="p-selector-left">
+                    <span class="p-idx">04</span>
+                    <div>
+                      <div class="p-name">规则共有</div>
+                      <div class="p-layer">面向全体共建者</div>
+                    </div>
+                  </div>
+                  <span class="p-arrow">→</span>
+                </button>
+              </div>
+
+              <div class="principle-detail" id="principleDetail">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Full Manifesto (社群宗旨与愿景) -->
+          <div class="v-panel" id="vpanel-manifesto">
+            <div class="manifesto-card">
+              <div class="manifesto-meta">
+                <span class="manifesto-kicker">MANIFESTO 01 // 社群宗旨与愿景</span>
+                <span class="manifesto-tag">AI FORGE｜智造场 · 品牌宣言全文</span>
+              </div>
+
+              <div class="manifesto-columns">
+                <div class="manifesto-col">
+                  <p>
+                    每一次技术的变革，都在重新定义这个世界。<br />
+                    从蒸汽时代，到电气时代，从互联网，到人工智能。<br />
+                    今天，一场新的变革，正在我们身边发生。在中国南方，有这样一座城市。无数个想法，在这里成为产品。无数件产品，从这里走向世界。<span class="manifesto-highlight">这里，是东莞。</span>
+                  </p>
+                  <p>
+                    一座因制造而崛起的城市。当制造遇见人工智能，这座城市，又将创造怎样的未来？
+                  </p>
+                  <p>
+                    有人拥有企业，却不知道如何让 AI 真正创造价值。<br />
+                    有人掌握技术，却找不到施展能力的舞台。<br />
+                    有人渴望改变，却不知道第一步应该走向哪里。<br />
+                    <span class="manifesto-highlight">如果这些人，能够相遇呢？</span>
+                  </p>
+                </div>
+
+                <div class="manifesto-col">
+                  <p>
+                    于是，我们决定在东莞，建立一个这样的地方。让产业与技术相遇，让经验与创意碰撞，让每一个想法，都有被实现的可能。
+                  </p>
+                  <p>
+                    在这里，我们分享知识，交流经验。让更多人掌握人工智能的力量。<br />
+                    我们走进企业，发现真实需求，让技术在实践中创造价值。<br />
+                    我们连接不同领域的人，让一个人的想法，成为一群人的作品。<br />
+                    从学习到实践，从交流到合作，从解决一个问题，到创造更多可能。<br />
+                    让每一个参与者，都能成为未来的创造者。
+                  </p>
+                  <p>
+                    <span class="manifesto-highlight">我们相信，一个人，可以探索未来。一群人，可以创造未来。</span>曾经，东莞用制造连接世界。<br />
+                    今天，我们用 AI 连接彼此。
+                  </p>
+                </div>
+              </div>
+
+              <div class="manifesto-signoff">
+                <div class="manifesto-signoff-main">AI FORGE｜智造场，<span>一起智造未来。</span></div>
+                <div class="manifesto-signoff-sub">DONGGUAN // AI CO-BUILD COMMUNITY</div>
+              </div>
+            </div>
+          </div>
+          <!-- Panel 3: Obsidian-Style Member Avatar Graph (03 AI FORGE 生态圈) -->
+          <div class="v-panel active" id="vpanel-ecosystem">
+            <div class="eco-graph-stage" id="ecoGraphStage" aria-label="AI FORGE 生态圈成员关系图谱">
+              <canvas id="ecoGraphCanvas"></canvas>
+
+              <div class="eco-toolbar">
+                <div class="eco-filters" role="group" aria-label="成员身份筛选">
+                  <button type="button" class="eco-filter-btn active" data-ecofilter="all">全部共创者 (7)</button>
+                  <button type="button" class="eco-filter-btn" data-ecofilter="entrepreneur"><span class="eco-dot" style="background:#F5B041;"></span>企业家</button>
+                  <button type="button" class="eco-filter-btn" data-ecofilter="mentor"><span class="eco-dot" style="background:#FF541B;"></span>导师</button>
+                  <button type="button" class="eco-filter-btn" data-ecofilter="member"><span class="eco-dot" style="background:#9CC5FF;"></span>学员</button>
+                  <button type="button" class="eco-filter-btn" id="ecoResetBtn">重置图谱</button>
+                </div>
+                <div class="eco-hint-badge">悬停头像看成员简介 · 拖拽头像拉动关系网</div>
+              </div>
+
+              <div class="eco-node-card" id="ecoNodeCard" aria-live="polite">
+                <div class="eco-card-header">
+                  <div class="eco-card-avatar" id="ecoCardAvatar">01</div>
+                  <div class="eco-card-head-meta">
+                    <div class="eco-card-top">
+                      <span class="eco-card-group" id="ecoCardGroup">共创者</span>
+                      <span class="eco-card-slot" id="ecoCardSlot">NO.01</span>
+                    </div>
+                    <div class="eco-card-title" id="ecoCardTitle">共创者 01</div>
+                  </div>
+                </div>
+                <div class="eco-card-bio" id="ecoCardBio"></div>
+                <div class="eco-card-links" id="ecoCardLinks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Progression Bar -->
+        <div class="page-footer-nav">
+          <button type="button" class="footer-btn" data-go="home">← 返回第 1 页 · 首页</button>
+          <div class="page-progress">PAGE <b>02</b> / 05 · 宗旨与愿景</div>
+          <button type="button" class="footer-btn primary" data-go="roles">下一页：三类角色（对号入座） →</button>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- ======================================================
+         PAGE 3: THREE ROLES (三类角色 · 对号入座)
+         ====================================================== -->
+    <section class="page-view" id="page-roles" aria-label="第3页 三类角色对号入座">
+      <div class="roles-page">
+        <div>
+          <div class="roles-header">
+            <div>
+              <div class="page-kicker">03 // THREE ROLES · 三类角色 · 对号入座</div>
+              <h1 class="roles-headline">
+                你是什么角色，就能在这里找到<span class="accent">专属坐标</span>
+              </h1>
+            </div>
+            <p class="roles-sub">
+              点选下方与你最贴近的身份卡片，直接查看你在 AI FORGE | 智造场 的参与方式、真实收获与生态协作位置。
+            </p>
+          </div>
+
+          <!-- 3 Clickable Role Cards -->
+          <div class="role-selector-grid" role="tablist" aria-label="选择你的社群角色">
+            <button type="button" class="role-card-btn active" data-role="enterprise" role="tab" aria-selected="true">
+              <div class="role-card-top">
+                <span class="role-num">ROLE 01 // 产业侧</span>
+                <span class="role-badge">出题人</span>
+              </div>
+              <div class="role-card-title">企业老板 / 业务负责人</div>
+              <div class="role-card-who">本地大中小企业、制造工厂、电商外贸与实体店负责人</div>
+            </button>
+
+            <button type="button" class="role-card-btn" data-role="tech" role="tab" aria-selected="false">
+              <div class="role-card-top">
+                <span class="role-num">ROLE 02 // 技术侧</span>
+                <span class="role-badge">解题人</span>
+              </div>
+              <div class="role-card-title">技术从业者 / 开发者</div>
+              <div class="role-card-who">AI 编程自动化、企业流程改造、AI 视觉与硬件原型实践者</div>
+            </button>
+
+            <button type="button" class="role-card-btn" data-role="learner" role="tab" aria-selected="false">
+              <div class="role-card-top">
+                <span class="role-num">ROLE 03 // 学习侧</span>
+                <span class="role-badge">学题人</span>
+              </div>
+              <div class="role-card-title">AI 好奇者 / 小白与学生</div>
+              <div class="role-card-who">大学生、职场上班族、企业新人及希望动手实战的普通人</div>
+            </button>
+          </div>
+
+          <!-- Dynamic Role Workbench -->
+          <div class="role-workbench" id="roleWorkbench">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Bottom Progression Bar -->
+        <div class="page-footer-nav">
+          <button type="button" class="footer-btn" data-go="vision">← 返回第 2 页 · 宗旨与愿景</button>
+          <div class="page-progress">PAGE <b>03</b> / 05 · 三类角色</div>
+          <button type="button" class="footer-btn primary" data-go="mechanisms">下一页：AI FORGE 百宝箱 →</button>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- ======================================================
+         PAGE 4: AI FORGE TOOLBOX (AI FORGE 百宝箱)
+         ====================================================== -->
+    <section class="page-view" id="page-mechanisms" aria-label="第4页 AI FORGE 百宝箱">
+      <div class="toolbox-page">
+        <div>
+          <div class="toolbox-header">
+            <div>
+              <div class="page-kicker">04 // AI FORGE TOOLBOX · 百宝箱</div>
+              <h1 class="toolbox-headline">
+                AI FORGE <span class="accent">百宝箱</span>
+              </h1>
+            </div>
+            <p class="toolbox-sub">
+              这里展示社群内沉淀的行业智能体与实战学习资料目录，支持分类浏览与详情预览；完整使用入口与飞书资料包将在加入社群后统一开放获取。
+            </p>
+          </div>
+
+          <!-- Primary Tab Switch + Search -->
+          <div class="toolbox-bar">
+            <div class="tb-primary-tabs" role="tablist" aria-label="百宝箱主分类">
+              <button type="button" class="tb-main-tab active" data-tbmode="agents" role="tab" aria-selected="true">
+                <span>智能体广场</span>
+                <span class="cnt" id="cntAgents">6</span>
+              </button>
+              <button type="button" class="tb-main-tab" data-tbmode="resources" role="tab" aria-selected="false">
+                <span>学习资料库</span>
+                <span class="cnt" id="cntResources">6</span>
+              </button>
+            </div>
+
+            <div class="tb-search-wrap">
+              <span class="tb-search-icon" aria-hidden="true">⌕</span>
+              <input type="text" class="tb-search-input" id="tbSearchInput" placeholder="搜索智能体名称、资料主题或行业..." aria-label="搜索百宝箱内容" />
+            </div>
+          </div>
+
+          <!-- Dynamic Sub-Category Filters -->
+          <div class="tb-filters" id="tbFilters" role="group" aria-label="细分类筛选"></div>
+
+          <!-- Cards Grid -->
+          <div class="tb-grid" id="tbGrid"></div>
+        </div>
+
+        <!-- Bottom Progression Bar -->
+        <div class="page-footer-nav">
+          <button type="button" class="footer-btn" data-go="roles">← 返回第 3 页 · 三类角色</button>
+          <div class="page-progress">PAGE <b>04</b> / 05 · AI FORGE 百宝箱</div>
+          <button type="button" class="footer-btn primary" data-go="join">下一页：加入社群 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolbox Item Detail Modal -->
+    <div class="tb-modal" id="tbModal" role="dialog" aria-modal="true" aria-label="百宝箱条目详情">
+      <div class="tb-modal-box">
+        <div class="tb-modal-head">
+          <div>
+            <span class="tb-type-badge" id="tbModalBadge">AGENT</span>
+            <h3 class="tb-modal-title" id="tbModalTitle">标题</h3>
+          </div>
+          <button type="button" class="qr-close-btn" id="tbModalClose">关闭</button>
+        </div>
+        <p class="tb-modal-desc" id="tbModalDesc"></p>
+        <div class="tb-modal-specs" id="tbModalSpecs"></div>
+        <div class="tb-modal-actions">
+          <button type="button" class="footer-btn primary" id="tbModalJoinBtn">加入社群 · 解锁获取权限 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         PAGE 5: JOIN COMMUNITY (加入社群)
+         ====================================================== -->
+    <section class="page-view" id="page-join" aria-label="第5页 加入智造场社群">
+      <div class="join-page">
+        <div>
+          <div class="join-header">
+            <div>
+              <div class="page-kicker">05 // JOIN AI FORGE · 加入社群</div>
+              <h1 class="join-headline">
+                带着真问题或真好奇，<span class="accent">一起动手做</span>
+              </h1>
+            </div>
+            <p class="join-sub">
+              先在左侧点选你的身份与关注方向，一键生成入群自我介绍，再通过右侧入口联系我们，加入 AI FORGE｜智造场。
+            </p>
+          </div>
+
+          <div class="join-grid">
+            <!-- Left: Interactive Intro Generator + 3-Step Onboarding -->
+            <div class="join-card">
+              <div>
+                <div class="rw-kicker">QUICK INTRO // 10 秒生成入群自我介绍</div>
+
+                <div class="intro-builder-group">
+                  <span class="ib-label">1. 选择你的身份角色</span>
+                  <div class="ib-pills" id="joinRolePills">
+                    <button type="button" class="ib-pill active" data-jrole="企业出题人">企业老板 / 业务负责人</button>
+                    <button type="button" class="ib-pill" data-jrole="技术解题人">技术从业者 / 开发者</button>
+                    <button type="button" class="ib-pill" data-jrole="学习学题人">AI 好奇者 / 小白与学生</button>
+                  </div>
+                </div>
+
+                <div class="intro-builder-group">
+                  <span class="ib-label">2. 选择最想切入的方向</span>
+                  <div class="ib-pills" id="joinTopicPills">
+                    <button type="button" class="ib-pill active" data-jtopic="制造业与工厂">制造业与工厂</button>
+                    <button type="button" class="ib-pill" data-jtopic="电商与零售">电商与零售</button>
+                    <button type="button" class="ib-pill" data-jtopic="跨境外贸">跨境外贸</button>
+                    <button type="button" class="ib-pill" data-jtopic="AI 编程与自动化">AI 编程与自动化</button>
+                    <button type="button" class="ib-pill" data-jtopic="AI 视觉与内容">AI 视觉与内容</button>
+                    <button type="button" class="ib-pill" data-jtopic="新手实战起步">新手实战起步</button>
+                  </div>
+                </div>
+
+                <div class="intro-preview-box">
+                  <div class="intro-preview-text" id="joinIntroPreview"></div>
+                  <button type="button" class="copy-intro-btn" id="copyIntroBtn">一键复制入群介绍</button>
+                </div>
+              </div>
+
+              <div class="join-steps">
+                <div class="j-step">
+                  <span>STEP 01</span>
+                  <strong>扫码 / 私信对接</strong>
+                  <p>扫码或私信「智造场」发送自我介绍，说明来意。</p>
+                </div>
+                <div class="j-step">
+                  <span>STEP 02</span>
+                  <strong>填表点亮图谱</strong>
+                  <p>填写成员信息表，审核后自动加入生态圈关系星图。</p>
+                </div>
+                <div class="j-step">
+                  <span>STEP 03</span>
+                  <strong>进群动手共创</strong>
+                  <p>领取飞书新手启程地图，参与实战课题与线下交流。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Official Contact / QR Placeholder Card -->
+            <div class="join-card qr-panel">
+              <div style="width:100%;">
+                <div class="rw-kicker">OFFICIAL ENTRY // 官方入群通道</div>
+                <button type="button" class="qr-frame-btn" id="openQrModalBtn" aria-label="点击放大查看微信入群二维码">
+                  <svg class="qr-placeholder-svg" viewBox="0 0 240 260.96232" fill="none" aria-hidden="true">
+                    <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+                    <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+                    <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
+                  </svg>
+                  <div class="qr-slot-label">官方微信二维码位</div>
+                  <div class="qr-slot-sub">待替换为正式群码 · 点击可放大</div>
+                </button>
+              </div>
+
+              <div class="qr-keyword-box">
+                添加联系或私信关键词 <strong>「智造场」</strong> 了解详情并获取最新入群通道。
+              </div>
+
+              <div class="pledge-list">
+                <div class="pledge-item">拒绝纯广告刷屏，只讨论真实问题与实操</div>
+                <div class="pledge-item">尊重企业脱敏边界与每位共建者的永久署名</div>
+                <div class="pledge-item">开放协作：带着真问题、真本事或真好奇来</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Progression Bar -->
+        <div class="page-footer-nav">
+          <button type="button" class="footer-btn" data-go="mechanisms">← 返回第 4 页 · AI FORGE 百宝箱</button>
+          <div class="page-progress">PAGE <b>05</b> / 05 · 加入社群</div>
+          <button type="button" class="footer-btn primary" data-go="home">回到首页 · 再划一次粒子 ↑</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QR Zoom Modal -->
+    <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-label="微信二维码放大预览">
+      <div class="qr-modal-box">
+        <h3>AI FORGE｜智造场 · 入群二维码</h3>
+        <p>正式上线前，把你们的微信群/联系人二维码图片放进仓库替换此处即可扫码加入。</p>
+        <div class="qr-modal-preview">
+          <svg width="86" height="94" viewBox="0 0 240 260.96232" fill="none" aria-hidden="true">
+            <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+            <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+            <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
+          </svg>
+          <span style="font-size:12px; color:#FF541B; font-weight:700;">私信「智造场」了解详情</span>
+        </div>
+        <button type="button" class="qr-close-btn" id="closeQrModalBtn">关闭预览</button>
+      </div>
+    </div>
+
+    <div class="page-toast" id="pageToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      /* ======================================================
+         1. PAGE ROUTING & TOAST
+         ====================================================== */
+      const toastEl = document.getElementById('pageToast');
+      const statusLabel = document.getElementById('statusLabel');
+      let toastTimer = null;
+      let currentPage = 'home'; // Production entry: Page 1 Particle Hero
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+      }
+
+      function navigateTo(pageKey) {
+        const statusMap = {
+          home: 'PAGE 01 // HOME',
+          vision: 'PAGE 02 // VISION',
+          roles: 'PAGE 03 // ROLES',
+          mechanisms: 'PAGE 04 // TOOLBOX',
+          join: 'PAGE 05 // JOIN'
+        };
+        if (statusMap[pageKey]) {
+          currentPage = pageKey;
+          document.querySelectorAll('.page-view').forEach(el => {
+            el.classList.toggle('active', el.id === `page-${pageKey}`);
+          });
+          document.querySelectorAll('.nav-item').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.go === pageKey);
+          });
+          statusLabel.textContent = statusMap[pageKey];
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          if (pageKey === 'home') {
+            startParticleEngine();
+          } else {
+            stopParticleEngine();
+          }
+          if (pageKey === 'vision' && document.getElementById('vpanel-ecosystem').classList.contains('active')) {
+            startEcoGraph();
+          } else {
+            stopEcoGraph();
+          }
+        } else {
+          const names = { join: '第 5 页 · 加入社群' };
+          showToast(`${names[pageKey] || '该页面'} 将在下一步逐页搭建并接通`);
+        }
+      }
+
+      document.querySelectorAll('[data-go]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.go));
+      });
+
+      /* ======================================================
+         2. PAGE 2 INTERACTIVE CONTENT (PRINCIPLES / ORIGIN / CUBE)
+         ====================================================== */
+      const PRINCIPLES_DATA = [
+        {
+          code: 'PRINCIPLE 01 // REAL PROBLEMS',
+          badge: '面向企业层 · 出题人',
+          title: '真题驱动：从真实业务痛点出发',
+          body: '拒绝空谈趋势与纸上谈兵。一切实践都从东莞本地大中小企业与实体店的真实业务痛点、脱敏样本和明确验收标准出发，让 AI 真正服务于降本、提效与增长，而不是停留在 PPT 概念里。',
+          tags: [
+            { k: '核心立场', v: '拒绝空谈焦虑' },
+            { k: '起点标准', v: '真实痛点 + 脱敏样本' },
+            { k: '验收导向', v: '服务降本与提效' }
+          ]
+        },
+        {
+          code: 'PRINCIPLE 02 // REAL DELIVERY',
+          badge: '面向技术层 · 解题人',
+          title: '实干交付：把能力沉淀为可验证资产',
+          body: '不止于分享工具和展示一次性 Demo。打通「需求拆解 — 工具赋能 — 方案落地 — 案例沉淀」全链路，把每一次实战转化为可复用、可验证的方法与白盒经验资产，让真本事看得见。',
+          tags: [
+            { k: '全链路', v: '拆解 → 赋能 → 落地 → 沉淀' },
+            { k: '拒绝水货', v: '不止于Demo展示' },
+            { k: '成果留存', v: '白盒经验与方法复用' }
+          ]
+        },
+        {
+          code: 'PRINCIPLE 03 // LEARN BY BUILDING',
+          badge: '面向学习层 · 学题人',
+          title: '动手造血：从围观者成长为项目伙伴',
+          body: '不做单向灌输的听课群。通过真实脱敏作业、技术与业务双视角点评、迭代打磨与助教成长机制，让大学生、上班族与企业新人带着好奇动手实操，逐步成长为能并肩落地的实战伙伴。',
+          tags: [
+            { k: '拒绝纯听课', v: '真实脱敏任务实操' },
+            { k: '双视角反馈', v: '技术点评 + 业务点评' },
+            { k: '成长路径', v: '围观者 → 实践者 → 伙伴' }
+          ]
+        },
+        {
+          code: 'PRINCIPLE 04 // SHARED GOVERNANCE',
+          badge: '面向全体共建者 · 长期生态',
+          title: '规则共有：有边界、有署名、有回报',
+          body: '生态要长久运转，必须有清晰的边界、规则与资源流动。坚持发起人平等共治、品牌共有、贡献永久署名、权责清晰，让每一位靠谱的共建者都能在「名、人、学、事、利」中获得真实价值。',
+          tags: [
+            { k: '名', v: '身份背书与署名' },
+            { k: '人', v: '跨圈真实人脉' },
+            { k: '学', v: '实战判断力' },
+            { k: '事', v: '组队项目共创' },
+            { k: '利', v: '长期价值回报' }
+          ]
+        }
+      ];
+
+      const principleDetailEl = document.getElementById('principleDetail');
+
+      function renderPrinciple(index) {
+        const item = PRINCIPLES_DATA[index];
+        principleDetailEl.innerHTML = `
+          <div>
+            <div class="detail-top-meta">
+              <span class="detail-badge">${item.badge}</span>
+              <span class="detail-code">${item.code}</span>
+            </div>
+            <h2 class="detail-title">${item.title}</h2>
+            <p class="detail-body">${item.body}</p>
+          </div>
+          <div class="detail-tags">
+            ${item.tags.map(t => `<span class="d-tag"><strong>${t.k}</strong>${t.v}</span>`).join('')}
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.p-selector').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.principle);
+          document.querySelectorAll('.p-selector').forEach(b => b.classList.toggle('active', b === btn));
+          renderPrinciple(idx);
+        });
+      });
+      renderPrinciple(0);
+
+      // Sub-tabs on Page 2
+      document.querySelectorAll('.v-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.vtab;
+          document.querySelectorAll('.v-tab').forEach(t => {
+            const isAct = t === tab;
+            t.classList.toggle('active', isAct);
+            t.setAttribute('aria-selected', String(isAct));
+          });
+          document.querySelectorAll('.v-panel').forEach(p => {
+            p.classList.toggle('active', p.id === `vpanel-${target}`);
+          });
+          if (target === 'ecosystem') {
+            startEcoGraph();
+          } else {
+            stopEcoGraph();
+          }
+        });
+      });
+
+      // Tension cards highlight toggle
+      document.querySelectorAll('.tension-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.tension-card').forEach(c => c.classList.toggle('active', c === card));
+        });
+      });
+
+      // Floating Top-Right Cube Logo Hover Popover
+      const CUBE_TOOLTIPS = {
+        left: {
+          chip: '左立面 · 企业出题',
+          title: '「智造」底色 · 扎根东莞产业',
+          desc: '承接东莞「世界制造」实业基因，直面制造业、电商、外贸与实体店的真实痛点，拒绝空谈概念。'
+        },
+        right: {
+          chip: '右立面 · 技术解题',
+          title: '「FORGE 锻造」 · 硬核技术落地',
+          desc: 'FORGE 意为锻造坊。在真实需求与验收标准的锤炼下，把技术打磨成可复用、可验证的实战交付。'
+        },
+        top: {
+          chip: '顶梁柱 · 生态连接',
+          title: '「场」的咬合 · 三方共创闭环',
+          desc: '炉火橙顶梁将企业出题、技术解题与学习者动手造血紧密咬合，让跨圈层的人在实战中彼此成就。'
+        }
+      };
+
+      const cubePopover = document.getElementById('cubePopover');
+      const popChip = document.getElementById('popChip');
+      const popTitle = document.getElementById('popTitle');
+      const popDesc = document.getElementById('popDesc');
+      const heroFaces = document.querySelectorAll('.hero-cube-face');
+
+      function showCubeTooltip(faceKey) {
+        const info = CUBE_TOOLTIPS[faceKey];
+        if (!info) return;
+        popChip.textContent = info.chip;
+        popTitle.textContent = info.title;
+        popDesc.textContent = info.desc;
+        cubePopover.classList.add('visible');
+        heroFaces.forEach(p => {
+          const match = p.dataset.hface === faceKey;
+          p.classList.toggle('highlighted', match);
+          p.classList.toggle('dimmed', !match);
+        });
+      }
+
+      function hideCubeTooltip() {
+        cubePopover.classList.remove('visible');
+        heroFaces.forEach(p => {
+          p.classList.remove('highlighted', 'dimmed');
+        });
+      }
+
+      heroFaces.forEach(face => {
+        face.addEventListener('mouseenter', () => showCubeTooltip(face.dataset.hface));
+        face.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCubeTooltip(face.dataset.hface);
+        });
+      });
+
+      const floatingLogoWrap = document.getElementById('floatingLogoWrap');
+      floatingLogoWrap.addEventListener('mouseleave', hideCubeTooltip);
+      document.addEventListener('click', (e) => {
+        if (!floatingLogoWrap.contains(e.target)) hideCubeTooltip();
+      });
+
+      
+      /* ======================================================
+         2A. OBSIDIAN-STYLE MEMBER AVATAR GRAPH (03 AI FORGE 生态圈)
+         ====================================================== */
+      const ecoStage = document.getElementById('ecoGraphStage');
+      const ecoCanvas = document.getElementById('ecoGraphCanvas');
+      const ecoCtx = ecoCanvas.getContext('2d');
+      const ecoCard = document.getElementById('ecoNodeCard');
+      const ecoCardAvatar = document.getElementById('ecoCardAvatar');
+      const ecoCardGroup = document.getElementById('ecoCardGroup');
+      const ecoCardSlot = document.getElementById('ecoCardSlot');
+      const ecoCardTitle = document.getElementById('ecoCardTitle');
+      const ecoCardBio = document.getElementById('ecoCardBio');
+      const ecoCardLinks = document.getElementById('ecoCardLinks');
+
+      const ECO_COLORS = {
+        core: '#FF541B',
+        entrepreneur: '#F5B041',
+        mentor: '#FF541B',
+        member: '#9CC5FF'
+      };
+
+      const ECO_GROUP_LABELS = {
+        core: '核心场域',
+        entrepreneur: '共创者 · 企业家',
+        mentor: '共创者 · 导师',
+        member: '共创者 · 学员'
+      };
+
+      // ============================================================
+      // 成员数据配置区：后续把 7 位真实共创者的头像路径、姓名、身份和简介填在这里即可
+      // avatar 字段支持图片 URL / 本地路径（如 "avatars/m1.jpg"），留空时自动显示极简头像占位
+      // ============================================================
+      const ECO_MEMBER_NODES = [
+        {
+          id: 'hub',
+          name: 'AI FORGE｜智造场',
+          code: 'HUB',
+          group: 'core',
+          r: 26,
+          avatar: '',
+          bio: '扎根东莞的 AI 实战共创社群核心节点。随着更多企业家、导师与学员加入，这张关系图谱会持续生长。'
+        },
+        {
+          id: 'c1',
+          name: '共创者 01',
+          code: '01',
+          group: 'entrepreneur',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：企业家 / 发起共创者。可填写所在行业、企业背景及希望用 AI 解决的真实业务问题。'
+        },
+        {
+          id: 'c2',
+          name: '共创者 02',
+          code: '02',
+          group: 'mentor',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：技术导师 / 发起共创者。可填写擅长的 AI 工具、开发方向与实战落地经验。'
+        },
+        {
+          id: 'c3',
+          name: '共创者 03',
+          code: '03',
+          group: 'entrepreneur',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：企业家 / 共创者。可填写业务领域、带来的真实课题方向与合作期待。'
+        },
+        {
+          id: 'c4',
+          name: '共创者 04',
+          code: '04',
+          group: 'mentor',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：实战导师 / 共创者。可填写擅长的工作流、视觉内容或企业流程改造方向。'
+        },
+        {
+          id: 'c5',
+          name: '共创者 05',
+          code: '05',
+          group: 'member',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：学员 / 共创者。可填写个人背景、正在实操的 AI 课题与成长目标。'
+        },
+        {
+          id: 'c6',
+          name: '共创者 06',
+          code: '06',
+          group: 'mentor',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：导师 / 运营共建者。可填写在社群中负责的方向与可链接的资源。'
+        },
+        {
+          id: 'c7',
+          name: '共创者 07',
+          code: '07',
+          group: 'member',
+          r: 20,
+          avatar: '',
+          bio: '【待填入真实姓名与简介】角色标签：学员 / 共创者。可填写兴趣方向、参与的共创项目与想认识的伙伴。'
+        }
+      ];
+
+      // 成员之间的协作关系连线（后续可按实际合作/项目/师徒关系自由增删）
+      const ECO_EDGES = [
+        ['hub', 'c1'], ['hub', 'c2'], ['hub', 'c3'], ['hub', 'c4'],
+        ['hub', 'c5'], ['hub', 'c6'], ['hub', 'c7'],
+        ['c1', 'c2'], ['c1', 'c4'], ['c2', 'c5'],
+        ['c3', 'c4'], ['c3', 'c6'], ['c4', 'c7'],
+        ['c5', 'c7'], ['c2', 'c6'], ['c6', 'c5']
+      ];
+
+      let ecoW = 0, ecoH = 0, ecoDpr = Math.min(window.devicePixelRatio || 1, 2);
+      let ecoNodes = [];
+      let ecoLinks = [];
+      let ecoFilter = 'all';
+      let ecoHovered = null;
+      let ecoPinned = null;
+      let ecoDragged = null;
+      let ecoRaf = null;
+      let ecoRunning = false;
+
+      // Helper to draw clean circular avatar placeholder (silhouette + subtle ring) or real loaded image
+      function drawMemberAvatar(c, node, radius, color) {
+        c.save();
+        c.beginPath();
+        c.arc(node.x, node.y, radius, 0, Math.PI * 2);
+        c.closePath();
+        c.fillStyle = node.id === 'hub' ? '#1A1412' : '#181A19';
+        c.fill();
+
+        if (node.imgObj && node.imgLoaded) {
+          c.save();
+          c.clip();
+          c.drawImage(node.imgObj, node.x - radius, node.y - radius, radius * 2, radius * 2);
+          c.restore();
+        } else if (node.id === 'hub') {
+          // Draw crisp mini official cube emblem inside center hub
+          const sc = (radius * 1.15) / 260;
+          c.save();
+          c.translate(node.x - 120 * sc, node.y - 130 * sc);
+          c.scale(sc, sc);
+          c.fillStyle = '#FFFFFF';
+          c.fill(PATH_D, 'evenodd');
+          c.fill(PATH_G, 'evenodd');
+          c.fillStyle = '#FF541B';
+          c.fill(PATH_TOP, 'evenodd');
+          c.restore();
+        } else {
+          // Neutral clean silhouette avatar icon + subtle tint
+          c.save();
+          c.clip();
+          const grad = c.createRadialGradient(node.x, node.y - radius * 0.2, 1, node.x, node.y, radius);
+          grad.addColorStop(0, 'rgba(255,255,255,0.12)');
+          grad.addColorStop(1, 'rgba(255,255,255,0.02)');
+          c.fillStyle = grad;
+          c.fillRect(node.x - radius, node.y - radius, radius * 2, radius * 2);
+
+          // Head & shoulders minimalist geometric icon
+          c.fillStyle = 'rgba(243, 242, 237, 0.72)';
+          c.beginPath();
+          c.arc(node.x, node.y - radius * 0.22, radius * 0.28, 0, Math.PI * 2);
+          c.fill();
+          c.beginPath();
+          c.arc(node.x, node.y + radius * 0.72, radius * 0.56, Math.PI * 1.12, Math.PI * 1.88);
+          c.fill();
+          c.restore();
+        }
+
+        // Colored role border ring
+        c.beginPath();
+        c.arc(node.x, node.y, radius, 0, Math.PI * 2);
+        c.strokeStyle = color;
+        c.lineWidth = node.id === 'hub' ? 2.2 : 1.8;
+        c.stroke();
+        c.restore();
+      }
+
+      function initEcoGraphData() {
+        const cx = ecoW / 2;
+        const cy = ecoH / 2 + 10;
+        const orbitR = Math.min(ecoW * 0.34, ecoH * 0.35, 168);
+
+        let memberIdx = 0;
+        const memberCount = ECO_MEMBER_NODES.length - 1;
+
+        ecoNodes = ECO_MEMBER_NODES.map((def) => {
+          let x = cx, y = cy;
+          if (def.id !== 'hub') {
+            const angle = -Math.PI / 2 + (memberIdx / memberCount) * Math.PI * 2;
+            const jitter = (memberIdx % 2 === 0 ? 1.06 : 0.9);
+            x = cx + Math.cos(angle) * orbitR * jitter;
+            y = cy + Math.sin(angle) * orbitR * 0.86 * jitter;
+            memberIdx++;
+          }
+          const node = {
+            ...def,
+            x, y,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            neighbors: [],
+            imgObj: null,
+            imgLoaded: false
+          };
+          if (def.avatar) {
+            const img = new Image();
+            img.onload = () => { node.imgLoaded = true; };
+            img.src = def.avatar;
+            node.imgObj = img;
+          }
+          return node;
+        });
+
+        const nodeMap = {};
+        ecoNodes.forEach(n => { nodeMap[n.id] = n; });
+
+        ecoLinks = ECO_EDGES.map(([a, b]) => {
+          const na = nodeMap[a], nb = nodeMap[b];
+          na.neighbors.push(nb);
+          nb.neighbors.push(na);
+          return { source: na, target: nb };
+        });
+      }
+
+      function resizeEcoGraph(resetLayout) {
+        const rect = ecoStage.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        ecoW = Math.floor(rect.width);
+        ecoH = Math.floor(rect.height);
+        ecoDpr = Math.min(window.devicePixelRatio || 1, 2);
+        ecoCanvas.width = ecoW * ecoDpr;
+        ecoCanvas.height = ecoH * ecoDpr;
+        ecoCtx.setTransform(ecoDpr, 0, 0, ecoDpr, 0, 0);
+        if (resetLayout || ecoNodes.length === 0) {
+          initEcoGraphData();
+        }
+      }
+
+      function updateEcoCard(node) {
+        if (!node) {
+          ecoCard.classList.remove('visible');
+          return;
+        }
+        const color = ECO_COLORS[node.group] || '#FF541B';
+        ecoCardAvatar.style.borderColor = color;
+        if (node.avatar) {
+          ecoCardAvatar.innerHTML = `<img src="${node.avatar}" alt="${node.name}" />`;
+        } else if (node.id === 'hub') {
+          ecoCardAvatar.textContent = 'AF';
+        } else {
+          ecoCardAvatar.textContent = node.code;
+        }
+
+        ecoCardGroup.textContent = ECO_GROUP_LABELS[node.group] || '共创者';
+        ecoCardSlot.textContent = node.id === 'hub' ? 'CORE' : `NO.${node.code}`;
+        ecoCardTitle.textContent = node.name;
+        ecoCardBio.textContent = node.bio;
+
+        const linkedNames = node.neighbors.filter(n => n.id !== 'hub').slice(0, 4).map(n => n.name);
+        ecoCardLinks.innerHTML = linkedNames.length
+          ? linkedNames.map(name => `<span class="eco-card-link-tag">↗ ${name}</span>`).join('')
+          : '<span class="eco-card-link-tag">核心场域连接全部共创者</span>';
+
+        const cardW = 268;
+        const cardH = 196;
+        let left = node.x + node.r + 18;
+        if (left + cardW > ecoW - 14) {
+          left = node.x - node.r - cardW - 18;
+        }
+        left = Math.max(14, Math.min(ecoW - cardW - 14, left));
+
+        let top = node.y - cardH * 0.45;
+        top = Math.max(54, Math.min(ecoH - cardH - 14, top));
+
+        ecoCard.style.left = `${left}px`;
+        ecoCard.style.top = `${top}px`;
+        ecoCard.classList.add('visible');
+      }
+
+      function isNodeHighlighted(node, activeNode) {
+        if (ecoFilter !== 'all' && node.group !== 'core' && node.group !== ecoFilter) {
+          if (!activeNode) return false;
+        }
+        if (!activeNode) return true;
+        if (node === activeNode) return true;
+        return activeNode.neighbors.includes(node);
+      }
+
+      function renderEcoGraph() {
+        if (!ecoRunning) return;
+        ecoCtx.clearRect(0, 0, ecoW, ecoH);
+
+        const cx = ecoW / 2;
+        const cy = ecoH / 2 + 12;
+
+        // 1. Elastic force-directed physics
+        for (let i = 0; i < ecoNodes.length; i++) {
+          const n = ecoNodes[i];
+          if (n === ecoDragged) continue;
+
+          const grav = n.id === 'hub' ? 0.02 : 0.0024;
+          n.vx += (cx - n.x) * grav;
+          n.vy += (cy - n.y) * grav;
+
+          for (let j = i + 1; j < ecoNodes.length; j++) {
+            const m = ecoNodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dSq = dx * dx + dy * dy + 0.01;
+            const minDist = 155;
+            if (dSq < minDist * minDist * 3.0) {
+              const dist = Math.sqrt(dSq);
+              const rep = 1850 / dSq;
+              const fx = (dx / dist) * rep;
+              const fy = (dy / dist) * rep;
+              n.vx += fx; n.vy += fy;
+              if (m !== ecoDragged) { m.vx -= fx; m.vy -= fy; }
+            }
+          }
+        }
+
+        for (let i = 0; i < ecoLinks.length; i++) {
+          const l = ecoLinks[i];
+          const dx = l.target.x - l.source.x;
+          const dy = l.target.y - l.source.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const restLen = (l.source.id === 'hub' || l.target.id === 'hub') ? 132 : 128;
+          const force = (dist - restLen) * 0.006;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          if (l.source !== ecoDragged) { l.source.vx += fx; l.source.vy += fy; }
+          if (l.target !== ecoDragged) { l.target.vx -= fx; l.target.vy -= fy; }
+        }
+
+        for (let i = 0; i < ecoNodes.length; i++) {
+          const n = ecoNodes[i];
+          if (n === ecoDragged) continue;
+          n.vx *= 0.86;
+          n.vy *= 0.86;
+          n.x += n.vx;
+          n.y += n.vy;
+          n.x = Math.max(54, Math.min(ecoW - 54, n.x));
+          n.y = Math.max(76, Math.min(ecoH - 46, n.y));
+        }
+
+        const activeNode = ecoDragged || ecoHovered || ecoPinned;
+
+        // 2. Draw relationship edges
+        for (let i = 0; i < ecoLinks.length; i++) {
+          const l = ecoLinks[i];
+          const isFocus = activeNode && (l.source === activeNode || l.target === activeNode);
+          const filterMatch = ecoFilter === 'all' || l.source.group === ecoFilter || l.target.group === ecoFilter;
+
+          ecoCtx.beginPath();
+          ecoCtx.moveTo(l.source.x, l.source.y);
+          ecoCtx.lineTo(l.target.x, l.target.y);
+          if (isFocus) {
+            ecoCtx.strokeStyle = 'rgba(255, 84, 27, 0.78)';
+            ecoCtx.lineWidth = 1.7;
+          } else if (activeNode || !filterMatch) {
+            ecoCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ecoCtx.lineWidth = 0.8;
+          } else {
+            ecoCtx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+            ecoCtx.lineWidth = 1;
+          }
+          ecoCtx.stroke();
+        }
+
+        // 3. Draw circular avatar nodes & name labels
+        for (let i = 0; i < ecoNodes.length; i++) {
+          const n = ecoNodes[i];
+          const lit = isNodeHighlighted(n, activeNode);
+          const isExact = n === activeNode;
+          const color = ECO_COLORS[n.group] || '#FFFFFF';
+          const drawR = isExact ? n.r + 3 : n.r;
+
+          ecoCtx.save();
+          ecoCtx.globalAlpha = lit ? 1.0 : 0.16;
+
+          if (isExact || n.id === 'hub') {
+            const halo = ecoCtx.createRadialGradient(n.x, n.y, drawR * 0.6, n.x, n.y, drawR * 2.1);
+            halo.addColorStop(0, isExact ? 'rgba(255, 84, 27, 0.45)' : 'rgba(255, 84, 27, 0.24)');
+            halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ecoCtx.fillStyle = halo;
+            ecoCtx.beginPath();
+            ecoCtx.arc(n.x, n.y, drawR * 2.1, 0, Math.PI * 2);
+            ecoCtx.fill();
+          }
+
+          drawMemberAvatar(ecoCtx, n, drawR, isExact ? '#FFFFFF' : color);
+
+          ecoCtx.font = isExact || n.id === 'hub'
+            ? '700 12.5px Inter, "Noto Sans SC", sans-serif'
+            : '600 12px Inter, "Noto Sans SC", sans-serif';
+          ecoCtx.textAlign = 'center';
+          ecoCtx.textBaseline = 'top';
+          ecoCtx.fillStyle = isExact ? '#FFFFFF' : 'rgba(243, 242, 237, 0.88)';
+          ecoCtx.fillText(n.name, n.x, n.y + drawR + 7);
+          ecoCtx.restore();
+        }
+
+        updateEcoCard(ecoDragged ? null : activeNode);
+        ecoRaf = requestAnimationFrame(renderEcoGraph);
+      }
+
+      function startEcoGraph() {
+        if (ecoRunning) return;
+        ecoRunning = true;
+        resizeEcoGraph(ecoNodes.length === 0);
+        ecoRaf = requestAnimationFrame(renderEcoGraph);
+      }
+
+      function stopEcoGraph() {
+        ecoRunning = false;
+        if (ecoRaf) { cancelAnimationFrame(ecoRaf); ecoRaf = null; }
+      }
+
+      function findEcoNodeAt(x, y) {
+        for (let i = ecoNodes.length - 1; i >= 0; i--) {
+          const n = ecoNodes[i];
+          if (Math.hypot(n.x - x, n.y - y) <= n.r + 8) return n;
+        }
+        return null;
+      }
+
+      function getEcoCoords(clientX, clientY) {
+        const rect = ecoCanvas.getBoundingClientRect();
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      ecoCanvas.addEventListener('mousemove', (e) => {
+        const pos = getEcoCoords(e.clientX, e.clientY);
+        if (ecoDragged) {
+          ecoDragged.x = Math.max(46, Math.min(ecoW - 46, pos.x));
+          ecoDragged.y = Math.max(66, Math.min(ecoH - 40, pos.y));
+          ecoDragged.vx = 0; ecoDragged.vy = 0;
+          return;
+        }
+        ecoHovered = findEcoNodeAt(pos.x, pos.y);
+        ecoCanvas.style.cursor = ecoHovered ? 'pointer' : 'grab';
+      });
+
+      ecoCanvas.addEventListener('mousedown', (e) => {
+        const pos = getEcoCoords(e.clientX, e.clientY);
+        const hit = findEcoNodeAt(pos.x, pos.y);
+        if (hit) {
+          ecoDragged = hit;
+          ecoPinned = hit;
+          ecoCanvas.classList.add('dragging');
+        } else {
+          ecoPinned = null;
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (ecoDragged) {
+          ecoDragged = null;
+          ecoCanvas.classList.remove('dragging');
+        }
+      });
+
+      ecoCanvas.addEventListener('mouseleave', () => { ecoHovered = null; });
+
+      ecoCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const pos = getEcoCoords(e.touches[0].clientX, e.touches[0].clientY);
+          const hit = findEcoNodeAt(pos.x, pos.y);
+          ecoPinned = hit || null;
+          ecoDragged = hit || null;
+        }
+      }, { passive: true });
+
+      ecoCanvas.addEventListener('touchmove', (e) => {
+        if (ecoDragged && e.touches.length > 0) {
+          const pos = getEcoCoords(e.touches[0].clientX, e.touches[0].clientY);
+          ecoDragged.x = Math.max(46, Math.min(ecoW - 46, pos.x));
+          ecoDragged.y = Math.max(66, Math.min(ecoH - 40, pos.y));
+        }
+      }, { passive: true });
+
+      ecoCanvas.addEventListener('touchend', () => { ecoDragged = null; });
+
+      document.querySelectorAll('[data-ecofilter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ecoFilter = btn.dataset.ecofilter;
+          ecoPinned = null;
+          document.querySelectorAll('[data-ecofilter]').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('ecoResetBtn').addEventListener('click', () => {
+        ecoPinned = null;
+        ecoFilter = 'all';
+        document.querySelectorAll('[data-ecofilter]').forEach(b => b.classList.toggle('active', b.dataset.ecofilter === 'all'));
+        initEcoGraphData();
+      });
+
+      window.addEventListener('resize', () => {
+        if (ecoRunning) resizeEcoGraph(false);
+      });
+      // Eco graph starts when entering Page 2 Tab 03
+
+      /* ======================================================
+         2B. PAGE 3 INTERACTIVE ROLE WORKBENCH (三类角色)
+         ====================================================== */
+      const ROLES_DATA = {
+        enterprise: {
+          kicker: 'ROLE 01 // ENTERPRISE · 企业层（出题人）',
+          pain: '「听过很多 AI 概念，也看过不少演示，但不知道怎么在自家工厂、门店或业务里真正降本提效。」',
+          steps: [
+            { title: '把真问题摆上桌', desc: '梳理企业高频耗时环节，提供脱敏后的真实业务样本与明确的验收红线。' },
+            { title: '用业务视角把关点评', desc: '在实战共创中指出「哪些地方不符合真实业务要求」，直接校正方案方向。' },
+            { title: '低试错验证并对接落地', desc: '在真实共创中看到可运行的原型与对比结果，再与靠谱技术团队深入对接。' }
+          ],
+          example: '示例切入方向（非已完结案例）：家具/制造商品图保真、工厂报价单自动核算、外贸询盘多语种自动回复、门店与社媒内容效率提升等。',
+          gains: [
+            { title: '直面可验证的真实方案', pill: '事 · 真落地', desc: '不再听空泛 PPT 吹嘘，基于自家脱敏样本直接看两版迭代对比效果。' },
+            { title: '筛选本地靠谱技术伙伴', pill: '人 · 强连接', desc: '在共同解题的过程中看清技术人的真实交付能力与配合度，降低试错成本。' },
+            { title: '积累企业内部 AI 认知与人才', pill: '学 · 内造血', desc: '团队新人也可以一起参与实战课题，把外部方法沉淀为企业自己的日常能力。' }
+          ],
+          loopIndex: 0
+        },
+        tech: {
+          kicker: 'ROLE 02 // BUILDER · 技术层（解题人）',
+          pain: '「手里有 AI 编程、自动化或视觉工具能力，但缺真实的本地产业场景、真实客户反馈和靠谱的展示舞台。」',
+          steps: [
+            { title: '拆解真实产业难题', desc: '接手企业脱敏真题，梳理清晰的工具边界、工作流路径与实操步骤。' },
+            { title: '亮出真本事与可跑通 Demo', desc: '在线上共创点评或线下「只看真活」交流中，直接演示正在跑的工具、工作流或硬件原型。' },
+            { title: '沉淀署名白盒案例资产', desc: '把踩坑经验、提示词与工作流整理进飞书共享知识库，形成长期可查的个人能力背书。' }
+          ],
+          example: '典型能力匹配方向：AI 编程与自动化工作流（Coze / Dify / n8n）、企业流程改造、AI 视觉内容生成、AI 硬件原型探索等。',
+          gains: [
+            { title: '永久署名与专业身份背书', pill: '名 · 立口碑', desc: '每一张白盒案例卡与实战点评都有贡献者署名，成为面向本地企业的硬核名片。' },
+            { title: '直连真实 B 端产业需求', pill: '利 · 拓机会', desc: '在共创与线下切磋中直接对话制造业、电商、外贸老板，让真本事遇见真需求。' },
+            { title: '跨领域组队与能力互补', pill: '事 · 齐共创', desc: '结识同城一线开发者与业务专家，把一个人的想法组队做成完整作品。' }
+          ],
+          loopIndex: 1
+        },
+        learner: {
+          kicker: 'ROLE 03 // LEARNER · 学习层（学题人）',
+          pain: '「收藏了一堆教程和工具，依然不知道第一步该怎么动手，一个人学很容易半途而废。」',
+          steps: [
+            { title: '拿真实脱敏课题组队练手', desc: '跳过空洞概念，跟着技术拆解步骤与小组伙伴一起，从零做出自己的「第一版作品」。' },
+            { title: '拿技术 + 业务双视角点评', desc: '既听技术人讲工具技巧与边界，也听企业方讲真实业务标准，快速迭代出「第二版」。' },
+            { title: '从学习者成长为助教与伙伴', desc: '通过持续交付作业、整理纪要或参与案例共创，逐步解锁认证实战身份与项目协同机会。' }
+          ],
+          example: '适合起步方式：从飞书「新手启程」指引与轻量化实操任务入手，哪怕零编程基础也能跟着拆解步骤跑出第一个可用成果。',
+          gains: [
+            { title: '告别焦虑，建立实战判断力', pill: '学 · 真动手', desc: '知道什么工具能解决什么真问题、边界在哪里，而不是盲目追逐每天的新名词。' },
+            { title: '融入跨圈层真实人脉场', pill: '人 · 找同频', desc: '和东莞本地的创业者、开发者、职场实干派并肩做事，打破信息茧房。' },
+            { title: '看得见的成长与项目机会', pill: '名与事 · 共成长', desc: '优秀成果永久署名沉淀，表现突出者可成长为实战助教或参与本地项目协同。' }
+          ],
+          loopIndex: 2
+        }
+      };
+
+      const roleWorkbenchEl = document.getElementById('roleWorkbench');
+
+      function renderRole(roleKey) {
+        const d = ROLES_DATA[roleKey];
+        const loopLabels = ['企业出题', '技术解题', '小白学题'];
+        roleWorkbenchEl.innerHTML = `
+          <div class="role-panel-box">
+            <div>
+              <div class="rw-kicker">${d.kicker}</div>
+              <div class="rw-pain">${d.pain}</div>
+              <div class="rw-steps-title">你在智造场怎么参与</div>
+              <div class="rw-step-list">
+                ${d.steps.map((s, idx) => `
+                  <div class="rw-step">
+                    <span class="rw-step-idx">0${idx + 1}</span>
+                    <div class="rw-step-text"><strong>${s.title}</strong>：${s.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="rw-example-box">
+              <span>NOTE //</span>${d.example}
+            </div>
+          </div>
+
+          <div class="role-panel-box">
+            <div>
+              <div class="rw-kicker">VALUE OUTPUT // 你能拿到的真实价值</div>
+              <div class="gain-list">
+                ${d.gains.map(g => `
+                  <div class="gain-card">
+                    <div class="gain-head">
+                      <h4>${g.title}</h4>
+                      <span class="gain-pill">${g.pill}</span>
+                    </div>
+                    <p>${g.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="eco-loop">
+              <div class="eco-loop-label">ECOSYSTEM POSITION // 你在三层共创闭环中的位置</div>
+              <div class="eco-nodes">
+                ${loopLabels.map((lbl, i) => `
+                  <div class="eco-node ${i === d.loopIndex ? 'current' : ''}">${lbl}</div>
+                  ${i < 2 ? '<span class="eco-arrow">→</span>' : ''}
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.role-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.role;
+          document.querySelectorAll('.role-card-btn').forEach(b => {
+            const act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
+          renderRole(key);
+        });
+      });
+      renderRole('enterprise');
+
+      /* ======================================================
+         2C. PAGE 4 AI FORGE TOOLBOX (智能体广场 + 学习资料库)
+         ====================================================== */
+      // 独立数据配置区：后续新增智能体或学习资料，只需在此数组增减条目（或改为读取 toolbox.json）
+      const TOOLBOX_DATA = {
+        agents: [
+          {
+            id: 'ag-quote',
+            category: '企业提效',
+            badge: 'AGENT · 企业提效',
+            status: '🔒 社群专属',
+            title: '工厂报价与询价拆解助手',
+            desc: '针对制造企业高频询价与报价核算需求，辅助拆解规格参数、核对成本项并生成结构化报价草稿。',
+            tags: ['制造业', '报价核算'],
+            audience: '企业主 / 业务跟单',
+            platform: 'Coze / Dify 智能体位',
+            usage: '输入客户询价单或规格表 → 输出核对要点与报价初稿。加入社群后即可在群内 / 飞书空间获取体验入口。',
+            url: ''
+          },
+          {
+            id: 'ag-trade',
+            category: '外贸与内容',
+            badge: 'AGENT · 跨境外贸',
+            status: '🔒 社群专属',
+            title: '多语种外贸询盘回复助手',
+            desc: '结合产品卖点与常见客户疑问，快速起草专业地道的多语种询盘回复与跟进邮件。',
+            tags: ['跨境外贸', '多语种'],
+            audience: '外贸业务员 / 老板',
+            platform: '智能体链接位',
+            usage: '粘贴海外客户询盘内容 → 生成多语种专业回复与跟进建议。加入社群后开放完整使用权限。',
+            url: ''
+          },
+          {
+            id: 'ag-visual',
+            category: '电商与视觉',
+            badge: 'AGENT · AI 视觉',
+            status: '🔒 社群专属',
+            title: '电商商品图提示词与分镜助手',
+            desc: '围绕家具、消费品等商品图保真与场景替换需求，自动生成结构化出图提示词与拍摄分镜方案。',
+            tags: ['电商零售', '商品保真'],
+            audience: '电商运营 / 视觉设计师',
+            platform: '工作流 / 智能体位',
+            usage: '描述产品材质与目标场景 → 输出可控出图 Prompt 与避坑要点。加入社群后开放工作流与体验入口。',
+            url: ''
+          },
+          {
+            id: 'ag-sop',
+            category: '企业提效',
+            badge: 'AGENT · 流程改造',
+            status: '🔒 社群专属',
+            title: '企业 AI 痛点诊断与拆解顾问',
+            desc: '帮企业把模糊的「想用 AI」拆解成清晰的业务环节、脱敏样本清单与可验收的落地步骤。',
+            tags: ['真题拆解', '验收标准'],
+            audience: '企业负责人 / 顾问',
+            platform: '智能体链接位',
+            usage: '输入业务现状与耗时环节 → 输出 AI 改造优先级与试跑方案。加入社群后开放使用。',
+            url: ''
+          },
+          {
+            id: 'ag-media',
+            category: '外贸与内容',
+            badge: 'AGENT · 内容社媒',
+            status: '🔒 社群专属',
+            title: '实战案例与短视频脚本助手',
+            desc: '将真实的业务拆解与工具实操过程，快速整理为适合视频号、小红书传播的口播脚本与图文框架。',
+            tags: ['短视频', '内容共创'],
+            audience: 'IP 主理人 / 运营伙伴',
+            platform: '智能体链接位',
+            usage: '输入实战要点与踩坑记录 → 生成多平台内容结构草稿。加入社群后开放使用。',
+            url: ''
+          },
+          {
+            id: 'ag-dev',
+            category: '开发与工作流',
+            badge: 'AGENT · 开发提效',
+            status: '🔒 社群专属',
+            title: '自动化工作流搭建辅助助手',
+            desc: '辅助规划 Coze / Dify / n8n 节点编排、接口字段映射与常见报错排查，加速原型落地。',
+            tags: ['工作流', 'AI 编程'],
+            audience: '开发者 / 进阶学员',
+            platform: '智能体链接位',
+            usage: '描述输入源与目标动作 → 输出工作流节点蓝图与调试建议。加入社群后开放使用。',
+            url: ''
+          }
+        ],
+        resources: [
+          {
+            id: 'res-start',
+            category: '新手启程',
+            badge: 'DOC · 新手地图',
+            status: '🔒 社群专属',
+            title: '00 新手启程与 AI 工具地图',
+            desc: '面向零基础伙伴的入群起步指南：梳理主流工具适用边界、角色自检表与第一份轻量化上手练习。',
+            tags: ['零基础友好', '飞书文档'],
+            audience: 'AI 好奇者 / 新人',
+            platform: '飞书共享知识库',
+            usage: '完整文档与练习包存放于社群飞书共享空间，入群后即可免费浏览与实操。',
+            url: ''
+          },
+          {
+            id: 'res-prompt',
+            category: 'Prompt 与工作流',
+            badge: 'TEMPLATE · 工具超市',
+            status: '🔒 社群专属',
+            title: '实战 Prompt 与工作流模板库',
+            desc: '收录经过本地业务实测的提示词模板与自动化工作流配置文件，按制造业、电商、外贸与职场分类。',
+            tags: ['提示词', '可直接复用'],
+            audience: '全员适用',
+            platform: '飞书共享知识库',
+            usage: '持续更新的高频提示词与自动化模板，入群后在飞书「实战工具超市」直接领取复用。',
+            url: ''
+          },
+          {
+            id: 'res-guide',
+            category: '保姆级教程',
+            badge: 'GUIDE · 实操手册',
+            status: '🔒 社群专属',
+            title: '零代码搭建第一个智能体指南',
+            desc: '手把手演示如何从业务需求出发，一步步配置知识库、提示词与工作流节点，跑通可用原型。',
+            tags: ['保姆级', '手把手'],
+            audience: '学题人 / 职场人',
+            platform: '飞书共享知识库',
+            usage: '完整图文操作手册与配置拆解，入群后在飞书「保姆级教程」板块开放查看。',
+            url: ''
+          },
+          {
+            id: 'res-whitebox',
+            category: '白盒案例卡',
+            badge: 'CASE · 白盒案例',
+            status: '🔒 社群专属',
+            title: '东莞产业白盒案例卡合集',
+            desc: '按 6 大固定字段沉淀：业务痛点、脱敏样本、工具组合、踩坑原因、验收对比与贡献者永久署名。',
+            tags: ['踩坑复盘', '贡献署名'],
+            audience: '企业 / 技术 / 学员',
+            platform: '飞书共享知识库',
+            usage: '社群共创沉淀的核心白盒案例资产，入群后可查阅历期拆解、踩坑复盘与贡献署名。',
+            url: ''
+          },
+          {
+            id: 'res-visual',
+            category: '保姆级教程',
+            badge: 'GUIDE · 视觉实操',
+            status: '🔒 社群专属',
+            title: 'AI 视觉与商品图保真实操笔记',
+            desc: '总结商品图换背景、材质细节保持与风格统一的核心参数和常见翻车点，直面电商刚需。',
+            tags: ['AI 视觉', '避坑清单'],
+            audience: '电商运营 / 创作者',
+            platform: '飞书共享知识库',
+            usage: '包含完整参数记录与避坑清单，入群后在飞书知识库直接查阅。',
+            url: ''
+          },
+          {
+            id: 'res-coding',
+            category: 'Prompt 与工作流',
+            badge: 'GUIDE · AI 编程',
+            status: '🔒 社群专属',
+            title: 'AI 辅助编程与自动化实战笔记',
+            desc: '面向想用 AI 写网页、做小工具和脚本的伙伴，涵盖需求拆解、调试技巧与项目发布流程。',
+            tags: ['AI 编程', '自动化'],
+            audience: '开发者 / 进阶探索者',
+            platform: '飞书共享知识库',
+            usage: '涵盖需求拆解、调试思路与发布流程，入群后在飞书知识库开放阅读。',
+            url: ''
+          }
+        ]
+      };
+
+      const tbGrid = document.getElementById('tbGrid');
+      const tbFilters = document.getElementById('tbFilters');
+      const tbSearchInput = document.getElementById('tbSearchInput');
+      const tbModal = document.getElementById('tbModal');
+      const tbModalBadge = document.getElementById('tbModalBadge');
+      const tbModalTitle = document.getElementById('tbModalTitle');
+      const tbModalDesc = document.getElementById('tbModalDesc');
+      const tbModalSpecs = document.getElementById('tbModalSpecs');
+
+
+      let tbMode = 'agents';
+      let tbCategory = '全部';
+      let tbQuery = '';
+      let activeTbItem = null;
+
+      document.getElementById('cntAgents').textContent = TOOLBOX_DATA.agents.length;
+      document.getElementById('cntResources').textContent = TOOLBOX_DATA.resources.length;
+
+      function renderToolboxFilters() {
+        const list = TOOLBOX_DATA[tbMode];
+        const cats = ['全部', ...Array.from(new Set(list.map(item => item.category)))];
+        if (!cats.includes(tbCategory)) tbCategory = '全部';
+
+        tbFilters.innerHTML = cats.map(c => `
+          <button type="button" class="tb-filter-pill ${c === tbCategory ? 'active' : ''}" data-tbcat="${c}">${c}</button>
+        `).join('');
+
+        tbFilters.querySelectorAll('[data-tbcat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            tbCategory = btn.dataset.tbcat;
+            renderToolboxFilters();
+            renderToolboxGrid();
+          });
+        });
+      }
+
+      function openTbModal(item) {
+        activeTbItem = item;
+        tbModalBadge.textContent = item.badge;
+        tbModalTitle.textContent = item.title;
+        tbModalDesc.textContent = item.desc;
+        tbModalSpecs.innerHTML = `
+          <div class="tb-spec"><span>AUDIENCE // 适用对象</span><strong>${item.audience}</strong></div>
+          <div class="tb-spec"><span>PLATFORM // 载体位置</span><strong>${item.platform}</strong></div>
+          <div class="tb-spec" style="grid-column: 1 / -1;"><span>ACCESS // 预览说明与获取方式</span><strong>${item.usage}</strong></div>
+        `;
+        tbModal.classList.add('open');
+      }
+
+      function renderToolboxGrid() {
+        const q = tbQuery.trim().toLowerCase();
+        const items = TOOLBOX_DATA[tbMode].filter(item => {
+          const catOk = tbCategory === '全部' || item.category === tbCategory;
+          const searchOk = !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.tags.some(t => t.toLowerCase().includes(q));
+          return catOk && searchOk;
+        });
+
+        if (items.length === 0) {
+          tbGrid.innerHTML = '<div class="tb-empty">没有找到匹配的智能体或资料，试试换个关键词或切换「全部」分类。</div>';
+          return;
+        }
+
+        tbGrid.innerHTML = items.map(item => `
+          <button type="button" class="tb-card" data-tbid="${item.id}">
+            <div>
+              <div class="tb-card-top">
+                <span class="tb-type-badge">${item.badge}</span>
+                <span class="tb-status-tag">${item.status}</span>
+              </div>
+              <div class="tb-card-title">${item.title}</div>
+              <div class="tb-card-desc">${item.desc}</div>
+            </div>
+            <div class="tb-card-foot">
+              <div class="tb-tags">
+                ${item.tags.map(t => `<span class="tb-mini-tag">${t}</span>`).join('')}
+              </div>
+              <span class="tb-open-hint">浏览简介 →</span>
+            </div>
+          </button>
+        `).join('');
+
+        tbGrid.querySelectorAll('.tb-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const found = items.find(x => x.id === card.dataset.tbid);
+            if (found) openTbModal(found);
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-tbmode]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          tbMode = tab.dataset.tbmode;
+          tbCategory = '全部';
+          document.querySelectorAll('[data-tbmode]').forEach(t => {
+            const act = t === tab;
+            t.classList.toggle('active', act);
+            t.setAttribute('aria-selected', String(act));
+          });
+          renderToolboxFilters();
+          renderToolboxGrid();
+        });
+      });
+
+      tbSearchInput.addEventListener('input', (e) => {
+        tbQuery = e.target.value;
+        renderToolboxGrid();
+      });
+
+      document.getElementById('tbModalClose').addEventListener('click', () => tbModal.classList.remove('open'));
+      tbModal.addEventListener('click', (e) => {
+        if (e.target === tbModal) tbModal.classList.remove('open');
+      });
+      document.getElementById('tbModalJoinBtn').addEventListener('click', () => {
+        tbModal.classList.remove('open');
+        navigateTo('join');
+      });
+
+
+      renderToolboxFilters();
+      renderToolboxGrid();
+
+      /* ======================================================
+         2D. PAGE 5 JOIN INTRO GENERATOR & QR MODAL (加入社群)
+         ====================================================== */
+      let selectedJoinRole = '企业出题人';
+      let selectedJoinTopic = '制造业与工厂';
+      const joinIntroPreview = document.getElementById('joinIntroPreview');
+
+      function updateJoinIntro() {
+        const goalMap = {
+          '企业出题人': '希望带着真实业务痛点与脱敏样本，一起探索可落地的 AI 降本提效方案',
+          '技术解题人': '希望直面本地真实产业场景，用可运行的工具与工作流参与实战解题并沉淀案例',
+          '学习学题人': '希望跟着真实课题组队实操、拿双视角点评，从零开始跑通属于自己的 AI 作品'
+        };
+        joinIntroPreview.textContent = `你好！我是来自【${selectedJoinRole}】方向的伙伴，目前最关注【${selectedJoinTopic}】，${goalMap[selectedJoinRole]}。期待加入 AI FORGE｜智造场 和大家一起动手共创！`;
+      }
+
+      document.querySelectorAll('[data-jrole]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedJoinRole = btn.dataset.jrole;
+          document.querySelectorAll('[data-jrole]').forEach(b => b.classList.toggle('active', b === btn));
+          updateJoinIntro();
+        });
+      });
+
+      document.querySelectorAll('[data-jtopic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedJoinTopic = btn.dataset.jtopic;
+          document.querySelectorAll('[data-jtopic]').forEach(b => b.classList.toggle('active', b === btn));
+          updateJoinIntro();
+        });
+      });
+
+      document.getElementById('copyIntroBtn').addEventListener('click', () => {
+        const text = joinIntroPreview.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('入群自我介绍已复制，可直接粘贴发送！');
+          }).catch(() => {
+            showToast('请手动选中上方文字复制');
+          });
+        } else {
+          showToast('请手动选中上方文字复制');
+        }
+      });
+
+      const qrModal = document.getElementById('qrModal');
+      document.getElementById('openQrModalBtn').addEventListener('click', () => qrModal.classList.add('open'));
+      document.getElementById('closeQrModalBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) qrModal.classList.remove('open');
+      });
+
+      updateJoinIntro();
+
+
+
+
+      /* ======================================================
+         3. PAGE 1 ENGINE: FINE-GRAIN MICRO-PARTICLES + TECH BACKDROP
+         ====================================================== */
+      const stage = document.getElementById('heroStage');
+      const bgCanvas = document.getElementById('bgTechCanvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const pCanvas = document.getElementById('particleCanvas');
+      const ctx = pCanvas.getContext('2d');
+      const coordReadout = document.getElementById('coordReadout');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let particles = [];
+      let techNodes = [];
+      let rafId = null;
+      let currentMode = 'combo';
+      let lastTime = 0;
+      let tick = 0;
+      let isEngineRunning = false;
+
+      const BRUSH_PRESETS = [
+        { label: '超细', radius: 38, maxSpeedBonus: 10, radialForce: 15, swipeFactor: 0.78, curl: 0.28, springMin: 0.015, springMax: 0.028, frictionMin: 0.91, frictionMax: 0.945, trailAlpha: 0.36, graceFrames: 18 },
+        { label: '精准', radius: 58, maxSpeedBonus: 14, radialForce: 18, swipeFactor: 0.85, curl: 0.32, springMin: 0.013, springMax: 0.026, frictionMin: 0.915, frictionMax: 0.95, trailAlpha: 0.32, graceFrames: 22 },
+        { label: '适中', radius: 90, maxSpeedBonus: 20, radialForce: 21, swipeFactor: 0.92, curl: 0.35, springMin: 0.011, springMax: 0.023, frictionMin: 0.92, frictionMax: 0.955, trailAlpha: 0.28, graceFrames: 26 }
+      ];
+      let brushIndex = 1;
+
+      const PATH_D = new Path2D('M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z');
+      const PATH_G = new Path2D('M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z');
+      const PATH_TOP = new Path2D('M120 0L240 69.28203L204 90.06664L84 20.78461Z');
+
+      const pointer = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, vx: 0, vy: 0, active: false, justEntered: true };
+      const shockwaves = [];
+
+      function buildTechNodes() {
+        const count = Math.min(34, Math.max(16, Math.floor((width * height) / 36000)));
+        techNodes = [];
+        for (let i = 0; i < count; i++) {
+          techNodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.24,
+            vy: (Math.random() - 0.5) * 0.24,
+            r: 1 + Math.random() * 1.2,
+            orange: Math.random() < 0.26
+          });
+        }
+      }
+
+      function sampleCanvasRegion(drawFn, step, isText) {
+        const off = document.createElement('canvas');
+        off.width = width;
+        off.height = height;
+        const octx = off.getContext('2d');
+        octx.clearRect(0, 0, width, height);
+        drawFn(octx);
+        const imgData = octx.getImageData(0, 0, width, height).data;
+        const pts = [];
+        for (let y = 0; y < height; y += step) {
+          for (let x = 0; x < width; x += step) {
+            const idx = (y * width + x) * 4;
+            if (imgData[idx + 3] > 135) {
+              const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+              pts.push({ x, y, isOrange: r > 200 && g < 140 && b < 90, isText });
+            }
+          }
+        }
+        return pts;
+      }
+
+      function sampleTargets(mode) {
+        const minSide = Math.min(width, height);
+        let targets = [];
+        if (mode === 'combo') {
+          const cubeScale = Math.max(0.42, Math.min(minSide / 540, 0.96));
+          const cubeW = 240 * cubeScale, cubeH = 261 * cubeScale;
+          const cx = (width - cubeW) / 2, cy = height * 0.37 - cubeH * 0.54;
+          const cubePts = sampleCanvasRegion((octx) => {
+            octx.save(); octx.translate(cx, cy); octx.scale(cubeScale, cubeScale);
+            octx.fillStyle = '#FFFFFF'; octx.fill(PATH_D, 'evenodd'); octx.fill(PATH_G, 'evenodd');
+            octx.fillStyle = '#FF541B'; octx.fill(PATH_TOP, 'evenodd'); octx.restore();
+          }, 3, false);
+          const textPts = sampleCanvasRegion((octx) => {
+            const fontSize = Math.max(24, Math.min(width * 0.048, 50));
+            octx.font = `700 ${fontSize}px Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+            octx.textAlign = 'center'; octx.textBaseline = 'middle';
+            octx.fillStyle = '#FFFFFF';
+            octx.fillText('AI FORGE | 智造场', width / 2, cy + cubeH + Math.max(44, fontSize * 1.12));
+          }, 2, true);
+          targets = cubePts.concat(textPts);
+        } else if (mode === 'logo') {
+          const cubeScale = Math.max(0.64, Math.min(minSide / 380, 1.35));
+          const cubeW = 240 * cubeScale, cubeH = 261 * cubeScale;
+          const cx = (width - cubeW) / 2, cy = height * 0.44 - cubeH * 0.5;
+          targets = sampleCanvasRegion((octx) => {
+            octx.save(); octx.translate(cx, cy); octx.scale(cubeScale, cubeScale);
+            octx.fillStyle = '#FFFFFF'; octx.fill(PATH_D, 'evenodd'); octx.fill(PATH_G, 'evenodd');
+            octx.fillStyle = '#FF541B'; octx.fill(PATH_TOP, 'evenodd'); octx.restore();
+          }, 3, false);
+        } else {
+          targets = sampleCanvasRegion((octx) => {
+            const f1 = Math.max(28, Math.min(width * 0.062, 66));
+            octx.textAlign = 'center'; octx.textBaseline = 'middle';
+            octx.font = `800 ${f1}px Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif`;
+            octx.fillStyle = '#FFFFFF'; octx.fillText('让真问题，', width / 2, height * 0.39);
+            octx.fillStyle = '#FF541B'; octx.fillText('遇见真解法。', width / 2, height * 0.39 + f1 * 1.38);
+          }, width < 760 ? 2 : 3, true);
+        }
+        if (targets.length > 9500) {
+          const keepRatio = 9500 / targets.length;
+          return targets.filter((t) => t.isText || Math.random() < keepRatio);
+        }
+        return targets;
+      }
+
+      function applyTargets(targets, explodeStart) {
+        const nextParticles = [];
+        const existingCount = particles.length;
+        const cfg = BRUSH_PRESETS[brushIndex];
+        for (let i = 0; i < targets.length; i++) {
+          const t = targets[i];
+          const randMass = 0.68 + Math.random() * 0.88;
+          const randT = Math.random();
+          const springBase = cfg.springMin + randT * (cfg.springMax - cfg.springMin);
+          const frictionBase = cfg.frictionMin + (1 - randT) * (cfg.frictionMax - cfg.frictionMin);
+          const baseSize = t.isText ? 1.45 : (t.isOrange ? 1.9 : 1.75);
+          if (!explodeStart && existingCount > 0) {
+            const prev = particles[i % existingCount];
+            nextParticles.push({
+              x: prev.x, y: prev.y, vx: prev.vx * 0.6 + (Math.random() - 0.5) * 1.8, vy: prev.vy * 0.6 + (Math.random() - 0.5) * 1.8,
+              ox: t.x, oy: t.y, isOrange: t.isOrange, isText: t.isText, mass: randMass, springNorm: randT,
+              spring: springBase, friction: frictionBase, size: baseSize, phase: Math.random() * Math.PI * 2,
+              grace: 4 + Math.floor(Math.random() * 8), spin: Math.random() < 0.5 ? -1 : 1
+            });
+          } else {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 70 + Math.random() * Math.min(width, height) * 0.34;
+            nextParticles.push({
+              x: t.x + Math.cos(angle) * dist, y: t.y + Math.sin(angle) * dist,
+              vx: (Math.random() - 0.5) * 3.2, vy: (Math.random() - 0.5) * 3.2,
+              ox: t.x, oy: t.y, isOrange: t.isOrange, isText: t.isText, mass: randMass, springNorm: randT,
+              spring: springBase, friction: frictionBase, size: baseSize, phase: Math.random() * Math.PI * 2,
+              grace: 0, spin: Math.random() < 0.5 ? -1 : 1
+            });
+          }
+        }
+        particles = nextParticles;
+      }
+
+      function updateParticlePhysicsParams() {
+        const cfg = BRUSH_PRESETS[brushIndex];
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.spring = cfg.springMin + p.springNorm * (cfg.springMax - cfg.springMin);
+          p.friction = cfg.frictionMin + (1 - p.springNorm) * (cfg.frictionMax - cfg.frictionMin);
+        }
+      }
+
+      function triggerBurst(cx, cy, strength) {
+        const cfg = BRUSH_PRESETS[brushIndex];
+        const radius = Math.max(115, cfg.radius * 2.2);
+        shockwaves.push({ x: cx, y: cy, r: 8, maxR: radius * 0.9, alpha: 0.55 });
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const dx = p.x - cx, dy = p.y - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (dist < radius) {
+            const ratio = 1 - dist / radius;
+            const force = (0.3 + ratio * 0.9) * strength / p.mass;
+            const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.55;
+            p.vx += Math.cos(angle) * force;
+            p.vy += Math.sin(angle) * force;
+            p.grace = Math.max(p.grace, Math.floor(cfg.graceFrames * (0.65 + Math.random() * 0.75)));
+          }
+        }
+      }
+
+      function resizeCanvas() {
+        if (currentPage !== 'home') return;
+        const rect = stage.getBoundingClientRect();
+        width = Math.max(320, Math.floor(rect.width));
+        height = Math.max(520, Math.floor(rect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        bgCanvas.width = width * dpr; bgCanvas.height = height * dpr;
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pCanvas.width = width * dpr; pCanvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+
+        buildTechNodes();
+        applyTargets(sampleTargets(currentMode), particles.length === 0);
+      }
+
+      function distToSegmentSq(px, py, ax, ay, bx, by) {
+        const abx = bx - ax, aby = by - ay, abLenSq = abx * abx + aby * aby;
+        if (abLenSq < 0.0001) {
+          const dx = px - ax, dy = py - ay;
+          return { dSq: dx * dx + dy * dy, cx: ax, cy: ay };
+        }
+        let t = ((px - ax) * abx + (py - ay) * aby) / abLenSq;
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        const cx = ax + abx * t, cy = ay + aby * t;
+        const dx = px - cx, dy = py - cy;
+        return { dSq: dx * dx + dy * dy, cx, cy };
+      }
+
+      function renderTechBackdrop(t, dt) {
+        bgCtx.clearRect(0, 0, width, height);
+        const cx = width * 0.5, cy = height * 0.42;
+        const baseR = Math.min(width, height) * 0.34;
+
+        if (pointer.active) {
+          const spot = bgCtx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
+          spot.addColorStop(0, 'rgba(255, 84, 27, 0.09)');
+          spot.addColorStop(0.45, 'rgba(255, 255, 255, 0.025)');
+          spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          bgCtx.fillStyle = spot;
+          bgCtx.fillRect(pointer.x - 240, pointer.y - 240, 480, 480);
+
+          const step = 56;
+          const startX = Math.floor((pointer.x - 180) / step) * step, endX = pointer.x + 180;
+          const startY = Math.floor((pointer.y - 180) / step) * step, endY = pointer.y + 180;
+          bgCtx.lineWidth = 1;
+          for (let gx = startX; gx <= endX; gx += step) {
+            for (let gy = startY; gy <= endY; gy += step) {
+              const d = Math.hypot(gx - pointer.x, gy - pointer.y);
+              if (d < 175) {
+                bgCtx.strokeStyle = `rgba(255, 84, 27, ${(1 - d / 175) * 0.35})`;
+                bgCtx.beginPath();
+                bgCtx.moveTo(gx - 3.5, gy); bgCtx.lineTo(gx + 3.5, gy);
+                bgCtx.moveTo(gx, gy - 3.5); bgCtx.lineTo(gx, gy + 3.5);
+                bgCtx.stroke();
+              }
+            }
+          }
+        }
+
+        bgCtx.save();
+        bgCtx.translate(cx, cy);
+        bgCtx.save();
+        bgCtx.rotate(t * 0.09);
+        bgCtx.beginPath(); bgCtx.setLineDash([4, 14]);
+        bgCtx.arc(0, 0, baseR * 1.18, 0, Math.PI * 2);
+        bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.065)'; bgCtx.lineWidth = 1; bgCtx.stroke();
+        bgCtx.setLineDash([]); bgCtx.restore();
+
+        bgCtx.save();
+        bgCtx.rotate(-t * 0.14);
+        bgCtx.strokeStyle = 'rgba(255, 84, 27, 0.24)'; bgCtx.lineWidth = 1.2;
+        for (let k = 0; k < 3; k++) {
+          const a = k * (Math.PI * 2 / 3);
+          bgCtx.beginPath(); bgCtx.arc(0, 0, baseR * 0.96, a, a + 0.38); bgCtx.stroke();
+        }
+        bgCtx.restore();
+        bgCtx.restore();
+
+        const maxLinkDist = 135;
+        for (let i = 0; i < techNodes.length; i++) {
+          const n = techNodes[i];
+          n.x += n.vx * dt; n.y += n.vy * dt;
+          if (n.x < 20 || n.x > width - 20) n.vx *= -1;
+          if (n.y < 20 || n.y > height - 20) n.vy *= -1;
+          for (let j = i + 1; j < techNodes.length; j++) {
+            const m = techNodes[j];
+            const dx = n.x - m.x, dy = n.y - m.y, dSq = dx * dx + dy * dy;
+            if (dSq < maxLinkDist * maxLinkDist) {
+              const a = (1 - Math.sqrt(dSq) / maxLinkDist) * 0.085;
+              bgCtx.strokeStyle = (n.orange || m.orange) ? `rgba(255, 84, 27, ${a * 1.25})` : `rgba(255, 255, 255, ${a})`;
+              bgCtx.lineWidth = 0.8;
+              bgCtx.beginPath(); bgCtx.moveTo(n.x, n.y); bgCtx.lineTo(m.x, m.y); bgCtx.stroke();
+            }
+          }
+          bgCtx.fillStyle = n.orange ? 'rgba(255, 84, 27, 0.42)' : 'rgba(255, 255, 255, 0.24)';
+          bgCtx.beginPath(); bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2); bgCtx.fill();
+        }
+
+        for (let s = shockwaves.length - 1; s >= 0; s--) {
+          const sw = shockwaves[s];
+          sw.r += (sw.maxR - sw.r) * 0.16 * dt + 4 * dt;
+          sw.alpha *= Math.pow(0.87, dt);
+          bgCtx.beginPath(); bgCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          bgCtx.strokeStyle = `rgba(255, 84, 27, ${sw.alpha})`; bgCtx.lineWidth = 1.4; bgCtx.stroke();
+          if (sw.alpha < 0.015) shockwaves.splice(s, 1);
+        }
+      }
+
+      function animate(now) {
+        if (!isEngineRunning) return;
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 16.6667, 2.0);
+        lastTime = now;
+        tick += 0.015 * dt;
+
+        const cfg = BRUSH_PRESETS[brushIndex];
+        renderTechBackdrop(tick, dt);
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = `rgba(0, 0, 0, ${cfg.trailAlpha})`;
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over';
+
+        const pvx = pointer.active ? pointer.vx : 0;
+        const pvy = pointer.active ? pointer.vy : 0;
+        const pointerSpeed = Math.sqrt(pvx * pvx + pvy * pvy);
+        const effRadius = cfg.radius + Math.min(pointerSpeed * 0.3, cfg.maxSpeedBonus);
+        const rSq = effRadius * effRadius;
+
+        ctx.fillStyle = '#F4F3EE';
+        const orangeQueue = [];
+        const emberQueue = [];
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const jitter = p.isText ? 0.12 : 0.25;
+          const targetX = p.ox + Math.cos(tick + p.phase) * jitter;
+          const targetY = p.oy + Math.sin(tick * 1.1 + p.phase) * jitter;
+
+          if (pointer.active) {
+            const hit = distToSegmentSq(p.x, p.y, pointer.prevX, pointer.prevY, pointer.x, pointer.y);
+            if (hit.dSq < rSq && hit.dSq > 0.0001) {
+              const dist = Math.sqrt(hit.dSq);
+              const ratio = 1 - dist / effRadius;
+              const smooth = ratio * (1.2 - 0.2 * ratio);
+              const nx = (p.x - hit.cx) / dist, ny = (p.y - hit.cy) / dist;
+              const blast = (smooth * cfg.radialForce) / p.mass;
+              const curlX = -ny * p.spin * smooth * cfg.radialForce * cfg.curl / p.mass;
+              const curlY = nx * p.spin * smooth * cfg.radialForce * cfg.curl / p.mass;
+              const momentum = (smooth * cfg.swipeFactor) / p.mass;
+
+              p.vx += (nx * blast + curlX + pvx * momentum) * dt;
+              p.vy += (ny * blast + curlY + pvy * momentum) * dt;
+              const newGrace = Math.floor(cfg.graceFrames * smooth * (0.65 + Math.random() * 0.55));
+              if (newGrace > p.grace) p.grace = newGrace;
+            }
+          }
+
+          let springMult = 1.0;
+          if (p.grace > 0) { p.grace -= dt; springMult = 0.08; }
+          p.vx += (targetX - p.x) * p.spring * springMult * dt;
+          p.vy += (targetY - p.y) * p.spring * springMult * dt;
+
+          const damp = Math.pow(p.friction, dt);
+          p.vx *= damp; p.vy *= damp;
+
+          const speedSq = p.vx * p.vx + p.vy * p.vy;
+          if (speedSq > 2025) {
+            const s = 45 / Math.sqrt(speedSq);
+            p.vx *= s; p.vy *= s;
+          }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+
+          if (p.isOrange) orangeQueue.push(p);
+          else if (speedSq > 85) emberQueue.push(p);
+          else ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        }
+
+        ctx.fillStyle = '#FF541B';
+        for (let i = 0; i < orangeQueue.length; i++) {
+          const p = orangeQueue[i];
+          ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+        }
+
+        ctx.fillStyle = '#FF8A5B';
+        for (let i = 0; i < emberQueue.length; i++) {
+          const p = emberQueue[i];
+          const sz = p.size * 1.15;
+          ctx.fillRect(p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+        }
+
+        if (pointer.active) {
+          bgCtx.beginPath(); bgCtx.arc(pointer.x, pointer.y, 3, 0, Math.PI * 2);
+          bgCtx.fillStyle = '#FF541B'; bgCtx.fill();
+          bgCtx.beginPath(); bgCtx.arc(pointer.x, pointer.y, effRadius * 0.42, 0, Math.PI * 2);
+          bgCtx.strokeStyle = 'rgba(255, 84, 27, 0.34)'; bgCtx.lineWidth = 1; bgCtx.stroke();
+        }
+
+        pointer.prevX = pointer.x; pointer.prevY = pointer.y;
+        pointer.vx *= Math.pow(0.74, dt); pointer.vy *= Math.pow(0.74, dt);
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function startParticleEngine() {
+        if (isEngineRunning) return;
+        isEngineRunning = true;
+        resizeCanvas();
+        lastTime = 0;
+        rafId = requestAnimationFrame(animate);
+      }
+
+      function stopParticleEngine() {
+        isEngineRunning = false;
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function updatePointer(clientX, clientY) {
+        const rect = pCanvas.getBoundingClientRect();
+        const nx = clientX - rect.left, ny = clientY - rect.top;
+        if (pointer.justEntered || !pointer.active) {
+          pointer.x = nx; pointer.y = ny; pointer.prevX = nx; pointer.prevY = ny;
+          pointer.vx = 0; pointer.vy = 0; pointer.justEntered = false;
+        } else {
+          pointer.vx = Math.max(-55, Math.min(55, (nx - pointer.x) * 1.1));
+          pointer.vy = Math.max(-55, Math.min(55, (ny - pointer.y) * 1.1));
+          pointer.x = nx; pointer.y = ny;
+        }
+        pointer.active = true;
+        coordReadout.innerHTML = `CURSOR // <b>${String(Math.round(nx)).padStart(4, '0')} , ${String(Math.round(ny)).padStart(4, '0')}</b>`;
+      }
+
+      pCanvas.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+      pCanvas.addEventListener('mouseleave', () => {
+        pointer.active = false; pointer.justEntered = true;
+        coordReadout.innerHTML = 'CURSOR // <b>--- , ---</b>';
+      });
+      pCanvas.addEventListener('click', (e) => {
+        const rect = pCanvas.getBoundingClientRect();
+        triggerBurst(e.clientX - rect.left, e.clientY - rect.top, 26);
+      });
+      pCanvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0]; pointer.justEntered = true; updatePointer(t.clientX, t.clientY);
+          const rect = pCanvas.getBoundingClientRect();
+          triggerBurst(t.clientX - rect.left, t.clientY - rect.top, 22);
+        }
+      }, { passive: true });
+      pCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      pCanvas.addEventListener('touchend', () => { pointer.active = false; pointer.justEntered = true; });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === currentMode));
+          applyTargets(sampleTargets(currentMode), false);
+        });
+      });
+
+      const brushBtn = document.getElementById('brushBtn');
+      brushBtn.addEventListener('click', () => {
+        brushIndex = (brushIndex + 1) % BRUSH_PRESETS.length;
+        brushBtn.textContent = `划过：${BRUSH_PRESETS[brushIndex].label}`;
+        updateParticlePhysicsParams();
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resizeCanvas, 120);
+      });
+
+      // Start Page 1 particle hero immediately on load
+      window.addEventListener('load', () => {
+        if (currentPage === 'home') startParticleEngine();
+      });
+      if (document.readyState === 'complete') {
+        if (currentPage === 'home') startParticleEngine();
+      }
+
+      // Optional dynamic members.json loader (for GitHub Pages / Feishu auto-sync)
+      if (window.location.protocol !== 'file:') {
+        fetch('./members.json', { cache: 'no-store' })
+          .then(res => res.ok ? res.json() : null)
+          .then(data => {
+            if (data && Array.isArray(data.members) && data.members.length > 0) {
+              ECO_MEMBER_NODES.length = 0;
+              data.members.forEach(m => ECO_MEMBER_NODES.push(m));
+              if (Array.isArray(data.edges)) {
+                ECO_EDGES.length = 0;
+                data.edges.forEach(e => ECO_EDGES.push(e));
+              }
+              const allBtn = document.querySelector('[data-ecofilter="all"]');
+              if (allBtn) {
+                const count = Math.max(0, ECO_MEMBER_NODES.filter(m => m.id !== 'hub').length);
+                allBtn.textContent = `全部共创者 (${count})`;
+              }
+              if (ecoNodes.length > 0) initEcoGraphData();
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
