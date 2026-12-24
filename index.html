@@ -2420,7 +2420,7 @@
     .tb-modal-code {
       white-space: pre-wrap;
       word-break: break-word;
-      padding: 14px 66px 14px 14px;
+      padding: 58px 14px 14px;
       border-radius: 10px;
       background: #161716;
       border: 1px solid rgba(17, 18, 17, 0.16);
@@ -2435,12 +2435,17 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      padding: 5px 11px;
-      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 8px;
       border: 1px solid rgba(255, 84, 27, 0.55);
       background: rgba(255, 84, 27, 0.22);
       color: #FFD2C4;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease;
@@ -2461,13 +2466,16 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
       border: 1px solid rgba(255, 84, 27, 0.35);
       background: rgba(255, 84, 27, 0.08);
       color: #C2360A;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
+      line-height: 1.4;
       text-decoration: none;
       transition: background 0.18s ease, color 0.18s ease;
     }
@@ -2499,8 +2507,10 @@
     .tb-modal-head {
       position: sticky;
       top: 0;
-      padding: 20px 0 8px;
+      z-index: 3;
+      padding: 20px 0 12px;
       background: var(--paper);
+      border-bottom: 1px solid var(--paper-line);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -5283,16 +5293,21 @@
         tbModalRich.innerHTML = richParts.join('');
         tbModalRich.style.display = richParts.length ? 'flex' : 'none';
         tbModalRich.querySelectorAll('[data-copy-sec]').forEach(btn => {
-          btn.addEventListener('click', () => {
+          const defaultLabel = btn.textContent;
+          let resetTimer;
+          btn.addEventListener('click', async () => {
             const sec = item.sections && item.sections[Number(btn.dataset.copySec)];
             if (!sec || !sec.code) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(sec.code).then(() => {
-                showToast('已复制提示词/规则模板到剪贴板！');
-              }).catch(() => showToast('请手动选中上方文本复制'));
-            } else {
-              showToast('请手动选中上方文本复制');
+            let copied = false;
+            try {
+              await navigator.clipboard.writeText(sec.code);
+              copied = true;
+            } catch {
+              copied = fallbackCopy(sec.code);
             }
+            clearTimeout(resetTimer);
+            btn.textContent = copied ? '✓ 已复制' : '请手动复制';
+            resetTimer = setTimeout(() => { btn.textContent = defaultLabel; }, 2200);
           });
         });
 
