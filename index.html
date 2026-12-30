@@ -825,6 +825,8 @@
       z-index: 2;
       width: 190px;
       height: 206px;
+      pointer-events: none;
+      user-select: none;
       filter: drop-shadow(0 14px 32px rgba(255, 84, 27, 0.22));
     }
 
@@ -1679,6 +1681,7 @@
       display: none;
       gap: 6px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       padding-bottom: 8px;
       margin-bottom: 12px;
       scrollbar-width: none;
@@ -1686,6 +1689,11 @@
 
     .mobile-cat-bar::-webkit-scrollbar {
       display: none;
+    }
+
+    .mobile-cat-bar .pill-opt {
+      flex: 0 0 auto;
+      white-space: nowrap;
     }
 
     /* Right Workspace Toolbar */
@@ -2988,7 +2996,7 @@
       }
 
       .hero-cube-stage {
-        height: 204px;
+        height: 210px;
       }
 
       .giftpack-items {
@@ -3091,8 +3099,20 @@
       }
     }
 
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+      #particleCanvas,
+      #reburstCubeBtn {
+        display: none;
+      }
+
+      .hero-svg-fallback {
+        display: block;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      #particleCanvas { display: none; }
+      #particleCanvas,
+      #reburstCubeBtn { display: none; }
       .hero-svg-fallback { display: block; }
     }
   </style>
@@ -3215,7 +3235,7 @@
       </section>
 
       <!-- Section A: Restored 3-Role Interactive Workbench (三类角色 · 对号入座) -->
-      <section class="roles-section" aria-label="三类角色对号入座">
+      <section class="roles-section" id="rolesSection" aria-label="三类角色对号入座">
         <div class="container">
           <div class="section-bar">
             <h2>三类角色 · 对号入座</h2>
@@ -4027,15 +4047,34 @@
         const [pathPart, queryPart] = raw.split('?');
         const segments = pathPart.split('/').filter(Boolean);
         const first = (segments[0] || '').toLowerCase();
-        if (first === 'community') {
-          const nextHash = '#/about' + (queryPart ? `?${queryPart}` : '');
-          history.replaceState(null, '', nextHash);
-          return { page: 'about', subId: '', params: new URLSearchParams(queryPart || '') };
+        const params = new URLSearchParams(queryPart || '');
+        const suffix = queryPart ? `?${queryPart}` : '';
+
+        // 兼容旧版单页与过渡期哈希路由
+        if (first === 'community' || first === 'vision' || first === 'ecosystem') {
+          history.replaceState(null, '', '#/about' + suffix);
+          return { page: 'about', subId: '', params, action: '' };
         }
+        if (first === 'mechanisms' || first === 'toolbox') {
+          history.replaceState(null, '', '#/resources' + suffix);
+          return { page: 'resources', subId: segments[1] || '', params, action: '' };
+        }
+        if (first === 'roles') {
+          history.replaceState(null, '', '#/' + suffix);
+          return { page: 'home', subId: '', params, action: 'scroll-roles' };
+        }
+        if (first === 'join') {
+          history.replaceState(null, '', '#/' + suffix);
+          return { page: 'home', subId: '', params, action: 'open-join' };
+        }
+        if (first === 'home') {
+          history.replaceState(null, '', '#/' + suffix);
+          return { page: 'home', subId: '', params, action: '' };
+        }
+
         const page = ['resources', 'events', 'about'].includes(first) ? first : 'home';
         const subId = segments[1] || '';
-        const params = new URLSearchParams(queryPart || '');
-        return { page, subId, params };
+        return { page, subId, params, action: '' };
       }
 
       function syncNavHighlight(activePage) {
@@ -4048,7 +4087,7 @@
       }
 
       function applyRoute() {
-        const { page, subId, params } = parseHash();
+        const { page, subId, params, action } = parseHash();
         const routeChanged = currentRoute !== page;
         currentRoute = page;
 
@@ -4064,6 +4103,14 @@
 
         if (page === 'home') {
           resizeHeroCube();
+          if (action === 'scroll-roles') {
+            requestAnimationFrame(() => {
+              const targetEl = document.getElementById('rolesSection');
+              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          } else if (action === 'open-join') {
+            requestAnimationFrame(() => openJoinModal());
+          }
         } else if (page === 'resources') {
           const qScene = params.get('scene');
           const qTier = params.get('tier');
@@ -4104,6 +4151,7 @@
       const pCanvas = document.getElementById('particleCanvas');
       const pCtx = pCanvas.getContext('2d');
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const coarsePointerQuery = window.matchMedia('(hover: none) and (pointer: coarse)');
 
       let pW = 0, pH = 0, dpr = 1;
       let particles = [];
@@ -4111,7 +4159,20 @@
       const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false, justEntered: true };
 
       function useSvgCube() {
-        return reducedMotionQuery.matches || window.innerWidth <= 640;
+        return reducedMotionQuery.matches || window.innerWidth <= 768 || coarsePointerQuery.matches;
+      }
+
+      function stopHeroCube() {
+        if (heroRaf) {
+          cancelAnimationFrame(heroRaf);
+          heroRaf = null;
+        }
+        pointer.active = false;
+        pointer.justEntered = true;
+        particles = [];
+        if (pCtx && pCanvas.width && pCanvas.height) {
+          pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        }
       }
 
       function sampleCube() {
@@ -4169,7 +4230,10 @@
       }
 
       function resizeHeroCube() {
-        if (currentRoute !== 'home' || useSvgCube()) return;
+        if (currentRoute !== 'home' || useSvgCube()) {
+          stopHeroCube();
+          return;
+        }
         const rect = heroCubeStage.getBoundingClientRect();
         if (rect.width < 20 || rect.height < 20) return;
         pW = Math.floor(rect.width);
@@ -4237,6 +4301,7 @@
       }
 
       pCanvas.addEventListener('mousemove', e => {
+        if (useSvgCube()) return;
         const rect = pCanvas.getBoundingClientRect();
         const nx = e.clientX - rect.left, ny = e.clientY - rect.top;
         if (pointer.justEntered || !pointer.active) {
@@ -4250,6 +4315,7 @@
       });
       pCanvas.addEventListener('mouseleave', () => { pointer.active = false; pointer.justEntered = true; });
       pCanvas.addEventListener('click', e => {
+        if (useSvgCube()) return;
         const rect = pCanvas.getBoundingClientRect();
         const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
         for (const p of particles) {
