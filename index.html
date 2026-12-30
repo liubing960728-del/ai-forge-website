@@ -199,7 +199,7 @@
       font-size: 13.5px;
       font-weight: 500;
       color: rgba(243, 242, 237, 0.72);
-      transition: color 0.16s ease, background 0.16s ease;
+      transition: color 0.12s ease;
       white-space: nowrap;
     }
 
@@ -210,15 +210,16 @@
 
     .nav-link.active {
       color: #FFFFFF;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.11);
+      font-weight: 700;
+      background: rgba(255, 84, 27, 0.2);
+      box-shadow: inset 0 0 0 1px rgba(255, 84, 27, 0.5);
     }
 
     .nav-link.active::after {
       content: '';
       position: absolute;
-      left: 12px;
-      right: 12px;
+      left: 10px;
+      right: 10px;
       bottom: -14px;
       height: 2px;
       background: var(--orange);
@@ -453,6 +454,256 @@
     .tag-wip {
       background: var(--amber-bg);
       color: var(--amber);
+    }
+
+    .tag-tier-public {
+      background: rgba(30, 158, 99, 0.16);
+      color: #63E6A8;
+    }
+
+    .tag-tier-member {
+      background: rgba(255, 84, 27, 0.18);
+      color: #FF8E66;
+    }
+
+    .tag-tier-blueprint {
+      background: rgba(148, 163, 184, 0.18);
+      color: #CBD5E1;
+    }
+
+    /* Tier Filter Bar on AI Resources */
+    .tier-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tier-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      transition: all 0.16s ease;
+    }
+
+    .tier-tab-btn:hover {
+      border-color: var(--line-strong);
+      color: #FFFFFF;
+    }
+
+    .tier-tab-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .tier-cnt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .tier-tab-btn.active .tier-cnt {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* About Page: Founder Unforged Manifesto Card */
+    .founder-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .founder-avatar-frame {
+      width: 224px;
+      height: 224px;
+      border-radius: 16px;
+      background: #F6F4EC;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .founder-avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .founder-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .founder-title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .founder-name {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .founder-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .founder-manifesto {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--paper);
+      max-width: 660px;
+    }
+
+    .founder-manifesto p:nth-child(3) {
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .founder-manifesto p:last-child {
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .about-positioning {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .about-pos-item strong {
+      display: block;
+      font-size: 14px;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .about-pos-item p {
+      font-size: 12.8px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Reader Drawer: Volume Info & Paper-White 199 CTA Card */
+    .reader-volume-bar {
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: rgba(255, 84, 27, 0.1);
+      border: 1px solid var(--orange-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--paper);
+    }
+
+    .reader-volume-bar strong {
+      color: #FFFFFF;
+    }
+
+    .reader-paper-cta {
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--paper);
+      color: #111211;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reader-paper-cta-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .reader-paper-cta h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111211;
+    }
+
+    .reader-paper-cta-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #C7390A;
+    }
+
+    .reader-paper-cta p {
+      font-size: 13px;
+      color: #3A3B36;
+      line-height: 1.62;
+    }
+
+    .reader-paper-cta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #111211;
+    }
+
+    .reader-paper-cta-list span {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(17, 18, 17, 0.07);
+    }
+
+    .lib-item-volume {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #D4D4CC;
+      margin-top: 5px;
     }
 
     .mono {
@@ -1944,10 +2195,10 @@
     .reader-body {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 24px 28px;
+      padding: 16px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 13px;
     }
 
     .reader-lead {
@@ -2518,6 +2769,23 @@
         text-align: center;
       }
 
+      .founder-card {
+        grid-template-columns: 1fr;
+        padding: 20px 18px;
+        gap: 18px;
+      }
+
+      .founder-avatar-frame {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+      }
+
+      .about-positioning {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
       .reader-head,
       .reader-body,
       .reader-foot {
@@ -2552,7 +2820,7 @@
           <a href="#/" class="nav-link active" data-route="home">首页</a>
           <a href="#/resources" class="nav-link" data-route="resources">AI 资源库</a>
           <a href="#/events" class="nav-link" data-route="events">活动与实践</a>
-          <a href="#/community" class="nav-link" data-route="community">社群伙伴</a>
+          <a href="#/about" class="nav-link" data-route="about">关于我们</a>
         </nav>
       </div>
 
@@ -2586,15 +2854,15 @@
             <span aria-hidden="true">→</span>
           </a>
           <a href="#/resources" class="drawer-link" data-route="resources" data-drawer-close>
-            <span>AI 资源库<small>18 项脱敏实战资料与智能体检索</small></span>
+            <span>AI 资源库<small>三层分层 · 脱敏实战资料与共创蓝图</small></span>
             <span aria-hidden="true">→</span>
           </a>
           <a href="#/events" class="drawer-link" data-route="events" data-drawer-close>
             <span>活动与实践<small>筹备中东莞产业主题与沉淀进展</small></span>
             <span aria-hidden="true">→</span>
           </a>
-          <a href="#/community" class="drawer-link" data-route="community" data-drawer-close>
-            <span>社群伙伴<small>首批 7 位发起共创者与生态图谱</small></span>
+          <a href="#/about" class="drawer-link" data-route="about" data-drawer-close>
+            <span>关于我们<small>创始人 Unforged 与 7 位共创者生态图谱</small></span>
             <span aria-hidden="true">→</span>
           </a>
         </nav>
@@ -2633,7 +2901,7 @@
 
               <div class="hero-footnote">
                 <span>已集结 <strong>7 位</strong> 东莞一线发起共创者</span>
-                <span>已整理 <strong>18 项</strong> 脱敏实战资料与智能体</span>
+                <span>已整理 <strong id="homeStatResCount">22 项</strong> 分层实战资料与蓝图</span>
                 <span>本地实战活动 <strong>筹备共创中</strong></span>
               </div>
             </div>
@@ -2684,7 +2952,7 @@
                 <div>
                   <div class="quick-cell-kicker">PRACTITIONER · 实战检索</div>
                   <h3>我想查资料、动手实操</h3>
-                  <p>按场景与难度检索 18 项脱敏实战指南、质检清单与智能体方案。</p>
+                  <p>按分层与场景检索脱敏指南、试练题、199 专享全稿与共创蓝图。</p>
                 </div>
                 <span class="quick-arrow" aria-hidden="true">→</span>
               </a>
@@ -2701,7 +2969,7 @@
             <div class="panel">
               <div class="section-bar">
                 <h2>最新精选实战资料</h2>
-                <a href="#/resources" class="section-bar-link">进入完整资源库（18 项） →</a>
+                <a href="#/resources" class="section-bar-link" id="homeAllResLink">进入完整资源库（22 项） →</a>
               </div>
               <div class="res-list" id="homeFeaturedList"></div>
             </div>
@@ -2737,8 +3005,8 @@
           <!-- Compact Builders Strip -->
           <div class="home-builders-strip">
             <div class="section-bar" style="margin-bottom:12px;">
-              <h2>首批发起共创者（7）</h2>
-              <a href="#/community" class="section-bar-link">查看全部伙伴与关系图谱 →</a>
+              <h2>关于我们 · 首批发起共创者（7）</h2>
+              <a href="#/about" class="section-bar-link">关于我们与关系图谱 →</a>
             </div>
             <div class="builders-row" id="homeBuildersRow"></div>
           </div>
@@ -2802,6 +3070,8 @@
             <!-- Right Search + Filter + High-Density List/Grid -->
             <div>
               <div class="lib-toolbar">
+                <div class="tier-tabs" id="tierTabsRow" role="tablist" aria-label="资源分层一键切换"></div>
+
                 <div class="lib-toolbar-row">
                   <div class="search-wrap">
                     <span class="search-icon" aria-hidden="true">⌕</span>
@@ -2816,11 +3086,12 @@
                     <option value="企业落地">难度：企业落地</option>
                   </select>
 
-                  <select class="filter-select" id="statusFilterSelect" aria-label="按验证状态筛选">
-                    <option value="全部状态">全部状态</option>
-                    <option value="公开精华">状态：公开精华</option>
-                    <option value="社群脱敏实测">状态：社群脱敏实测</option>
-                    <option value="共创打磨中">状态：共创打磨中</option>
+                  <select class="filter-select" id="statusFilterSelect" aria-label="按交付状态筛选">
+                    <option value="全部状态">全部交付状态</option>
+                    <option value="免费公开">状态：免费公开</option>
+                    <option value="199 资料包已就绪">状态：199 资料包已就绪</option>
+                    <option value="会员共创补充中">状态：会员共创补充中</option>
+                    <option value="群内共创打磨中">状态：群内共创打磨中</option>
                   </select>
 
                   <div class="view-toggle" role="group" aria-label="切换列表或双列视图">
@@ -2830,7 +3101,7 @@
                 </div>
 
                 <div class="lib-status-line">
-                  <span id="libResultSummary">共 <strong>18</strong> 项资源</span>
+                  <span id="libResultSummary">共 <strong>22</strong> 项资源</span>
                   <button type="button" class="reset-link" id="resetLibFiltersBtn" hidden>清空筛选条件</button>
                 </div>
               </div>
@@ -2901,20 +3172,57 @@
     </div>
 
     <!-- ======================================================
-         PAGE 4: COMMUNITY PARTNERS VIEW (#/community)
+         PAGE 4: ABOUT US VIEW (#/about, compatible with #/community)
          ====================================================== -->
-    <div class="route-view" id="view-community" data-view="community">
+    <div class="route-view" id="view-about" data-view="about">
       <div class="page-header-strip">
         <div class="container page-header-row">
           <div>
-            <h1 class="page-h1">社群伙伴与生态图谱</h1>
-            <p class="page-sub">首批 7 位扎根东莞的实战发起共创者，涵盖企业 AI 转型、电商视觉、短视频编导、商业化与教学领域。可拖拽图谱节点或点击下方名录查看完整简介。</p>
+            <h1 class="page-h1">关于我们</h1>
+            <p class="page-sub">了解 DG.AI FORGE｜智造场的发起初心、东莞本地实战定位，以及首批 7 位发起共创者与生态关系图谱。</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" data-open-join>申请加入共创生态</button>
+          <button type="button" class="btn btn-primary btn-sm" data-open-join>加入智造场</button>
         </div>
       </div>
 
       <div class="container community-workspace">
+        <!-- Founder Introduction & Brand Manifesto: Unforged -->
+        <section class="founder-card" aria-label="创始人介绍 Unforged">
+          <div class="founder-avatar-frame">
+            <img src="assets/unforged-avatar.jpg" alt="Unforged — DG.AI FORGE 智造场创始人与三只吉祥物头像" />
+          </div>
+          <div>
+            <div class="founder-kicker"><span class="dot dot-orange"></span>FOUNDER MANIFESTO · 创始人介绍</div>
+            <div class="founder-title-row">
+              <h2 class="founder-name">Unforged</h2>
+              <span class="founder-sub">DG.AI FORGE · 智造场 创始人</span>
+            </div>
+            <div class="founder-manifesto">
+              <p>在人类世界，每天都有新的产品想法被制造出来，也有无数问题等待新的解法。</p>
+              <p>我来这里，不是为了告诉人类未来是什么样子，而是邀请你们，亲手把未来造出来。</p>
+              <p>这里没有旁观者，只有创造者。</p>
+              <p>欢迎来到 AI FORGE · 智造场。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dongguan Local Positioning -->
+        <section class="about-positioning" aria-label="东莞本地实战定位">
+          <div class="about-pos-item">
+            <strong>扎根东莞实业土壤</strong>
+            <p>围绕制造工厂、跨境外贸、电商零售与本土商业一线真问题切入，先拿脱敏样本做可验证小试点。</p>
+          </div>
+          <div class="about-pos-item">
+            <strong>连接三类真实角色</strong>
+            <p>让带着业务痛点的企业主、手握工程能力的开发者和渴望动手的 AI 实践者在同一张桌上协同创造。</p>
+          </div>
+          <div class="about-pos-item">
+            <strong>透明沉淀与长期共创</strong>
+            <p>坚持公开精华免费可读、199 会员当天透明交付资料包与进群答疑、开源协作与实名白盒沉淀。</p>
+          </div>
+        </section>
+
+        <!-- 7 Co-builders Interactive Ecosystem Graph -->
         <div class="eco-panel">
           <div class="eco-bar">
             <div class="eco-filters" role="group" aria-label="成员身份筛选">
@@ -2996,7 +3304,7 @@
             <li><a href="#/">首页</a></li>
             <li><a href="#/resources">AI 资源库</a></li>
             <li><a href="#/events">活动与实践</a></li>
-            <li><a href="#/community">社群伙伴</a></li>
+            <li><a href="#/about">关于我们</a></li>
           </ul>
         </div>
 
@@ -3242,91 +3550,17 @@
       });
 
       /* ======================================================
-         DATA: EVENTS & COMMUNITY MEMBERS
+         DATA: JSON-DRIVEN RESOURCES & ACTIVITIES (WITH FALLBACK)
          ====================================================== */
-      const EVENTS_DATA = [
-        {
-          id: 'ev-prep-mfg',
-          kind: 'prep',
-          statusLabel: '筹备中 · 征集样题',
-          dateLabel: '筹备中',
-          dateSub: '真题确认后排期',
-          tag: '制造业应用',
-          title: '东莞制造与工厂 AI 提效沙龙',
-          desc: '围绕五金、塑胶、家具等制造企业的高频询价报价拆解、工艺文档整理与首单小试点诊断，采用脱敏业务表格现场实操演示。',
-          meta: '线下实战沙龙 · 东莞本地（具体时间地点待议题锁定后公布）',
-          actionType: 'enterprise',
-          actionLabel: '提供脱敏样题 / 参与共创 →'
-        },
-        {
-          id: 'ev-prep-ecom',
-          kind: 'prep',
-          statusLabel: '筹备中 · 欢迎共创',
-          dateLabel: '筹备中',
-          dateSub: '开放议题共创',
-          tag: '电商与外贸',
-          title: '电商与外贸 AI 视觉及询盘实战坊',
-          desc: '结合一线跨境独立站实操经验，拆解商品图 10 项保真质检清单、ComfyUI / MiniMax H3 视频工作流及多语种询盘跟进方案。',
-          meta: '主题实战坊 · 欢迎电商运营与视觉开发者联合筹备',
-          actionType: 'developer',
-          actionLabel: '报名联合共创 →'
-        },
-        {
-          id: 'ev-prep-vibe',
-          kind: 'prep',
-          statusLabel: '筹备中 · 意向征集',
-          dateLabel: '筹备中',
-          dateSub: '群内优先通知',
-          tag: 'AI 编程',
-          title: '周末 Vibe Coding 动手共创日',
-          desc: '面向开发者与零基础实干派，每人带一个日常重复小痛点到场，先做方向自检再动手做出第一个可运行的最小工具。',
-          meta: '半天实操工作坊 · 确定首期档期后在付费微信群优先发布',
-          actionType: 'join',
-          actionLabel: '进群关注开营通知 →'
-        },
-        {
-          id: 'ev-live-library',
-          kind: 'live',
-          statusLabel: '已上线沉淀',
-          dateLabel: '已上线',
-          dateSub: '持续更新',
-          tag: 'AI 资源库',
-          title: '18 项智能体蓝图与分级脱敏实战资料上线',
-          desc: '整理上线 12 篇实操指南/白盒案例卡与 6 项产业智能体方案，覆盖新手入门、AI 办公、AI 编程、智能体、电商外贸与制造业应用。',
-          meta: '公开精华支持直接检索阅读，完整脱敏资料包随 199 元会员当天交付',
-          actionType: 'route',
-          actionHref: '#/resources',
-          actionLabel: '前往 AI 资源库查阅 →'
-        },
-        {
-          id: 'ev-live-partners',
-          kind: 'live',
-          statusLabel: '已上线沉淀',
-          dateLabel: '已上线',
-          dateSub: '持续生长',
-          tag: '社群生态',
-          title: '首批 7 位东莞一线发起共创者集结并公开档案',
-          desc: '覆盖企业 AI 转型顾问、9 年电商实战、资深短视频编导、连续创业者与 AI 实战教学博主，关系图谱与能力标签已开放查阅。',
-          meta: '数据与仓库 members.json 同步，欢迎更多本地实干伙伴加入点亮',
-          actionType: 'route',
-          actionHref: '#/community',
-          actionLabel: '查看社群伙伴与图谱 →'
-        },
-        {
-          id: 'ev-live-oss',
-          kind: 'live',
-          statusLabel: '已上线沉淀',
-          dateLabel: '已上线',
-          dateSub: '开放 PR',
-          tag: '开源共建',
-          title: 'DG.AI FORGE 官网开源协作机制运行中',
-          desc: '官网代码与成员生态数据托管于 GitHub 公开仓库，支持社区开发者提交 Issue、Pull Request 共同完善功能与资料沉淀。',
-          meta: '仓库地址：liubing960728-del/ai-forge-website',
-          actionType: 'external',
-          actionHref: 'https://github.com/liubing960728-del/ai-forge-website',
-          actionLabel: '访问 GitHub 仓库 ↗'
-        }
-      ];
+      const FALLBACK = window.DG_FORGE_FALLBACK_DATA || { resources: [], activities: [] };
+      let RESOURCES = Array.isArray(FALLBACK.resources) ? FALLBACK.resources.slice() : [];
+      let ACTIVITIES = Array.isArray(FALLBACK.activities) ? FALLBACK.activities.slice() : [];
+
+      const ACCESS_META = {
+        public: { label: '免费公开', tagClass: 'tag-tier-public' },
+        member_199: { label: '199 会员专享', tagClass: 'tag-tier-member' },
+        member_blueprint: { label: '会员共创蓝图', tagClass: 'tag-tier-blueprint' }
+      };
 
       const ECO_COLORS = { core: '#FF541B', entrepreneur: '#F5B041', mentor: '#FF541B', member: '#9CC5FF' };
       const ECO_GROUP_LABELS = { core: '核心场域', entrepreneur: '企业家出题人', mentor: '发起共创导师', member: '学习实践者' };
@@ -3392,7 +3626,6 @@
         ['c6', 'c7']
       ];
 
-      const RESOURCES = Array.isArray(window.DG_FORGE_RESOURCES) ? window.DG_FORGE_RESOURCES : [];
       const SCENES = ['全部场景', '新手入门', 'AI 办公', 'AI 编程', '智能体', '电商与外贸', '制造业应用'];
 
       /* ======================================================
@@ -3411,24 +3644,39 @@
       });
 
       /* ======================================================
-         1. HASH ROUTER (MULTI-PAGE VIEWS + BACK/FORWARD)
+         1. HASH ROUTER (MULTI-PAGE VIEWS + BACK/FORWARD + NAV SYNC)
          ====================================================== */
       let currentRoute = 'home';
       const ROUTE_TITLES = {
         home: 'DG.AI FORGE｜智造场 — 东莞 AI 实战共创社群官网',
         resources: 'AI 资源库 — DG.AI FORGE｜智造场',
         events: '活动与实践 — DG.AI FORGE｜智造场',
-        community: '社群伙伴与生态图谱 — DG.AI FORGE｜智造场'
+        about: '关于我们 — DG.AI FORGE｜智造场'
       };
 
       function parseHash() {
         const raw = (window.location.hash || '#/').replace(/^#\/?/, '');
         const [pathPart, queryPart] = raw.split('?');
         const segments = pathPart.split('/').filter(Boolean);
-        const page = ['resources', 'events', 'community'].includes(segments[0]) ? segments[0] : 'home';
+        const first = (segments[0] || '').toLowerCase();
+        if (first === 'community') {
+          const nextHash = '#/about' + (queryPart ? `?${queryPart}` : '');
+          history.replaceState(null, '', nextHash);
+          return { page: 'about', subId: '', params: new URLSearchParams(queryPart || '') };
+        }
+        const page = ['resources', 'events', 'about'].includes(first) ? first : 'home';
         const subId = segments[1] || '';
         const params = new URLSearchParams(queryPart || '');
         return { page, subId, params };
+      }
+
+      function syncNavHighlight(activePage) {
+        document.querySelectorAll('[data-route]').forEach(link => {
+          const isAct = link.dataset.route === activePage;
+          link.classList.toggle('active', isAct);
+          if (isAct) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
       }
 
       function applyRoute() {
@@ -3440,9 +3688,7 @@
         document.querySelectorAll('.route-view').forEach(v => {
           v.classList.toggle('active', v.dataset.view === page);
         });
-        document.querySelectorAll('[data-route]').forEach(link => {
-          link.classList.toggle('active', link.dataset.route === page);
-        });
+        syncNavHighlight(page);
 
         if (routeChanged) {
           window.scrollTo({ top: 0, behavior: 'instant' });
@@ -3452,18 +3698,18 @@
           resizeHeroCube();
         } else if (page === 'resources') {
           const qScene = params.get('scene');
-          if (qScene && SCENES.includes(qScene)) {
-            libState.scene = qScene;
-            renderLibSidebar();
-            renderLibItems();
-          }
+          const qTier = params.get('tier');
+          let changed = false;
+          if (qScene && SCENES.includes(qScene)) { libState.scene = qScene; changed = true; }
+          if (qTier && ['all', 'public', 'member_199', 'member_blueprint'].includes(qTier)) { libState.tier = qTier; changed = true; }
+          if (changed) { renderTierTabs(); renderLibSidebar(); renderLibItems(); }
           if (subId) {
             const target = RESOURCES.find(r => r.id === subId);
             if (target) openReaderDrawer(target, false);
           } else if (readerDrawer.open) {
             closeDialog(readerDrawer);
           }
-        } else if (page === 'community') {
+        } else if (page === 'about') {
           requestAnimationFrame(() => {
             resizeEco();
             const qMember = params.get('member');
@@ -3477,6 +3723,7 @@
       }
 
       window.addEventListener('hashchange', applyRoute);
+      window.addEventListener('popstate', applyRoute);
 
       /* ======================================================
          2. COMPACT 3D PARTICLE CUBE ON HOME HERO
@@ -3641,17 +3888,31 @@
       /* ======================================================
          3. RENDER HOME SECTIONS (HIGH-DENSITY PRODUCT FEED)
          ====================================================== */
-      function statusTagClass(st) {
-        if (st === '公开精华') return 'tag-public';
-        if (st === '社群脱敏实测') return 'tag-tested';
+      function deliveryTagClass(status) {
+        if (status === 'public_open' || status === '免费公开') return 'tag-public';
+        if (status === 'ready' || status === '199 资料包已就绪') return 'tag-tested';
         return 'tag-wip';
       }
 
+      function accessBadgeHtml(level) {
+        const meta = ACCESS_META[level] || ACCESS_META.public;
+        return `<span class="tag ${meta.tagClass}">${escHtml(meta.label)}</span>`;
+      }
+
+      function deliveryBadgeHtml(item) {
+        if (item.access_level === 'public' && item.delivery_status === 'public_open') return '';
+        return `<span class="tag ${deliveryTagClass(item.delivery_status)}">${escHtml(item.delivery_status_label)}</span>`;
+      }
+
       function renderHome() {
-        // 6 high-value items on home
+        const statCount = document.getElementById('homeStatResCount');
+        if (statCount) statCount.textContent = `${RESOURCES.length} 项`;
+        const allLink = document.getElementById('homeAllResLink');
+        if (allLink) allLink.textContent = `进入完整资源库（${RESOURCES.length} 项） →`;
+
         const homeFeatured = [
           ...RESOURCES.filter(r => r.featured),
-          ...RESOURCES.filter(r => !r.featured).slice(0, 2)
+          ...RESOURCES.filter(r => !r.featured)
         ].slice(0, 6);
 
         const listEl = document.getElementById('homeFeaturedList');
@@ -3659,12 +3920,12 @@
           <button type="button" class="res-row" data-open-res="${escHtml(item.id)}">
             <div>
               <div class="res-row-top">
-                <span class="tag tag-neutral">${escHtml(item.scene)}</span>
-                <span class="tag tag-diff">${escHtml(item.difficulty)}</span>
-                <span class="tag ${statusTagClass(item.verifyStatus)}">${escHtml(item.verifyStatus)}</span>
+                ${accessBadgeHtml(item.access_level)}
+                <span class="tag tag-neutral">${escHtml(item.category)}</span>
+                ${deliveryBadgeHtml(item)}
               </div>
               <div class="res-row-title">${escHtml(item.title)}</div>
-              <div class="res-row-desc">${escHtml(item.desc)}</div>
+              <div class="res-row-desc">${escHtml(item.summary)}</div>
             </div>
             <span class="res-row-action">阅读 →</span>
           </button>
@@ -3677,20 +3938,19 @@
           });
         });
 
-        // Recent events & updates feed (4 items)
         const feedEl = document.getElementById('homeEventsFeed');
-        const feedItems = EVENTS_DATA.slice(0, 4);
+        const feedItems = ACTIVITIES.slice(0, 4);
         feedEl.innerHTML = feedItems.map(ev => `
           <div class="feed-item">
             <div class="feed-meta">
               <span style="display:inline-flex;align-items:center;gap:5px;">
                 <span class="dot ${ev.kind === 'live' ? 'dot-green' : 'dot-orange'}"></span>
-                <span>${escHtml(ev.statusLabel)}</span>
+                <span>${escHtml(ev.delivery_status_label)}</span>
               </span>
-              <span class="mono">${escHtml(ev.tag)}</span>
+              <span class="mono">${escHtml(ev.category)}</span>
             </div>
             <strong>${escHtml(ev.title)}</strong>
-            <p>${escHtml(ev.desc)}</p>
+            <p>${escHtml(ev.summary)}</p>
           </div>
         `).join('');
 
@@ -3701,7 +3961,7 @@
         const row = document.getElementById('homeBuildersRow');
         const members = ECO_MEMBER_NODES.filter(m => m.id !== 'hub');
         row.innerHTML = members.map(m => `
-          <a href="#/community?member=${encodeURIComponent(m.id)}" class="builder-chip">
+          <a href="#/about?member=${encodeURIComponent(m.id)}" class="builder-chip">
             <span class="builder-av">
               <img src="${escHtml(m.avatar)}" alt="${escHtml(m.name)}" />
             </span>
@@ -3717,6 +3977,7 @@
          4. AI RESOURCE LIBRARY WORKBENCH (#/resources)
          ====================================================== */
       const libState = {
+        tier: 'all',
         scene: '全部场景',
         type: 'all',
         difficulty: '全部难度',
@@ -3725,6 +3986,7 @@
         layout: 'list'
       };
 
+      const tierTabsRow = document.getElementById('tierTabsRow');
       const desktopSceneNav = document.getElementById('desktopSceneNav');
       const desktopTypeNav = document.getElementById('desktopTypeNav');
       const mobileSceneBar = document.getElementById('mobileSceneBar');
@@ -3736,10 +3998,33 @@
       const libResultSummary = document.getElementById('libResultSummary');
       const resetLibFiltersBtn = document.getElementById('resetLibFiltersBtn');
 
+      function renderTierTabs() {
+        const tiers = [
+          { key: 'all', label: '全部', cnt: RESOURCES.length },
+          { key: 'public', label: '免费公开', cnt: RESOURCES.filter(r => r.access_level === 'public').length },
+          { key: 'member_199', label: '199 会员专享', cnt: RESOURCES.filter(r => r.access_level === 'member_199').length },
+          { key: 'member_blueprint', label: '会员共创蓝图', cnt: RESOURCES.filter(r => r.access_level === 'member_blueprint').length }
+        ];
+        tierTabsRow.innerHTML = tiers.map(t => `
+          <button type="button" class="tier-tab-btn ${libState.tier === t.key ? 'active' : ''}" data-tier="${t.key}" role="tab" aria-selected="${libState.tier === t.key}">
+            <span>${escHtml(t.label)}</span>
+            <span class="tier-cnt">${t.cnt}</span>
+          </button>
+        `).join('');
+
+        tierTabsRow.querySelectorAll('[data-tier]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            libState.tier = btn.dataset.tier;
+            renderTierTabs();
+            renderLibItems();
+          });
+        });
+      }
+
       function renderLibSidebar() {
         const sceneCounts = {};
         SCENES.forEach(s => {
-          sceneCounts[s] = s === '全部场景' ? RESOURCES.length : RESOURCES.filter(r => r.scene === s).length;
+          sceneCounts[s] = s === '全部场景' ? RESOURCES.length : RESOURCES.filter(r => r.category === s).length;
         });
 
         desktopSceneNav.innerHTML = SCENES.map(s => `
@@ -3758,7 +4043,7 @@
         const types = [
           { key: 'all', label: '全部类型', cnt: RESOURCES.length },
           { key: 'resource', label: '实战资料与白盒卡', cnt: RESOURCES.filter(r => r.type === 'resource').length },
-          { key: 'agent', label: '智能体方案', cnt: RESOURCES.filter(r => r.type === 'agent').length }
+          { key: 'agent', label: '智能体蓝图', cnt: RESOURCES.filter(r => r.type === 'agent').length }
         ];
 
         desktopTypeNav.innerHTML = types.map(t => `
@@ -3786,7 +4071,8 @@
       }
 
       function hasActiveLibFilters() {
-        return libState.scene !== '全部场景' ||
+        return libState.tier !== 'all' ||
+          libState.scene !== '全部场景' ||
           libState.type !== 'all' ||
           libState.difficulty !== '全部难度' ||
           libState.status !== '全部状态' ||
@@ -3796,18 +4082,22 @@
       function renderLibItems() {
         const q = libState.query.trim().toLowerCase();
         const items = RESOURCES.filter(item => {
-          if (libState.scene !== '全部场景' && item.scene !== libState.scene) return false;
+          if (libState.tier !== 'all' && item.access_level !== libState.tier) return false;
+          if (libState.scene !== '全部场景' && item.category !== libState.scene) return false;
           if (libState.type !== 'all' && item.type !== libState.type) return false;
           if (libState.difficulty !== '全部难度' && item.difficulty !== libState.difficulty) return false;
-          if (libState.status !== '全部状态' && item.verifyStatus !== libState.status) return false;
+          if (libState.status !== '全部状态' && item.delivery_status_label !== libState.status) return false;
           if (q) {
-            const hay = [item.title, item.desc, item.scene, item.difficulty, item.verifyStatus, item.audience, ...(item.tags || [])].join(' ').toLowerCase();
+            const det = item.detail || {};
+            const hay = [item.title, item.summary, item.category, item.difficulty, item.delivery_status_label, item.volume, det.audience, ...(item.tags || [])].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
 
-        libResultSummary.innerHTML = `共匹配 <strong>${items.length}</strong> / ${RESOURCES.length} 项资源${libState.scene !== '全部场景' ? ` · 分类：${escHtml(libState.scene)}` : ''}`;
+        const tierTitle = libState.tier === 'all' ? '' : ` · 分层：${(ACCESS_META[libState.tier] || {}).label || ''}`;
+        const sceneTitle = libState.scene === '全部场景' ? '' : ` · 场景：${libState.scene}`;
+        libResultSummary.innerHTML = `共匹配 <strong>${items.length}</strong> / ${RESOURCES.length} 项资源${escHtml(tierTitle)}${escHtml(sceneTitle)}`;
         resetLibFiltersBtn.hidden = !hasActiveLibFilters();
 
         libItemsContainer.className = `lib-items ${libState.layout === 'grid' ? 'mode-grid' : 'mode-list'}`;
@@ -3822,38 +4112,44 @@
             <button type="button" class="lib-item-card" data-open-res="${escHtml(item.id)}">
               <div>
                 <div class="lib-item-badges">
-                  <span class="tag tag-neutral">${escHtml(item.scene)}</span>
-                  <span class="tag tag-diff">${escHtml(item.difficulty)}</span>
-                  <span class="tag ${statusTagClass(item.verifyStatus)}">${escHtml(item.verifyStatus)}</span>
+                  ${accessBadgeHtml(item.access_level)}
+                  <span class="tag tag-neutral">${escHtml(item.category)}</span>
+                  ${deliveryBadgeHtml(item)}
                 </div>
                 <div class="lib-item-title">${escHtml(item.title)}</div>
-                <div class="lib-item-desc">${escHtml(item.desc)}</div>
+                <div class="lib-item-desc">${escHtml(item.summary)}</div>
+                ${item.volume ? `<div class="lib-item-volume">体量：${escHtml(item.volume)}</div>` : ''}
               </div>
               <div class="lib-item-foot">
                 <span>${escHtml((item.tags || []).slice(0, 2).map(t => '#' + t).join(' '))}</span>
-                <span style="color:var(--orange);font-weight:600;">阅读详情 →</span>
+                <span style="color:var(--orange);font-weight:600;">打开阅读 →</span>
               </div>
             </button>
           `).join('');
         } else {
-          libItemsContainer.innerHTML = items.map(item => `
+          libItemsContainer.innerHTML = items.map(item => {
+            const det = item.detail || {};
+            return `
             <button type="button" class="lib-item-row" data-open-res="${escHtml(item.id)}">
               <div>
                 <div class="lib-item-badges">
-                  <span class="tag tag-neutral">${escHtml(item.typeLabel)} · ${escHtml(item.scene)}</span>
+                  ${accessBadgeHtml(item.access_level)}
+                  <span class="tag tag-neutral">${escHtml(item.type_label || '实战资料')} · ${escHtml(item.category)}</span>
                   <span class="tag tag-diff">${escHtml(item.difficulty)}</span>
-                  <span class="tag ${statusTagClass(item.verifyStatus)}">${escHtml(item.verifyStatus)}</span>
+                  ${deliveryBadgeHtml(item)}
                 </div>
                 <div class="lib-item-title">${escHtml(item.title)}</div>
-                <div class="lib-item-desc">${escHtml(item.desc)}</div>
+                <div class="lib-item-desc">${escHtml(item.summary)}</div>
+                ${item.volume ? `<div class="lib-item-volume">内容体量：${escHtml(item.volume)}</div>` : ''}
                 <div class="lib-item-foot" style="justify-content:flex-start;gap:14px;margin-top:6px;">
-                  <span>适用：${escHtml(item.audience)}</span>
+                  <span>适用：${escHtml(det.audience || '')}</span>
                   <span>${escHtml((item.tags || []).map(t => '#' + t).join(' '))}</span>
                 </div>
               </div>
               <span class="res-row-action">打开阅读 →</span>
             </button>
-          `).join('');
+          `;
+          }).join('');
         }
 
         libItemsContainer.querySelectorAll('[data-open-res]').forEach(btn => {
@@ -3897,6 +4193,7 @@
       });
 
       resetLibFiltersBtn.addEventListener('click', () => {
+        libState.tier = 'all';
         libState.scene = '全部场景';
         libState.type = 'all';
         libState.difficulty = '全部难度';
@@ -3906,6 +4203,7 @@
         libSearchClear.classList.remove('visible');
         diffFilterSelect.value = '全部难度';
         statusFilterSelect.value = '全部状态';
+        renderTierTabs();
         renderLibSidebar();
         renderLibItems();
       });
@@ -3919,7 +4217,7 @@
       });
 
       /* ======================================================
-         5. SLIDE-OVER RESOURCE READER DRAWER
+         5. SLIDE-OVER RESOURCE READER DRAWER (3-TIER AWARE)
          ====================================================== */
       const readerDrawer = document.getElementById('readerDrawer');
       const readerBadges = document.getElementById('readerBadges');
@@ -3952,33 +4250,47 @@
           }
         }
 
+        const det = item.detail || {};
         readerBadges.innerHTML = `
-          <span class="tag tag-neutral">${escHtml(item.typeLabel)} · ${escHtml(item.scene)}</span>
+          ${accessBadgeHtml(item.access_level)}
+          <span class="tag tag-neutral">${escHtml(item.type_label || '实战资料')} · ${escHtml(item.category)}</span>
           <span class="tag tag-diff">${escHtml(item.difficulty)}</span>
-          <span class="tag ${statusTagClass(item.verifyStatus)}">${escHtml(item.verifyStatus)}</span>
+          ${deliveryBadgeHtml(item)}
         `;
         readerTitle.textContent = item.title;
 
         const parts = [
-          `<p class="reader-lead">${escHtml(item.desc)}</p>`,
-          `<div class="reader-meta-grid">
-            <div class="reader-meta-box"><span>适用人群</span><strong>${escHtml(item.audience)}</strong></div>
-            <div class="reader-meta-box"><span>沉淀来源</span><strong>${escHtml(item.source)}</strong></div>
-            <div class="reader-meta-box full"><span>预期产出与获取说明</span><strong>${escHtml(item.usage)}</strong></div>
-          </div>`
+          `<p class="reader-lead">${escHtml(item.summary)}</p>`
         ];
 
-        if (item.highlights && item.highlights.length) {
+        if (item.volume) {
           parts.push(`
-            <div class="reader-sec">
-              <h4>核心亮点</h4>
-              <ul class="reader-list">${item.highlights.map(h => `<li>${escHtml(h)}</li>`).join('')}</ul>
+            <div class="reader-volume-bar">
+              <span><strong>真实内容体量：</strong>${escHtml(item.volume)}</span>
+              <span class="mono" style="font-size:11.5px;color:#FF9A76;">${escHtml(item.delivery_status_label)}</span>
             </div>
           `);
         }
 
-        if (item.sections && item.sections.length) {
-          item.sections.forEach((sec, idx) => {
+        parts.push(`
+          <div class="reader-meta-grid">
+            <div class="reader-meta-box"><span>适用人群</span><strong>${escHtml(det.audience || '')}</strong></div>
+            <div class="reader-meta-box"><span>沉淀来源</span><strong>${escHtml(det.source || '')}</strong></div>
+            <div class="reader-meta-box full"><span>阅读与获取说明</span><strong>${escHtml(det.usage || '')}</strong></div>
+          </div>
+        `);
+
+        if (det.highlights && det.highlights.length) {
+          parts.push(`
+            <div class="reader-sec">
+              <h4>核心亮点</h4>
+              <ul class="reader-list">${det.highlights.map(h => `<li>${escHtml(h)}</li>`).join('')}</ul>
+            </div>
+          `);
+        }
+
+        if (det.sections && det.sections.length) {
+          det.sections.forEach((sec, idx) => {
             const bullets = sec.bullets && sec.bullets.length
               ? `<ul class="reader-list">${sec.bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>`
               : '';
@@ -3989,7 +4301,7 @@
           });
         }
 
-        const safeLinks = (item.externalLinks || []).filter(l => l && isSafeUrl(l.url));
+        const safeLinks = (det.external_links || []).filter(l => l && isSafeUrl(l.url));
         if (safeLinks.length) {
           parts.push(`
             <div class="reader-sec">
@@ -4001,19 +4313,57 @@
           `);
         }
 
-        parts.push(`
-          <div class="reader-member-callout">
-            <strong>DG.AI FORGE｜智造场 199 元会员说明</strong>
-            当天交付「精选脱敏实战资料包 + 新人上手指南 + 进群交流答疑」，通过个人微信人工核账并单独邀请进入付费微信群。
-          </div>
-        `);
+        // Paper-white 199 membership CTA card for member_199 & blueprint items
+        if (item.access_level === 'member_199') {
+          const readyHint = item.delivery_status === 'ready'
+            ? '本条目完整原稿 / 附件已就绪，加入智造场 199 元会员后当天随资料包交付。'
+            : '本条目行业扩展模板正在会员共创补充中，加入 199 元会员即可当天领取已就绪脱敏资料包并在群内参与共创交流。';
+          parts.push(`
+            <div class="reader-paper-cta">
+              <div class="reader-paper-cta-head">
+                <h4>加入 DG.AI FORGE｜智造场 · 获取完整实战资料</h4>
+                <span class="reader-paper-cta-price">¥199 会员</span>
+              </div>
+              <p>${escHtml(readyHint)}</p>
+              <div class="reader-paper-cta-list">
+                <span>1. 精选脱敏实战资料包</span>
+                <span>2. 新人上手指南</span>
+                <span>3. 进群交流答疑</span>
+              </div>
+              <p style="font-size:12px;color:#555650;">采用个人微信人工核账并单独邀请进入付费微信群，当天即可领取资料并开始交流。</p>
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>查看官方微信二维码并加入 →</button>
+              </div>
+            </div>
+          `);
+        } else if (item.access_level === 'member_blueprint') {
+          parts.push(`
+            <div class="reader-paper-cta">
+              <div class="reader-paper-cta-head">
+                <h4>群内共创打磨中 · 欢迎带真实脱敏样题一起做</h4>
+                <span class="reader-paper-cta-price">共创蓝图</span>
+              </div>
+              <p>该智能体目前以思路框架形式公开，欢迎带着脱敏业务样本加入 199 元会员群与同城开发者共同打磨，或通过企业需求对接沟通定制试点。</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>加入 199 会员群共创 →</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#111211;border-color:rgba(17,18,17,0.28);background:#FFFFFF;" data-reader-open-ent>企业需求对接</button>
+              </div>
+            </div>
+          `);
+        } else {
+          parts.push(`
+            <div class="reader-member-callout">
+              <strong>想要更多实战原稿与同城实操答疑？</strong>
+              199 元会员当天交付「精选脱敏实战资料包 + 新人上手指南 + 进群交流答疑」，采用个人微信人工核账并单独邀请进入付费微信群。
+            </div>
+          `);
+        }
 
-        // Related resources in same scene
-        const related = RESOURCES.filter(r => r.id !== item.id && r.scene === item.scene).slice(0, 3);
+        const related = RESOURCES.filter(r => r.id !== item.id && r.category === item.category).slice(0, 3);
         if (related.length) {
           parts.push(`
             <div class="reader-sec">
-              <h4>同场景相关推荐（${escHtml(item.scene)}）</h4>
+              <h4>同场景相关推荐（${escHtml(item.category)}）</h4>
               <div class="related-list">
                 ${related.map(rel => `
                   <button type="button" class="related-btn" data-rel-id="${escHtml(rel.id)}">
@@ -4031,8 +4381,8 @@
 
         readerBody.querySelectorAll('[data-copy-sec]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const sec = item.sections && item.sections[Number(btn.dataset.copySec)];
-            if (sec && sec.code) copyText(sec.code, '提示词 / 模板已复制');
+            const sec = det.sections && det.sections[Number(btn.dataset.copySec)];
+            if (sec && sec.code) copyText(sec.code, '提示词 / 试练题已复制');
           });
         });
 
@@ -4043,44 +4393,50 @@
           });
         });
 
+        const joinInline = readerBody.querySelector('[data-reader-open-join]');
+        if (joinInline) joinInline.addEventListener('click', () => { closeDialog(readerDrawer); openJoinModal(); });
+        const entInline = readerBody.querySelector('[data-reader-open-ent]');
+        if (entInline) entInline.addEventListener('click', () => { closeDialog(readerDrawer); openEnterpriseModal('enterprise', item.title); });
+
         openDialog(readerDrawer);
       }
 
       /* ======================================================
-         6. EVENTS PAGE RENDERING (#/events)
+         6. EVENTS PAGE RENDERING (#/events — JSON DRIVEN)
          ====================================================== */
       let evFilter = 'all';
       const eventsTimeline = document.getElementById('eventsTimeline');
 
       function renderEvents() {
-        const list = EVENTS_DATA.filter(ev => evFilter === 'all' || ev.kind === evFilter);
+        const list = ACTIVITIES.filter(ev => evFilter === 'all' || ev.kind === evFilter);
         eventsTimeline.innerHTML = list.map(ev => {
+          const det = ev.detail || {};
           let actionHtml = '';
-          if (ev.actionType === 'enterprise' || ev.actionType === 'developer') {
-            actionHtml = `<button type="button" class="btn btn-outline btn-sm" data-ev-enterprise="${ev.actionType}" data-ev-topic="${escHtml(ev.title)}">${escHtml(ev.actionLabel)}</button>`;
-          } else if (ev.actionType === 'join') {
-            actionHtml = `<button type="button" class="btn btn-primary btn-sm" data-ev-join>${escHtml(ev.actionLabel)}</button>`;
-          } else if (ev.actionType === 'route') {
-            actionHtml = `<a href="${escHtml(ev.actionHref)}" class="btn btn-outline btn-sm">${escHtml(ev.actionLabel)}</a>`;
-          } else if (ev.actionType === 'external') {
-            actionHtml = `<a href="${escHtml(ev.actionHref)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escHtml(ev.actionLabel)}</a>`;
+          if (det.action_type === 'enterprise' || det.action_type === 'developer') {
+            actionHtml = `<button type="button" class="btn btn-outline btn-sm" data-ev-enterprise="${det.action_type}" data-ev-topic="${escHtml(ev.title)}">${escHtml(det.action_label || '参与共创 →')}</button>`;
+          } else if (det.action_type === 'join') {
+            actionHtml = `<button type="button" class="btn btn-primary btn-sm" data-ev-join>${escHtml(det.action_label || '进群关注 →')}</button>`;
+          } else if (det.action_type === 'route') {
+            actionHtml = `<a href="${escHtml(det.action_href || ev.url || '#/')}" class="btn btn-outline btn-sm">${escHtml(det.action_label || '前往查看 →')}</a>`;
+          } else if (det.action_type === 'external' && isSafeUrl(det.action_href || ev.url)) {
+            actionHtml = `<a href="${escHtml(det.action_href || ev.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escHtml(det.action_label || '前往查看 ↗')}</a>`;
           }
 
           return `
             <article class="event-row">
               <div class="event-date-col">
-                <div class="event-date-label">${escHtml(ev.dateLabel)}</div>
-                <div class="event-date-sub">${escHtml(ev.dateSub)}</div>
+                <div class="event-date-label">${escHtml(det.date_label || (ev.kind === 'live' ? '已上线' : '筹备中'))}</div>
+                <div class="event-date-sub">${escHtml(det.date_sub || ev.published_at || '')}</div>
               </div>
               <div class="event-content">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="tag ${ev.kind === 'live' ? 'tag-public' : 'tag-tested'}">${escHtml(ev.statusLabel)}</span>
-                  <span class="tag tag-neutral">${escHtml(ev.tag)}</span>
+                  <span class="tag ${ev.kind === 'live' ? 'tag-public' : 'tag-tested'}">${escHtml(ev.delivery_status_label || '')}</span>
+                  <span class="tag tag-neutral">${escHtml(ev.category || '')}</span>
                 </div>
                 <h3>${escHtml(ev.title)}</h3>
-                <p>${escHtml(ev.desc)}</p>
+                <p>${escHtml(ev.summary)}</p>
                 <div class="event-foot">
-                  <span>${escHtml(ev.meta)}</span>
+                  <span>${escHtml(det.meta || '')}</span>
                   ${actionHtml}
                 </div>
               </div>
@@ -4272,7 +4628,7 @@
       }
 
       function resizeEco() {
-        if (currentRoute !== 'community') return;
+        if (currentRoute !== 'about') return;
         const rect = ecoStage.getBoundingClientRect();
         if (rect.width < 20 || rect.height < 20) return;
         const nw = Math.floor(rect.width), nh = Math.floor(rect.height), ndpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -4335,7 +4691,7 @@
 
       function renderEcoGraph() {
         ecoRaf = null;
-        if (!ecoW || !ecoH || currentRoute !== 'community') return;
+        if (!ecoW || !ecoH || currentRoute !== 'about') return;
         ecoCtx.clearRect(0, 0, ecoW, ecoH);
         const compact = ecoW < 420;
 
@@ -4448,7 +4804,7 @@
               }
               renderHomeBuilders();
               renderPartnersGrid();
-              if (currentRoute === 'community' && ecoW > 0) initEcoData();
+              if (currentRoute === 'about' && ecoW > 0) initEcoData();
             }
           })
           .catch(() => {});
@@ -4680,9 +5036,10 @@
       }
 
       /* ======================================================
-         INIT ALL MODULES
+         INIT ALL MODULES + HTTP JSON SYNC (FEISHU READY)
          ====================================================== */
       renderHome();
+      renderTierTabs();
       renderLibSidebar();
       renderLibItems();
       renderEvents();
@@ -4690,6 +5047,31 @@
       updateJoinIntro();
       updateEnterpriseCard();
       applyRoute();
+
+      if (window.location.protocol !== 'file:') {
+        Promise.all([
+          fetch('./data/resources.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch('./data/activities.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]).then(([resData, actData]) => {
+          let updated = false;
+          if (resData && Array.isArray(resData.items) && resData.items.length > 0) {
+            RESOURCES = resData.items;
+            updated = true;
+          }
+          if (actData && Array.isArray(actData.items) && actData.items.length > 0) {
+            ACTIVITIES = actData.items;
+            updated = true;
+          }
+          if (updated) {
+            renderHome();
+            renderTierTabs();
+            renderLibSidebar();
+            renderLibItems();
+            renderEvents();
+            applyRoute();
+          }
+        });
+      }
 
       let resizeTimer = null;
       window.addEventListener('resize', () => {
