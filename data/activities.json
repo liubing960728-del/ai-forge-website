@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0",
+  "updated_at": "2026-12-29",
+  "note": "AI FORGE | 智造场 活动与实践独立数据清单（预留飞书自媒体排期表一源五发同步插口）。严禁虚构过往活动场次、到场人数或未敲定日期地点。",
+  "items": [
+    {
+      "id": "ev-prep-mfg",
+      "title": "东莞制造与工厂 AI 提效沙龙",
+      "summary": "围绕五金、塑胶、家具等制造企业的高频询价报价拆解、工艺文档整理与首单小试点诊断，采用脱敏业务表格现场实操演示。",
+      "category": "制造业应用",
+      "section": "activities",
+      "access_level": "public",
+      "tags": [
+        "制造业应用",
+        "线下实战沙龙",
+        "筹备中"
+      ],
+      "published_at": "2026-12-29",
+      "url": "",
+      "detail": {
+        "meta": "线下实战沙龙 · 东莞本地（具体时间地点待议题锁定后公布）",
+        "date_label": "筹备中",
+        "date_sub": "真题确认后排期",
+        "action_type": "enterprise",
+        "action_label": "提供脱敏样题 / 参与共创 →"
+      },
+      "kind": "prep",
+      "delivery_status": "co_creating",
+      "delivery_status_label": "筹备中 · 征集样题",
+      "featured": true
+    },
+    {
+      "id": "ev-prep-ecom",
+      "title": "电商与外贸 AI 视觉及询盘实战坊",
+      "summary": "结合一线跨境独立站实操经验，拆解商品图 10 项保真质检清单、ComfyUI / MiniMax H3 视频工作流及多语种询盘跟进方案。",
+      "category": "电商与外贸",
+      "section": "activities",
+      "access_level": "public",
+      "tags": [
+        "电商与外贸",
+        "主题实战坊",
+        "筹备中"
+      ],
+      "published_at": "2026-12-29",
+      "url": "",
+      "detail": {
+        "meta": "主题实战坊 · 欢迎电商运营与视觉开发者联合筹备",
+        "date_label": "筹备中",
+        "date_sub": "开放议题共创",
+        "action_type": "developer",
+        "action_label": "报名联合共创 →"
+      },
+      "kind": "prep",
+      "delivery_status": "co_creating",
+      "delivery_status_label": "筹备中 · 欢迎共创",
+      "featured": true
+    },
+    {
+      "id": "ev-prep-vibe",
+      "title": "周末 Vibe Coding 动手共创日",
+      "summary": "面向开发者与零基础实干派，每人带一个日常重复小痛点到场，先做方向自检再动手做出第一个可运行的最小工具。",
+      "category": "AI 编程",
+      "section": "activities",
+      "access_level": "public",
+      "tags": [
+        "AI 编程",
+        "半天工作坊",
+        "筹备中"
+      ],
+      "published_at": "2026-12-29",
+      "url": "",
+      "detail": {
+        "meta": "半天实操工作坊 · 确定首期档期后在付费微信群优先发布",
+        "date_label": "筹备中",
+        "date_sub": "群内优先通知",
+        "action_type": "join",
+        "action_label": "进群关注开营通知 →"
+      },
+      "kind": "prep",
+      "delivery_status": "co_creating",
+      "delivery_status_label": "筹备中 · 意向征集",
+      "featured": true
+    },
+    {
+      "id": "ev-live-library",
+      "title": "AI 资源库三层体系上线（22 项真实沉淀与蓝图）",
+      "summary": "按免费公开（7 项）、199 会员专享（9 项，含 6 项已就绪原稿/附件包与 3 项共创白盒卡）及会员共创蓝图（6 项）完成结构化整理。",
+      "category": "AI 资源库",
+      "section": "activities",
+      "access_level": "public",
+      "tags": [
+        "AI 资源库",
+        "已上线沉淀",
+        "三层分流"
+      ],
+      "published_at": "2026-12-29",
+      "url": "#/resources",
+      "detail": {
+        "meta": "支持免费在线阅读试练，完整脱敏实战资料包随 199 元会员当天交付",
+        "date_label": "已上线",
+        "date_sub": "持续更新",
+        "action_type": "route",
+        "action_href": "#/resources",
+        "action_label": "前往 AI 资源库查阅 →"
+      },
+      "kind": "live",
+      "delivery_status": "ready",
+      "delivery_status_label": "已上线沉淀",
+      "featured": true
+    },
+    {
+      "id": "ev-live-about",
+      "title": "关于我们与首批 7 位东莞共创者生态图谱公开",
+      "summary": "呈现创始人 Unforged 宣言与 7 位扎根东莞一线的共创伙伴档案，覆盖企业 AI 转型、电商视觉、短视频编导与实战教学方向。",
+      "category": "关于我们",
+      "section": "activities",
+      "access_level": "public",
+      "tags": [
+        "关于我们",
+        "共创生态",
+        "已上线沉淀"
+      ],
+      "published_at": "2026-12-29",
+      "url": "#/about",
+      "detail": {
+        "meta": "成员数据与仓库 members.json 同步，欢迎更多本地实干伙伴加入点亮",
+        "date_label": "已上线",
+        "date_sub": "持续生长",
+        "action_type": "route",
+        "action_href": "#/about",
+        "action_label": "前往关于我们查看 →"
+      },
+      "kind": "live",
+      "delivery_status": "ready",
+      "delivery_status_label": "已上线沉淀",
+      "featured": false
+    },
+    {
+      "id": "ev-live-oss",
+      "title": "AI FORGE 官网开源协作机制运行中",
+      "summary": "官网代码、资源库 JSON 清单与成员生态数据托管于 GitHub 公开仓库，支持社区开发者提交 Issue 或 Pull Request 共同迭代。",
+      "category": "开源共建",
+      "section": "activities",
+      "access_level": "public",
+      "tags": [
+        "开源共建",
+        "GitHub",
+        "已上线沉淀"
+      ],
+      "published_at": "2026-12-29",
+      "url": "https://github.com/liubing960728-del/ai-forge-website",
+      "detail": {
+        "meta": "仓库地址：liubing960728-del/ai-forge-website",
+        "date_label": "已上线",
+        "date_sub": "开放 PR",
+        "action_type": "external",
+        "action_href": "https://github.com/liubing960728-del/ai-forge-website",
+        "action_label": "访问 GitHub 仓库 ↗"
+      },
+      "kind": "live",
+      "delivery_status": "ready",
+      "delivery_status_label": "已上线沉淀",
+      "featured": false
+    }
+  ]
+}

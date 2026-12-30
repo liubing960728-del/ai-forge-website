@@ -1,0 +1,84 @@
+{
+  "updated_at": "2026-12-29",
+  "note": "AI FORGE | 智造场全平台社媒渠道矩阵配置文件。如需绑定新平台链接或二维码，直接填写对应平台的 url / qrImage / handle 并将 status 改为 active 即可生效；请勿填入假链接或未脱敏手机号。",
+  "channels": [
+    {
+      "id": "wechat_official",
+      "name": "微信公众号",
+      "shortName": "公众号",
+      "icon": "wechat_official",
+      "status": "pending",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
+      "url": "",
+      "qrImage": "",
+      "tagline": "深度长文、脱敏白盒案例与东莞 AI 实战动态发布",
+      "hint": "官方公众号二维码与主页链接配置筹备中，欢迎先在微信搜索「AI FORGE 智造场」关注动态，或添加个人微信获取最新资料。"
+    },
+    {
+      "id": "wechat_channels",
+      "name": "微信视频号",
+      "shortName": "视频号",
+      "icon": "wechat_channels",
+      "status": "pending",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
+      "url": "",
+      "qrImage": "",
+      "tagline": "一线实战演示、工具拆解与活动现场实录短视频",
+      "hint": "官方视频号二维码与直达入口配置筹备中，欢迎在微信视频号搜索「AI FORGE 智造场」。"
+    },
+    {
+      "id": "douyin",
+      "name": "抖音",
+      "shortName": "抖音",
+      "icon": "douyin",
+      "status": "pending",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
+      "url": "",
+      "qrImage": "",
+      "tagline": "制造业与电商 AI 提效案例短视频、实用工具速递",
+      "hint": "官方抖音主页链接与二维码待绑定，欢迎先在抖音 App 内搜索「AI FORGE 智造场」。"
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书",
+      "shortName": "小红书",
+      "icon": "xiaohongshu",
+      "status": "pending",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
+      "url": "",
+      "qrImage": "",
+      "tagline": "图文实战笔记、AI 视觉保真避坑清单与新手指南",
+      "hint": "官方小红书主页链接与二维码待绑定，欢迎先在小红书搜索「AI FORGE 智造场」。"
+    },
+    {
+      "id": "wechat_personal",
+      "name": "个人微信 / 社群客服",
+      "shortName": "个人微信",
+      "icon": "wechat_personal",
+      "status": "active",
+      "handle": "AI FORGE | 智造场 官方对接",
+      "searchKeyword": "智造场",
+      "url": "",
+      "qrImage": "assets/wechat-qr.jpg",
+      "tagline": "199 元会员核账入群、企业需求对接与开发者共建联系",
+      "hint": "微信扫码或长按识别二维码添加好友，发送关键词「智造场」与你的身份/需求，个人微信人工核账后单独邀请入付费微信群。"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "shortName": "GitHub",
+      "icon": "github",
+      "status": "active",
+      "handle": "liubing960728-del/ai-forge-website",
+      "searchKeyword": "ai-forge-website",
+      "url": "https://github.com/liubing960728-del/ai-forge-website",
+      "qrImage": "",
+      "tagline": "官网开源共建仓库、生态成员数据与社区协作 PR",
+      "hint": "欢迎开发者 Fork 仓库、提交 Issue 或 Pull Request 共同迭代智造场官网与开源工具。"
+    }
+  ]
+}
