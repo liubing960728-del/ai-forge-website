@@ -1185,7 +1185,7 @@ window.DG_FORGE_FALLBACK_DATA = {
     },
     {
       "id": "ev-live-oss",
-      "title": "DG.AI FORGE 官网开源协作机制运行中",
+      "title": "AI FORGE 官网开源协作机制运行中",
       "summary": "官网代码、资源库 JSON 清单与成员生态数据托管于 GitHub 公开仓库，支持社区开发者提交 Issue 或 Pull Request 共同迭代。",
       "category": "开源共建",
       "section": "activities",

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#111211" />
-  <meta name="description" content="DG.AI FORGE｜智造场 — 在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。" />
+  <meta name="description" content="AI FORGE | 智造场 — 在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DG.AI FORGE｜智造场 — 让真问题，遇见真解法。" />
+  <meta property="og:title" content="AI FORGE | 智造场 — 让真问题，遇见真解法。" />
   <meta property="og:description" content="在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。" />
-  <title>DG.AI FORGE｜智造场 — 东莞 AI 实战共创社群官网</title>
+  <title>AI FORGE | 智造场 — 东莞 AI 实战共创社群官网</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='72' fill='%23111211'/%3E%3Cg transform='translate(68 62) scale(0.76)'%3E%3Cpath d='M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M120 0L240 69.28203L204 90.06664L84 20.78461Z' fill='%23FF541B' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -754,153 +754,65 @@
     }
 
     /* ======================================================
-       VIEW 1: HOME (COMPACT, EDITORIAL, PRODUCT-FIRST)
+       VIEW 1: HOME (CLASSIC CENTERED CUBE HERO + PRODUCT FEED)
        ====================================================== */
     .home-hero {
-      padding: 26px 0 22px;
-      border-bottom: 1px solid var(--line);
-      background: transparent;
-    }
-
-    .home-hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 26px 28px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-    }
-
-    .hero-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .hero-loc-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line-strong);
-      color: var(--paper);
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-
-    .hero-h1 {
-      font-size: clamp(28px, 3.4vw, 40px);
-      font-weight: 800;
-      line-height: 1.16;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .hero-h1 .accent {
-      color: var(--orange);
-    }
-
-    .hero-desc {
-      font-size: 15px;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-      max-width: 600px;
-      margin-bottom: 20px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hero-footnote {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .hero-footnote strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* Compact Dark 3D Cube Widget */
-    .hero-cube-widget {
-      background: #0F100F;
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       position: relative;
+      padding: 46px 0 44px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 56% 58% at 50% 34%, rgba(255, 84, 27, 0.13) 0%, rgba(255, 84, 27, 0.03) 42%, transparent 74%),
+        transparent;
       overflow: hidden;
     }
 
-    .cube-widget-top {
+    .classic-hero {
+      position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      text-align: center;
+      min-height: min(650px, calc(100vh - var(--header-h) - 18px));
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .classic-eyebrow {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      z-index: 2;
-    }
-
-    .cube-widget-code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #9A9B94;
-      letter-spacing: 0.05em;
-    }
-
-    .cube-mini-btn {
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 11px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 84, 27, 0.08);
+      border: 1px solid rgba(255, 84, 27, 0.36);
+      font-size: 13px;
       font-weight: 600;
-      color: #D2D3CC;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .cube-mini-btn:hover {
-      border-color: var(--orange);
-      color: #FFFFFF;
+      color: var(--paper);
+      letter-spacing: 0.04em;
     }
 
     .hero-cube-stage {
       position: relative;
-      width: 100%;
-      height: 196px;
+      width: min(360px, 86vw);
+      height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 4px 0;
+    }
+
+    .hero-cube-glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 84, 27, 0.24) 0%, rgba(255, 84, 27, 0.04) 55%, transparent 74%);
+      pointer-events: none;
     }
 
     #particleCanvas {
+      position: relative;
+      z-index: 2;
       width: 100%;
       height: 100%;
       display: block;
@@ -909,89 +821,453 @@
 
     .hero-svg-fallback {
       display: none;
-      width: 128px;
-      height: 140px;
+      position: relative;
+      z-index: 2;
+      width: 190px;
+      height: 206px;
+      filter: drop-shadow(0 14px 32px rgba(255, 84, 27, 0.22));
     }
 
-    .cube-widget-legend {
+    .classic-brand-h1 {
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .classic-brand-h1 .pipe {
+      color: var(--orange);
+      margin: 0 10px;
+      font-weight: 700;
+    }
+
+    .classic-tagline {
+      font-size: clamp(19px, 2.2vw, 24px);
+      font-weight: 600;
+      color: rgba(243, 242, 237, 0.9);
+      letter-spacing: 0.02em;
+    }
+
+    .classic-roles-line {
+      font-size: 15.5px;
+      color: #9FA098;
+      margin-bottom: 14px;
+    }
+
+    .classic-roles-line strong {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .classic-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-pill-primary {
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(255, 84, 27, 0.34);
+      transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-pill-primary:hover {
+      background: var(--orange-hover);
+      box-shadow: 0 12px 34px rgba(255, 84, 27, 0.46);
+      transform: translateY(-1px);
+    }
+
+    .btn-pill-secondary {
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--paper);
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-pill-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.46);
+      background: rgba(255, 255, 255, 0.09);
+      color: #FFFFFF;
+    }
+
+    .classic-hero-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .classic-hero-foot strong {
+      color: var(--paper);
+    }
+
+    .cube-mini-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #B4B5AE;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .cube-mini-btn:hover {
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    /* ======================================================
+       HOME SECTION A: THREE ROLES INTERACTIVE WORKBENCH
+       ====================================================== */
+    .roles-section {
+      padding: 32px 0 6px;
+    }
+
+    .role-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .role-tab-card {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .role-tab-card:hover {
+      border-color: var(--line-strong);
+      background: var(--surface-hover);
+    }
+
+    .role-tab-card.active {
+      border-color: var(--orange);
+      background: rgba(255, 84, 27, 0.1);
+    }
+
+    .role-tab-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 11.5px;
-      color: #A4A59D;
+      margin-bottom: 6px;
     }
 
-    .cube-widget-legend b {
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    /* Quick Action Bento Strip (Compact 3-Col Bar) */
-    .quick-strip {
-      padding: 18px 0 0;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-
-    .quick-cell {
-      text-align: left;
-      padding: 16px 20px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-right: 1px solid var(--line);
-      transition: background 0.16s ease;
-    }
-
-    .quick-cell:last-child {
-      border-right: none;
-    }
-
-    .quick-cell:hover {
-      background: var(--surface-hover);
-    }
-
-    .quick-cell-kicker {
+    .role-tab-num {
       font-family: var(--font-mono);
       font-size: 11px;
+      color: var(--ink-muted);
       font-weight: 700;
-      color: var(--orange);
-      margin-bottom: 3px;
     }
 
-    .quick-cell h3 {
-      font-size: 14.5px;
+    .role-tab-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 3px;
+      background: rgba(255, 84, 27, 0.16);
+      color: #FF8E66;
     }
 
-    .quick-cell p {
+    .role-tab-card.active .role-tab-badge {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .role-tab-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .role-tab-who {
       font-size: 12.5px;
       color: var(--ink-muted);
       line-height: 1.5;
     }
 
-    .quick-arrow {
+    .role-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 14px;
+    }
+
+    .rw-dark {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .rw-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .rw-pain {
       font-size: 15px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .rw-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .rw-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .rw-step-idx {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--orange);
+      padding-top: 2px;
       flex-shrink: 0;
     }
 
-    .quick-cell:hover .quick-arrow {
+    .rw-step strong {
+      color: #FFFFFF;
+    }
+
+    .rw-example {
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .rw-example b {
+      color: var(--paper);
+      margin-right: 6px;
+    }
+
+    .rw-paper {
+      background: var(--paper);
+      color: #111211;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .rw-gain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rw-gain {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 18, 17, 0.09);
+    }
+
+    .rw-gain-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .rw-gain-head h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #111211;
+    }
+
+    .rw-gain-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 84, 27, 0.12);
+      color: #C7390A;
+    }
+
+    .rw-gain p {
+      font-size: 12.3px;
+      color: #4D4F4A;
+      line-height: 1.52;
+    }
+
+    /* ======================================================
+       HOME SECTION C: 199 MEMBERSHIP GIFT PACK SHOWCASE
+       ====================================================== */
+    .giftpack-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+
+    .giftpack-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.75fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .giftpack-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .gift-item {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gift-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .gift-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
       color: var(--orange);
+    }
+
+    .gift-item h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.38;
+    }
+
+    .gift-item p {
+      font-size: 12.3px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .giftpack-join-card {
+      background: var(--paper);
+      color: #111211;
+      border-radius: 12px;
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .giftpack-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .giftpack-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111211;
+      letter-spacing: -0.02em;
+    }
+
+    .giftpack-price span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #C7390A;
+      margin-left: 6px;
+    }
+
+    .giftpack-qr-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 18, 17, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: border-color 0.16s ease;
+    }
+
+    .giftpack-qr-btn:hover {
+      border-color: var(--orange);
+    }
+
+    .giftpack-qr-thumb {
+      width: 86px;
+      height: 86px;
+      padding: 3px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 18, 17, 0.08);
+      flex-shrink: 0;
+    }
+
+    .giftpack-qr-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .giftpack-steps {
+      font-size: 12px;
+      color: #3A3B36;
+      line-height: 1.62;
     }
 
     /* Home Main Editorial Feed (7:3 Split) */
@@ -2656,8 +2932,10 @@
         display: flex;
       }
 
-      .home-hero-grid,
       .home-columns,
+      .role-tabs-grid,
+      .role-workbench,
+      .giftpack-grid,
       .lib-layout,
       .events-layout,
       .eco-body {
@@ -2702,19 +2980,38 @@
       }
 
       .home-hero {
-        padding: 16px 0 16px;
+        padding: 26px 0 30px;
       }
 
-      .hero-left {
-        padding: 18px 16px;
+      .classic-hero {
+        min-height: auto;
       }
 
       .hero-cube-stage {
-        height: 154px;
+        height: 204px;
+      }
+
+      .giftpack-items {
+        grid-template-columns: 1fr;
+      }
+
+      .giftpack-section {
+        padding: 18px 16px;
+      }
+
+      .classic-cta-row {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .classic-cta-row .btn-pill-primary,
+      .classic-cta-row .btn-pill-secondary {
+        width: 100%;
       }
 
       #particleCanvas,
-      #reburstCubeBtn {
+      #reburstCubeBtn,
+      .hero-foot-sep {
         display: none;
       }
 
@@ -2807,13 +3104,13 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-left">
-        <a href="#/" class="brand-link" aria-label="DG.AI FORGE｜智造场 首页">
+        <a href="#/" class="brand-link" aria-label="AI FORGE | 智造场 首页">
           <svg class="brand-cube" viewBox="0 0 240 260.96232" fill="none" aria-hidden="true">
             <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
             <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
             <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
           </svg>
-          <span class="brand-name">DG.AI FORGE<span class="sep">｜</span><span class="cn">智造场</span></span>
+          <span class="brand-name">AI FORGE<span class="sep">|</span><span class="cn">智造场</span></span>
         </a>
 
         <nav class="main-nav" aria-label="主导航">
@@ -2845,7 +3142,7 @@
     <div class="drawer-inner">
       <div>
         <div class="drawer-head">
-          <span class="brand-name">DG.AI FORGE<span class="sep">｜</span><span class="cn">智造场</span></span>
+          <span class="brand-name">AI FORGE<span class="sep">|</span><span class="cn">智造场</span></span>
           <button type="button" class="drawer-close" id="mobileDrawerClose" aria-label="关闭菜单">×</button>
         </div>
         <nav class="drawer-nav" aria-label="移动端主导航">
@@ -2880,89 +3177,86 @@
          PAGE 1: HOME VIEW (#/)
          ====================================================== -->
     <div class="route-view active" id="view-home" data-view="home">
-      <section class="home-hero" aria-label="首页概览">
-        <div class="container">
-          <div class="home-hero-grid">
-            <div class="hero-left">
-              <div>
-                <div class="hero-meta-row">
-                  <span class="hero-loc-pill"><span class="dot dot-orange"></span>DONGGUAN · 东莞</span>
-                  <span>AI 实战共创社群官网</span>
-                </div>
-                <h1 class="hero-h1">让真问题，遇见<span class="accent">真解法</span>。</h1>
-                <p class="hero-desc">
-                  在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。
-                </p>
-                <div class="hero-actions">
-                  <a href="#/resources" class="btn btn-primary">探索 AI 资源库 →</a>
-                  <button type="button" class="btn btn-outline" data-open-enterprise="enterprise">企业提需 / 开发者共建</button>
-                </div>
-              </div>
-
-              <div class="hero-footnote">
-                <span>已集结 <strong>7 位</strong> 东莞一线发起共创者</span>
-                <span>已整理 <strong id="homeStatResCount">22 项</strong> 分层实战资料与蓝图</span>
-                <span>本地实战活动 <strong>筹备共创中</strong></span>
-              </div>
-            </div>
-
-            <div class="hero-cube-widget">
-              <div class="cube-widget-top">
-                <span class="cube-widget-code">DG.AI FORGE // CUBE</span>
-                <button type="button" class="cube-mini-btn" id="reburstCubeBtn">重聚粒子</button>
-              </div>
-              <div class="hero-cube-stage" id="heroCubeStage">
-                <canvas id="particleCanvas" aria-label="DG.AI FORGE 品牌立方体交互微粒"></canvas>
-                <svg class="hero-svg-fallback" viewBox="0 0 240 260.96232" fill="none" role="img" aria-label="DG.AI FORGE｜智造场官方立方体标志">
-                  <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
-                  <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
-                  <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
-                </svg>
-              </div>
-              <div class="cube-widget-legend">
-                <span><b>D</b> 产业出题</span>
-                <span><b>G</b> 技术解题</span>
-                <span><b style="color:var(--orange);">顶梁</b> 共创连接</span>
-              </div>
-            </div>
+      <!-- Classic Centered Particle Cube Hero -->
+      <section class="home-hero" aria-label="首页主视觉">
+        <div class="container classic-hero">
+          <div class="classic-eyebrow">
+            <span class="dot dot-orange"></span>
+            <span>东莞 AI 实战共创社群</span>
           </div>
 
-          <!-- Compact Role Quick Entry Bar -->
-          <div class="quick-strip" aria-label="快速角色入口">
-            <div class="quick-grid">
-              <button type="button" class="quick-cell" data-open-enterprise="enterprise">
-                <div>
-                  <div class="quick-cell-kicker">ENTERPRISE · 企业提需</div>
-                  <h3>我有真实业务问题</h3>
-                  <p>提交脱敏痛点，沟通 1–2 周可验证小试点，对接本地技术伙伴。</p>
-                </div>
-                <span class="quick-arrow" aria-hidden="true">→</span>
-              </button>
+          <div class="hero-cube-stage" id="heroCubeStage">
+            <div class="hero-cube-glow" aria-hidden="true"></div>
+            <canvas id="particleCanvas" aria-label="AI FORGE | 智造场交互微粒立方体"></canvas>
+            <svg class="hero-svg-fallback" viewBox="0 0 240 260.96232" fill="none" role="img" aria-label="AI FORGE | 智造场官方立方体标志">
+              <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+              <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
+              <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
+            </svg>
+          </div>
 
-              <button type="button" class="quick-cell" data-open-enterprise="developer">
-                <div>
-                  <div class="quick-cell-kicker">DEVELOPER · 开发者共建</div>
-                  <h3>我有技术与工作流能力</h3>
-                  <p>对接东莞制造/电商真实场景，参与官网开源仓库与白盒案例共建。</p>
-                </div>
-                <span class="quick-arrow" aria-hidden="true">→</span>
-              </button>
+          <h1 class="classic-brand-h1">AI FORGE<span class="pipe">|</span>智造场</h1>
+          <p class="classic-tagline">让真问题，遇见真解法</p>
+          <p class="classic-roles-line"><strong>企业出题</strong> · 技术解题 · 小白学题</p>
 
-              <a href="#/resources" class="quick-cell">
-                <div>
-                  <div class="quick-cell-kicker">PRACTITIONER · 实战检索</div>
-                  <h3>我想查资料、动手实操</h3>
-                  <p>按分层与场景检索脱敏指南、试练题、199 专享全稿与共创蓝图。</p>
-                </div>
-                <span class="quick-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
+          <div class="classic-cta-row">
+            <a href="#/resources" class="btn-pill-primary">探索 AI FORGE 资源库 →</a>
+            <button type="button" class="btn-pill-secondary" data-open-join>直接加入社群</button>
+          </div>
+
+          <div class="classic-hero-foot">
+            <span>已集结 <strong>7 位</strong> 东莞一线发起共创者</span>
+            <span class="hero-foot-sep" aria-hidden="true">·</span>
+            <span>已整理 <strong id="homeStatResCount">22 项</strong> 三层实战资料与蓝图</span>
+            <span class="hero-foot-sep" aria-hidden="true">·</span>
+            <button type="button" class="cube-mini-btn" id="reburstCubeBtn">重新聚拢立方体</button>
           </div>
         </div>
       </section>
 
+      <!-- Section A: Restored 3-Role Interactive Workbench (三类角色 · 对号入座) -->
+      <section class="roles-section" aria-label="三类角色对号入座">
+        <div class="container">
+          <div class="section-bar">
+            <h2>三类角色 · 对号入座</h2>
+            <button type="button" class="section-bar-link" data-open-enterprise="enterprise">有真实企业需求？发起需求对接 →</button>
+          </div>
+
+          <div class="role-tabs-grid" role="tablist" aria-label="选择你的社群角色">
+            <button type="button" class="role-tab-card active" data-role="enterprise" role="tab" aria-selected="true">
+              <div class="role-tab-top">
+                <span class="role-tab-num">01 · 产业侧</span>
+                <span class="role-tab-badge">企业出题人</span>
+              </div>
+              <div class="role-tab-title">企业老板 / 业务负责人</div>
+              <div class="role-tab-who">东莞本地制造工厂、跨境外贸、电商零售与实体门店负责人</div>
+            </button>
+
+            <button type="button" class="role-tab-card" data-role="tech" role="tab" aria-selected="false">
+              <div class="role-tab-top">
+                <span class="role-tab-num">02 · 技术侧</span>
+                <span class="role-tab-badge">技术解题人</span>
+              </div>
+              <div class="role-tab-title">技术从业者 / 开发者</div>
+              <div class="role-tab-who">AI 编程、自动化工作流、AI 视觉内容与企业流程改造实践者</div>
+            </button>
+
+            <button type="button" class="role-tab-card" data-role="learner" role="tab" aria-selected="false">
+              <div class="role-tab-top">
+                <span class="role-tab-num">03 · 学习侧</span>
+                <span class="role-tab-badge">学习学题人</span>
+              </div>
+              <div class="role-tab-title">AI 好奇者 / 小白与学生</div>
+              <div class="role-tab-who">职场上班族、创业转型者、高校学生与想动手做成果的普通人</div>
+            </button>
+          </div>
+
+          <div class="role-workbench" id="roleWorkbench" aria-live="polite"></div>
+        </div>
+      </section>
+
       <!-- Main Editorial Content Flow -->
-      <section class="home-body" aria-label="精选资源与近期动态">
+      <section class="home-body" aria-label="精选资源、动态与 199 会员大礼包">
         <div class="container">
           <div class="home-columns">
             <!-- Left 70%: High-Density Featured Resource List -->
@@ -2974,7 +3268,7 @@
               <div class="res-list" id="homeFeaturedList"></div>
             </div>
 
-            <!-- Right 30%: Recent Events Feed + Membership Compact -->
+            <!-- Right 30%: Recent Events Feed -->
             <aside class="home-side">
               <div class="panel">
                 <div class="section-bar">
@@ -2983,24 +3277,108 @@
                 </div>
                 <div class="feed-list" id="homeEventsFeed"></div>
               </div>
-
-              <div class="member-compact-card">
-                <div class="member-compact-head">
-                  <div class="member-compact-price">¥199<span>会员当天交付</span></div>
-                  <span class="tag" style="background:rgba(255,84,27,0.14);color:#C7390A;">微信人工核账</span>
-                </div>
-                <ul class="member-compact-list">
-                  <li><span class="dot dot-orange"></span><span>精选脱敏实战资料包</span></li>
-                  <li><span class="dot dot-orange"></span><span>新人上手指南</span></li>
-                  <li><span class="dot dot-orange"></span><span>进群交流答疑（付费微信群）</span></li>
-                </ul>
-                <p class="member-compact-note">
-                  通过个人微信人工核账，核账后单独邀请进入付费微信群，当天即可领取资料并开始交流。
-                </p>
-                <button type="button" class="btn btn-primary" style="width:100%;" data-open-join>查看微信二维码并加入</button>
-              </div>
             </aside>
           </div>
+
+          <!-- Section C: Expanded 199 Membership Gift Pack (权益大礼包) -->
+          <section class="giftpack-section" id="membership-pack" aria-label="199 元会员权益大礼包">
+            <div class="section-bar">
+              <h2>¥199 智造场会员 · 完整权益大礼包</h2>
+              <span class="tag tag-public">终身有效 · 无续费 · 当天交付核心资料</span>
+            </div>
+
+            <div class="giftpack-grid">
+              <div class="giftpack-items">
+                <div class="gift-item">
+                  <div class="gift-item-top">
+                    <span class="gift-num">GIFT 01</span>
+                    <span class="tag tag-tested">当天交付</span>
+                  </div>
+                  <h3>14.6 万字+ 深度实战原稿全集</h3>
+                  <p>完整交付 4 份高厚度原稿：《Vibe Coding 18 章商业变现》（8.9 万字）、《Copybook 48 条实操全集》（3.3 万字）、《Google AI Ultra 防封避坑》（1.5 万字）、《Codex 四步工程配置》（7,400 字）。</p>
+                </div>
+
+                <div class="gift-item">
+                  <div class="gift-item-top">
+                    <span class="gift-num">GIFT 02</span>
+                    <span class="tag tag-tested">当天交付</span>
+                  </div>
+                  <h3>短剧与 AI 漫剧成套实战附件包</h3>
+                  <p>含全链路高清流程图原图 + 21 题材 63 份标准化技能包 ZIP + 21 条试写练习表，拿到即可对照跑通内容工作流。</p>
+                </div>
+
+                <div class="gift-item">
+                  <div class="gift-item-top">
+                    <span class="gift-num">GIFT 03</span>
+                    <span class="tag tag-tested">当天交付</span>
+                  </div>
+                  <h3>《199 会员新人上手指南与学习地图》</h3>
+                  <p>按角色与行业指路（零基础/制造/外贸/电商/编程），附 14.6 万字长文导读与进群首周行动清单，拒绝囤资料吃灰。</p>
+                </div>
+
+                <div class="gift-item">
+                  <div class="gift-item-top">
+                    <span class="gift-num">GIFT 04</span>
+                    <span class="tag tag-public">终身有效</span>
+                  </div>
+                  <h3>付费微信群日常交流与同城实战答疑</h3>
+                  <p>人工核账后单独邀入付费微信群，直接与 7 位发起共创者及东莞一线实干派提问交流、拆解真实卡点与避坑复盘。</p>
+                </div>
+
+                <div class="gift-item">
+                  <div class="gift-item-top">
+                    <span class="gift-num">GIFT 05</span>
+                    <span class="tag tag-wip">群内同步共创</span>
+                  </div>
+                  <h3>行业白盒卡与 6 大智能体蓝图共创权</h3>
+                  <p>优先参与跨境电商视觉保真、财税提速、东莞产业诊断白盒卡及 6 项产业智能体蓝图迭代，贡献脱敏实操保留个人署名。</p>
+                </div>
+
+                <div class="gift-item">
+                  <div class="gift-item-top">
+                    <span class="gift-num">GIFT 06</span>
+                    <span class="tag tag-wip">筹备优先开放</span>
+                  </div>
+                  <h3>线下实战活动优先通知与图谱点亮</h3>
+                  <p>东莞制造业提效沙龙、电商外贸实战坊、周末 Vibe Coding 共创日等本地活动群内优先开放报名；支持申请点亮官网生态圈个人名片。</p>
+                </div>
+              </div>
+
+              <div class="giftpack-join-card">
+                <div>
+                  <div class="giftpack-price-row">
+                    <div class="giftpack-price">¥199<span>一次加入 · 终身有效</span></div>
+                    <span class="tag" style="background:rgba(255,84,27,0.14);color:#C7390A;">人工核账入群</span>
+                  </div>
+                  <p style="font-size:12.5px;color:#4D4F4A;margin-top:6px;line-height:1.58;">
+                    当天交付<strong>「精选脱敏实战资料包 + 新人上手指南 + 进群交流答疑」</strong>，无后续年费与套路。
+                  </p>
+                </div>
+
+                <button type="button" class="giftpack-qr-btn" data-open-join aria-label="点击放大官方微信二维码并复制入群介绍">
+                  <div class="giftpack-qr-thumb">
+                    <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场 官方个人微信二维码" />
+                  </div>
+                  <div>
+                    <strong style="display:block;font-size:13.5px;color:#111211;margin-bottom:3px;">微信扫码添加官方对接 ⤢</strong>
+                    <span style="font-size:12px;color:#555650;line-height:1.45;display:block;">点击放大二维码 &amp; 10 秒生成自我介绍</span>
+                  </div>
+                </button>
+
+                <div class="giftpack-steps">
+                  <strong>入群三步：</strong><br />
+                  01 扫码添加个人微信，发送关键词「智造场」与自我介绍<br />
+                  02 个人微信人工核账后，由工作人员单独邀请入付费微信群<br />
+                  03 当天领取 14.6 万字+ 实战资料包、漫剧附件包与新人指南
+                </div>
+
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-primary" style="flex:1;" data-open-join>立即扫码加入</button>
+                  <button type="button" class="btn btn-outline" style="color:#111211;border-color:rgba(17,18,17,0.24);background:#FFFFFF;" data-open-enterprise="enterprise">企业提需</button>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <!-- Compact Builders Strip -->
           <div class="home-builders-strip">
@@ -3009,18 +3387,6 @@
               <a href="#/about" class="section-bar-link">关于我们与关系图谱 →</a>
             </div>
             <div class="builders-row" id="homeBuildersRow"></div>
-          </div>
-
-          <!-- Compact Action Strip -->
-          <div class="home-cta-bar">
-            <div>
-              <strong>想对接企业 AI 需求，或直接进群认识东莞一线实践者？</strong>
-              <span>个人微信直连沟通，透明交付，不设冗余流程。</span>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline" data-open-enterprise="enterprise">企业需求对接</button>
-              <button type="button" class="btn btn-primary" data-open-join>加入智造场</button>
-            </div>
           </div>
         </div>
       </section>
@@ -3179,7 +3545,7 @@
         <div class="container page-header-row">
           <div>
             <h1 class="page-h1">关于我们</h1>
-            <p class="page-sub">了解 DG.AI FORGE｜智造场的发起初心、东莞本地实战定位，以及首批 7 位发起共创者与生态关系图谱。</p>
+            <p class="page-sub">了解 AI FORGE | 智造场的发起初心、东莞本地实战定位，以及首批 7 位发起共创者与生态关系图谱。</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-open-join>加入智造场</button>
         </div>
@@ -3189,13 +3555,13 @@
         <!-- Founder Introduction & Brand Manifesto: Unforged -->
         <section class="founder-card" aria-label="创始人介绍 Unforged">
           <div class="founder-avatar-frame">
-            <img src="assets/unforged-avatar.jpg" alt="Unforged — DG.AI FORGE 智造场创始人与三只吉祥物头像" />
+            <img src="assets/unforged-avatar.jpg" alt="Unforged — AI FORGE 智造场创始人与三只吉祥物头像" />
           </div>
           <div>
             <div class="founder-kicker"><span class="dot dot-orange"></span>FOUNDER MANIFESTO · 创始人介绍</div>
             <div class="founder-title-row">
               <h2 class="founder-name">Unforged</h2>
-              <span class="founder-sub">DG.AI FORGE · 智造场 创始人</span>
+              <span class="founder-sub">AI FORGE | 智造场 创始人</span>
             </div>
             <div class="founder-manifesto">
               <p>在人类世界，每天都有新的产品想法被制造出来，也有无数问题等待新的解法。</p>
@@ -3237,16 +3603,16 @@
 
           <div class="eco-body">
             <div class="eco-stage" id="ecoGraphStage">
-              <canvas id="ecoGraphCanvas" aria-label="DG.AI FORGE 成员关系图谱"></canvas>
+              <canvas id="ecoGraphCanvas" aria-label="AI FORGE 成员关系图谱"></canvas>
             </div>
 
             <aside class="eco-inspector" aria-live="polite">
               <div>
                 <div class="eco-card-head">
-                  <div class="eco-card-avatar" id="ecoCardAvatar">DG</div>
+                  <div class="eco-card-avatar" id="ecoCardAvatar">AF</div>
                   <div>
                     <span class="tag" id="ecoCardGroup" style="background:rgba(255,84,27,0.18);color:#FF926A;margin-bottom:4px;">核心场域</span>
-                    <div class="eco-card-name" id="ecoCardTitle">DG.AI FORGE｜智造场</div>
+                    <div class="eco-card-name" id="ecoCardTitle">AI FORGE | 智造场</div>
                     <div class="eco-card-role" id="ecoCardRole"></div>
                   </div>
                 </div>
@@ -3287,7 +3653,7 @@
               <path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
               <path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/>
             </svg>
-            <span class="brand-name">DG.AI FORGE<span class="sep">｜</span><span class="cn">智造场</span></span>
+            <span class="brand-name">AI FORGE<span class="sep">|</span><span class="cn">智造场</span></span>
           </a>
           <p class="footer-desc">
             扎根东莞的 AI 实战共创社群。连接本地企业家、开发者与 AI 实践者，围绕真实业务问题一起学习、创造与验证落地。
@@ -3326,7 +3692,7 @@
       </div>
 
       <div class="footer-bottom">
-        <div>© 2026 DG.AI FORGE｜智造场 · 东莞</div>
+        <div>© 2026 AI FORGE | 智造场 · 东莞</div>
         <div>备案号预留位（境内上线后更新） · <a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer" style="color:#A4A59D;">GitHub 开源仓库</a></div>
       </div>
     </div>
@@ -3363,15 +3729,17 @@
       </div>
       <div class="modal-body">
         <div class="qr-box">
-          <img src="assets/wechat-qr.jpg" alt="DG.AI FORGE｜智造场官方个人微信二维码" />
+          <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方个人微信二维码" />
         </div>
         <p style="text-align:center;font-size:13px;color:var(--ink-secondary);line-height:1.6;">
           微信扫码或长按识别添加个人微信，备注<strong>「智造场」</strong>。<br />
           采用个人微信<strong>人工核账</strong>并<strong>单独邀请进入付费微信群</strong>。
         </p>
         <div class="reader-member-callout">
-          <strong>199 元会员当天交付三件套</strong>
-          1. 精选脱敏实战资料包　2. 新人上手指南　3. 进群交流答疑
+          <strong>¥199 会员大礼包（终身有效 · 当天交付）</strong>
+          1. 14.6 万字+ 4 份深度实战原稿 + 短剧漫剧 63 份技能包与流程图<br />
+          2. 《199 会员新人上手指南与学习地图》<br />
+          3. 付费微信群日常交流答疑 + 行业白盒/智能体蓝图与线下活动优先共创
         </div>
         <div>
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;">选择身份与方向，一键生成自我介绍：</div>
@@ -3435,7 +3803,7 @@
 
         <div class="qr-inline-card">
           <div class="qr-thumb">
-            <img src="assets/wechat-qr.jpg" alt="DG.AI FORGE｜智造场官方个人微信二维码" />
+            <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方个人微信二维码" />
           </div>
           <div>
             <strong style="display:block;font-size:14px;margin-bottom:3px;color:#111211;">微信扫码直连对接</strong>
@@ -3567,7 +3935,7 @@
 
       const ECO_MEMBER_NODES = [
         {
-          id: 'hub', name: 'DG.AI FORGE｜智造场', code: 'DG', group: 'core', r: 25, avatar: '',
+          id: 'hub', name: 'AI FORGE | 智造场', code: 'AF', group: 'core', r: 25, avatar: '',
           role: '东莞 AI 实战共创社群核心节点',
           bio: '扎根东莞的 AI 实战共创社群核心节点。汇聚企业家、实战导师与 AI 实践者，让真问题遇见真解法。',
           services: ['真题驱动', '实干交付', '动手造血', '开源共建']
@@ -3648,10 +4016,10 @@
          ====================================================== */
       let currentRoute = 'home';
       const ROUTE_TITLES = {
-        home: 'DG.AI FORGE｜智造场 — 东莞 AI 实战共创社群官网',
-        resources: 'AI 资源库 — DG.AI FORGE｜智造场',
-        events: '活动与实践 — DG.AI FORGE｜智造场',
-        about: '关于我们 — DG.AI FORGE｜智造场'
+        home: 'AI FORGE | 智造场 — 东莞 AI 实战共创社群官网',
+        resources: 'AI 资源库 — AI FORGE | 智造场',
+        events: '活动与实践 — AI FORGE | 智造场',
+        about: '关于我们 — AI FORGE | 智造场'
       };
 
       function parseHash() {
@@ -3751,7 +4119,7 @@
         off.width = pW;
         off.height = pH;
         const octx = off.getContext('2d');
-        const scale = Math.min((pW - 32) / 240, (pH - 20) / 261);
+        const scale = Math.min((pW - 36) / 240, (pH - 22) / 261);
         const cx = (pW - 240 * scale) / 2;
         const cy = (pH - 261 * scale) / 2;
 
@@ -3881,9 +4249,141 @@
         pointer.active = true;
       });
       pCanvas.addEventListener('mouseleave', () => { pointer.active = false; pointer.justEntered = true; });
+      pCanvas.addEventListener('click', e => {
+        const rect = pCanvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+        for (const p of particles) {
+          const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) || 1;
+          if (dist < 110) {
+            const f = (1 - dist / 110) * 20 / p.mass;
+            p.vx += (dx / dist) * f;
+            p.vy += (dy / dist) * f;
+            p.grace = 14;
+          }
+        }
+      });
       document.getElementById('reburstCubeBtn').addEventListener('click', () => {
         if (!useSvgCube()) buildParticles(sampleCube(), true);
       });
+
+      /* ======================================================
+         2B. THREE ROLES INTERACTIVE WORKBENCH (三类角色对号入座)
+         ====================================================== */
+      const ROLES_DATA = {
+        enterprise: {
+          kicker: '企业层 · 出题人',
+          pain: '「听过很多 AI 概念，也看过不少演示，但不知道怎么在自家工厂、门店或业务里真正降本提效。」',
+          steps: [
+            { title: '把真问题摆上桌', desc: '梳理企业高频耗时环节，提供脱敏后的真实业务样本与明确的验收红线。' },
+            { title: '用业务视角把关点评', desc: '在实战共创中指出「哪些地方不符合真实业务要求」，直接校正方案方向。' },
+            { title: '低试错验证并对接落地', desc: '先看 1–2 周脱敏小试点对比结果，再与靠谱本地技术团队深入对接。' }
+          ],
+          example: '参考切入方向：工厂报价单核算、电商商品图保真、外贸多语种询盘回复、门店与社媒内容提效等。',
+          gains: [
+            { title: '直面可验证的真实方案', pill: '事 · 真落地', desc: '不听空泛 PPT 吹嘘，基于自家脱敏样本直接看实操迭代效果。' },
+            { title: '筛选东莞本地靠谱技术伙伴', pill: '人 · 强连接', desc: '在共同解题过程中看清真实交付能力与配合度，降低试错成本。' },
+            { title: '沉淀企业内部 AI 认知与人才', pill: '学 · 内造血', desc: '团队骨干一起参与真实课题，把外部方法沉淀为企业日常能力。' }
+          ],
+          ctaType: 'enterprise',
+          ctaLabel: '发起企业需求对接 →'
+        },
+        tech: {
+          kicker: '技术层 · 解题人',
+          pain: '「手里有 AI 编程、自动化或视觉工具能力，但缺真实的本地产业场景、客户反馈和靠谱的展示舞台。」',
+          steps: [
+            { title: '拆解真实产业难题', desc: '接手企业脱敏真题，梳理清晰的工具边界、工作流路径与实操步骤。' },
+            { title: '亮出真本事与可跑通 Demo', desc: '在群内交流或线下实战中直接演示正在跑的工具、工作流或小产品原型。' },
+            { title: '沉淀署名白盒案例资产', desc: '把踩坑经验、提示词与工作流整理沉淀，形成长期可查的个人能力背书。' }
+          ],
+          example: '典型能力方向：AI 编程与自动化工作流（Coze / Dify / n8n）、企业流程改造、AI 视觉生成与产品原型。',
+          gains: [
+            { title: '永久署名与专业身份背书', pill: '名 · 立口碑', desc: '每一张白盒案例卡与实战分享都保留贡献署名，成为面向本地企业的硬核名片。' },
+            { title: '直连真实 B 端产业需求', pill: '利 · 拓机会', desc: '直接对话东莞制造业、电商与外贸老板，让真本事遇见真需求。' },
+            { title: '跨领域组队与开源共建', pill: '事 · 齐共创', desc: '结识同城一线开发者与业务专家，参与官网开源仓库与商业项目协同。' }
+          ],
+          ctaType: 'developer',
+          ctaLabel: '申请开发者 / 议题共建 →'
+        },
+        learner: {
+          kicker: '学习层 · 学题人',
+          pain: '「收藏了一堆教程和工具，依然不知道第一步该怎么动手，一个人学很容易半途而废。」',
+          steps: [
+            { title: '用公开试练题 15 分钟起手', desc: '跳过空洞概念，先在免费公开资源库拿 4 道全虚构试练题跑出第一版成果。' },
+            { title: '进群拿 14.6 万字实战资料与答疑', desc: '199 元终身会员当天领取精选脱敏原稿与新人上手指南，在付费微信群随时交流避坑。' },
+            { title: '从学习者成长为共创伙伴', desc: '通过持续动手交作业与整理白盒复盘，逐步参与本地实战共创与项目协同。' }
+          ],
+          example: '适合起步方式：先从「AI 资源库 → 免费公开」层的《00 新手启程与 AI 工具地图》与 4 道 15 分钟试练题开始。',
+          gains: [
+            { title: '告别焦虑，建立实战判断力', pill: '学 · 真动手', desc: '知道什么工具解决什么真问题、边界在哪里，而不是盲目追逐每天的新名词。' },
+            { title: '融入东莞跨圈层实干人脉', pill: '人 · 找同频', desc: '和本地创业者、开发者与一线实战派并肩做事，打破信息茧房。' },
+            { title: '看得见的成长与署名作品', pill: '名与事 · 共成长', desc: '优秀实操复盘可沉淀进资源库保留署名，一步步做出自己的可用 AI 工具。' }
+          ],
+          ctaType: 'resources',
+          ctaLabel: '前往 AI 资源库免费试练 →'
+        }
+      };
+
+      const roleWorkbenchEl = document.getElementById('roleWorkbench');
+      function renderRoleWorkbench(key) {
+        const d = ROLES_DATA[key] || ROLES_DATA.enterprise;
+        let ctaHtml = '';
+        if (d.ctaType === 'resources') {
+          ctaHtml = `<a href="#/resources?tier=public" class="btn btn-primary" style="width:100%;">${escHtml(d.ctaLabel)}</a>`;
+        } else {
+          ctaHtml = `<button type="button" class="btn btn-primary" style="width:100%;" data-rw-cta="${d.ctaType}">${escHtml(d.ctaLabel)}</button>`;
+        }
+        roleWorkbenchEl.innerHTML = `
+          <div class="rw-dark">
+            <div>
+              <div class="rw-kicker">${escHtml(d.kicker)}</div>
+              <div class="rw-pain">${escHtml(d.pain)}</div>
+              <div class="rw-steps">
+                ${d.steps.map((s, idx) => `
+                  <div class="rw-step">
+                    <span class="rw-step-idx">0${idx + 1}</span>
+                    <div><strong>${escHtml(s.title)}</strong>：${escHtml(s.desc)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="rw-example"><b>参考方向</b>${escHtml(d.example)}</div>
+          </div>
+
+          <div class="rw-paper">
+            <div>
+              <div class="rw-kicker" style="color:#C7390A;">你能拿到的真实价值</div>
+              <div class="rw-gain-list">
+                ${d.gains.map(g => `
+                  <div class="rw-gain">
+                    <div class="rw-gain-head">
+                      <h4>${escHtml(g.title)}</h4>
+                      <span class="rw-gain-pill">${escHtml(g.pill)}</span>
+                    </div>
+                    <p>${escHtml(g.desc)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div>${ctaHtml}</div>
+          </div>
+        `;
+        const ctaBtn = roleWorkbenchEl.querySelector('[data-rw-cta]');
+        if (ctaBtn) {
+          ctaBtn.addEventListener('click', () => openEnterpriseModal(ctaBtn.dataset.rwCta));
+        }
+      }
+
+      document.querySelectorAll('.role-tab-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.role-tab-card').forEach(b => {
+            const act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-selected', String(act));
+          });
+          renderRoleWorkbench(btn.dataset.role);
+        });
+      });
+      renderRoleWorkbench('enterprise');
 
       /* ======================================================
          3. RENDER HOME SECTIONS (HIGH-DENSITY PRODUCT FEED)
@@ -4321,7 +4821,7 @@
           parts.push(`
             <div class="reader-paper-cta">
               <div class="reader-paper-cta-head">
-                <h4>加入 DG.AI FORGE｜智造场 · 获取完整实战资料</h4>
+                <h4>加入 AI FORGE | 智造场 · 获取完整实战资料</h4>
                 <span class="reader-paper-cta-price">¥199 会员</span>
               </div>
               <p>${escHtml(readyHint)}</p>
@@ -4557,7 +5057,7 @@
         lastInspectedKey = key;
 
         if (target.avatar) ecoCardAvatar.innerHTML = `<img src="${escHtml(target.avatar)}" alt="${escHtml(target.name)}" />`;
-        else ecoCardAvatar.textContent = target.code || 'DG';
+        else ecoCardAvatar.textContent = target.code || 'AF';
         ecoCardGroup.textContent = ECO_GROUP_LABELS[target.group] || '共创伙伴';
         ecoCardTitle.textContent = target.name;
         ecoCardRole.textContent = target.role || '';
@@ -4679,7 +5179,7 @@
           c.fillStyle = '#262826'; c.fill();
           c.fillStyle = '#FFFFFF'; c.font = '700 11px Inter, sans-serif';
           c.textAlign = 'center'; c.textBaseline = 'middle';
-          c.fillText(n.code || 'DG', n.x, n.y);
+          c.fillText(n.code || 'AF', n.x, n.y);
         }
         c.restore();
         c.beginPath();
@@ -4793,8 +5293,8 @@
                 const isHub = m.id === 'hub';
                 ECO_MEMBER_NODES.push({
                   ...m,
-                  name: isHub ? 'DG.AI FORGE｜智造场' : m.name,
-                  code: isHub ? 'DG' : m.code,
+                  name: isHub ? 'AI FORGE | 智造场' : m.name,
+                  code: isHub ? 'AF' : m.code,
                   r: isHub ? 25 : 21
                 });
               });
@@ -4823,7 +5323,7 @@
           '开发者/技术实践者': '我有 AI 编程或工作流实践经验，想对接本地场景并参与共创',
           'AI 学习实践者': '想领取脱敏实战资料包和新人上手指南，跟着真题动手实操'
         };
-        joinIntroPreview.textContent = `智造场｜你好！我以「${joinRole}」身份关注 DG.AI FORGE｜智造场，重点关注「${joinTopic}」。${goals[joinRole]}。请问如何办理 199 元会员核账入群？`;
+        joinIntroPreview.textContent = `智造场｜你好！我以「${joinRole}」身份关注 AI FORGE | 智造场，重点关注「${joinTopic}」。${goals[joinRole]}。请问如何办理 199 元会员核账入群？`;
       }
 
       document.querySelectorAll('[data-jrole]').forEach(btn => {
@@ -4869,11 +5369,11 @@
         if (emMode === 'enterprise') {
           emSceneLabel.textContent = '所属行业或业务方向';
           emSummaryLabel.textContent = '简述脱敏需求或痛点（请勿填手机号或敏感报价）';
-          emPreviewCard.textContent = `【DG.AI FORGE｜企业需求对接】\n所属方向：${scene}\n脱敏需求：${custom || '希望结合脱敏业务样本沟通 1–2 周可验证的 AI 提效小试点。'}\n期待事项：安排初步需求梳理与本地实战伙伴匹配。`;
+          emPreviewCard.textContent = `【AI FORGE｜企业需求对接】\n所属方向：${scene}\n脱敏需求：${custom || '希望结合脱敏业务样本沟通 1–2 周可验证的 AI 提效小试点。'}\n期待事项：安排初步需求梳理与本地实战伙伴匹配。`;
         } else {
           emSceneLabel.textContent = '擅长技术或共创方向';
           emSummaryLabel.textContent = '简述技术特长或拟共创议题（请保持脱敏）';
-          emPreviewCard.textContent = `【DG.AI FORGE｜开发者与议题共建】\n共创方向：${scene}\n自我说明：${custom || '具备 AI 编程/工作流实操经验，希望参与真实业务解题或白盒案例沉淀。'}\n期待事项：了解近期筹备议题与开源共建入口。`;
+          emPreviewCard.textContent = `【AI FORGE｜开发者与议题共建】\n共创方向：${scene}\n自我说明：${custom || '具备 AI 编程/工作流实操经验，希望参与真实业务解题或白盒案例沉淀。'}\n期待事项：了解近期筹备议题与开源共建入口。`;
         }
       }
 
@@ -4924,11 +5424,11 @@
       };
 
       let socialChannels = [
-        { id: 'wechat_official', name: '微信公众号', shortName: '公众号', icon: 'wechat_official', status: 'pending', handle: 'DG.AI FORGE 智造场', searchKeyword: 'DG.AI FORGE 智造场', url: '', qrImage: '', tagline: '深度长文、脱敏白盒案例与东莞 AI 实战动态发布', hint: '官方公众号二维码与主页链接配置筹备中，欢迎先在微信搜索「DG.AI FORGE 智造场」。' },
-        { id: 'wechat_channels', name: '微信视频号', shortName: '视频号', icon: 'wechat_channels', status: 'pending', handle: 'DG.AI FORGE 智造场', searchKeyword: 'DG.AI FORGE 智造场', url: '', qrImage: '', tagline: '一线实战演示、工具拆解与活动现场实录短视频', hint: '官方视频号二维码与直达入口配置筹备中，欢迎在微信视频号搜索「DG.AI FORGE 智造场」。' },
-        { id: 'douyin', name: '抖音', shortName: '抖音', icon: 'douyin', status: 'pending', handle: 'DG.AI FORGE 智造场', searchKeyword: 'DG.AI FORGE 智造场', url: '', qrImage: '', tagline: '制造业与电商 AI 提效案例短视频、实用工具速递', hint: '官方抖音主页链接与二维码待绑定，欢迎先在抖音 App 内搜索「DG.AI FORGE 智造场」。' },
-        { id: 'xiaohongshu', name: '小红书', shortName: '小红书', icon: 'xiaohongshu', status: 'pending', handle: 'DG.AI FORGE 智造场', searchKeyword: 'DG.AI FORGE 智造场', url: '', qrImage: '', tagline: '图文实战笔记、AI 视觉保真避坑清单与新手指南', hint: '官方小红书主页链接与二维码待绑定，欢迎先在小红书搜索「DG.AI FORGE 智造场」。' },
-        { id: 'wechat_personal', name: '个人微信 / 社群客服', shortName: '个人微信', icon: 'wechat_personal', status: 'active', handle: 'DG.AI FORGE｜智造场 官方对接', searchKeyword: '智造场', url: '', qrImage: 'assets/wechat-qr.jpg', tagline: '199 元会员核账入群、企业需求对接与开发者共建联系', hint: '微信扫码或长按识别添加好友，发送关键词「智造场」与自我介绍，人工核账后单独邀入付费微信群。' },
+        { id: 'wechat_official', name: '微信公众号', shortName: '公众号', icon: 'wechat_official', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '深度长文、脱敏白盒案例与东莞 AI 实战动态发布', hint: '官方公众号二维码与主页链接配置筹备中，欢迎先在微信搜索「AI FORGE 智造场」。' },
+        { id: 'wechat_channels', name: '微信视频号', shortName: '视频号', icon: 'wechat_channels', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '一线实战演示、工具拆解与活动现场实录短视频', hint: '官方视频号二维码与直达入口配置筹备中，欢迎在微信视频号搜索「AI FORGE 智造场」。' },
+        { id: 'douyin', name: '抖音', shortName: '抖音', icon: 'douyin', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '制造业与电商 AI 提效案例短视频、实用工具速递', hint: '官方抖音主页链接与二维码待绑定，欢迎先在抖音 App 内搜索「AI FORGE 智造场」。' },
+        { id: 'xiaohongshu', name: '小红书', shortName: '小红书', icon: 'xiaohongshu', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '图文实战笔记、AI 视觉保真避坑清单与新手指南', hint: '官方小红书主页链接与二维码待绑定，欢迎先在小红书搜索「AI FORGE 智造场」。' },
+        { id: 'wechat_personal', name: '个人微信 / 社群客服', shortName: '个人微信', icon: 'wechat_personal', status: 'active', handle: 'AI FORGE | 智造场 官方对接', searchKeyword: '智造场', url: '', qrImage: 'assets/wechat-qr.jpg', tagline: '199 元会员核账入群、企业需求对接与开发者共建联系', hint: '微信扫码或长按识别添加好友，发送关键词「智造场」与自我介绍，人工核账后单独邀入付费微信群。' },
         { id: 'github', name: 'GitHub', shortName: 'GitHub', icon: 'github', status: 'active', handle: 'liubing960728-del/ai-forge-website', searchKeyword: 'ai-forge-website', url: 'https://github.com/liubing960728-del/ai-forge-website', qrImage: '', tagline: '官网开源共建仓库、生态成员数据与社区协作 PR', hint: '欢迎开发者 Fork 仓库、提交 Issue 或 Pull Request 共同完善智造场官网。' }
       ];
 
@@ -4966,7 +5466,7 @@
           actionHtml = `
             <div class="social-search-card">
               <span style="font-size:12px;color:var(--ink-muted);">请在「${escHtml(ch.name)}」搜索官方账号</span>
-              <strong style="font-size:16px;color:var(--ink);">${escHtml(ch.searchKeyword || 'DG.AI FORGE 智造场')}</strong>
+              <strong style="font-size:16px;color:var(--ink);">${escHtml(ch.searchKeyword || 'AI FORGE 智造场')}</strong>
               <span class="tag tag-wip">直达链接 / 二维码待绑定</span>
             </div>
             <button type="button" class="btn btn-primary" style="width:100%;" id="socialCopyBtn">一键复制搜索词</button>
@@ -4989,7 +5489,7 @@
         const cBtn = document.getElementById('socialCopyBtn');
         if (cBtn) {
           cBtn.addEventListener('click', () => {
-            const val = hasUrl ? ch.url : (ch.searchKeyword || 'DG.AI FORGE 智造场');
+            const val = hasUrl ? ch.url : (ch.searchKeyword || 'AI FORGE 智造场');
             copyText(val, hasUrl ? '官方链接已复制' : `已复制「${val}」`);
           });
         }

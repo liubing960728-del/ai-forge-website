@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "updated_at": "2026-12-29",
-  "note": "DG.AI FORGE｜智造场 活动与实践独立数据清单（预留飞书自媒体排期表一源五发同步插口）。严禁虚构过往活动场次、到场人数或未敲定日期地点。",
+  "note": "AI FORGE | 智造场 活动与实践独立数据清单（预留飞书自媒体排期表一源五发同步插口）。严禁虚构过往活动场次、到场人数或未敲定日期地点。",
   "items": [
     {
       "id": "ev-prep-mfg",
@@ -137,7 +137,7 @@
     },
     {
       "id": "ev-live-oss",
-      "title": "DG.AI FORGE 官网开源协作机制运行中",
+      "title": "AI FORGE 官网开源协作机制运行中",
       "summary": "官网代码、资源库 JSON 清单与成员生态数据托管于 GitHub 公开仓库，支持社区开发者提交 Issue 或 Pull Request 共同迭代。",
       "category": "开源共建",
       "section": "activities",

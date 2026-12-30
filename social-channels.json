@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-29",
-  "note": "DG.AI FORGE｜智造场全平台社媒渠道矩阵配置文件。如需绑定新平台链接或二维码，直接填写对应平台的 url / qrImage / handle 并将 status 改为 active 即可生效；请勿填入假链接或未脱敏手机号。",
+  "note": "AI FORGE | 智造场全平台社媒渠道矩阵配置文件。如需绑定新平台链接或二维码，直接填写对应平台的 url / qrImage / handle 并将 status 改为 active 即可生效；请勿填入假链接或未脱敏手机号。",
   "channels": [
     {
       "id": "wechat_official",
@@ -8,12 +8,12 @@
       "shortName": "公众号",
       "icon": "wechat_official",
       "status": "pending",
-      "handle": "DG.AI FORGE 智造场",
-      "searchKeyword": "DG.AI FORGE 智造场",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
       "url": "",
       "qrImage": "",
       "tagline": "深度长文、脱敏白盒案例与东莞 AI 实战动态发布",
-      "hint": "官方公众号二维码与主页链接配置筹备中，欢迎先在微信搜索「DG.AI FORGE 智造场」关注动态，或添加个人微信获取最新资料。"
+      "hint": "官方公众号二维码与主页链接配置筹备中，欢迎先在微信搜索「AI FORGE 智造场」关注动态，或添加个人微信获取最新资料。"
     },
     {
       "id": "wechat_channels",
@@ -21,12 +21,12 @@
       "shortName": "视频号",
       "icon": "wechat_channels",
       "status": "pending",
-      "handle": "DG.AI FORGE 智造场",
-      "searchKeyword": "DG.AI FORGE 智造场",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
       "url": "",
       "qrImage": "",
       "tagline": "一线实战演示、工具拆解与活动现场实录短视频",
-      "hint": "官方视频号二维码与直达入口配置筹备中，欢迎在微信视频号搜索「DG.AI FORGE 智造场」。"
+      "hint": "官方视频号二维码与直达入口配置筹备中，欢迎在微信视频号搜索「AI FORGE 智造场」。"
     },
     {
       "id": "douyin",
@@ -34,12 +34,12 @@
       "shortName": "抖音",
       "icon": "douyin",
       "status": "pending",
-      "handle": "DG.AI FORGE 智造场",
-      "searchKeyword": "DG.AI FORGE 智造场",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
       "url": "",
       "qrImage": "",
       "tagline": "制造业与电商 AI 提效案例短视频、实用工具速递",
-      "hint": "官方抖音主页链接与二维码待绑定，欢迎先在抖音 App 内搜索「DG.AI FORGE 智造场」。"
+      "hint": "官方抖音主页链接与二维码待绑定，欢迎先在抖音 App 内搜索「AI FORGE 智造场」。"
     },
     {
       "id": "xiaohongshu",
@@ -47,12 +47,12 @@
       "shortName": "小红书",
       "icon": "xiaohongshu",
       "status": "pending",
-      "handle": "DG.AI FORGE 智造场",
-      "searchKeyword": "DG.AI FORGE 智造场",
+      "handle": "AI FORGE 智造场",
+      "searchKeyword": "AI FORGE 智造场",
       "url": "",
       "qrImage": "",
       "tagline": "图文实战笔记、AI 视觉保真避坑清单与新手指南",
-      "hint": "官方小红书主页链接与二维码待绑定，欢迎先在小红书搜索「DG.AI FORGE 智造场」。"
+      "hint": "官方小红书主页链接与二维码待绑定，欢迎先在小红书搜索「AI FORGE 智造场」。"
     },
     {
       "id": "wechat_personal",
@@ -60,7 +60,7 @@
       "shortName": "个人微信",
       "icon": "wechat_personal",
       "status": "active",
-      "handle": "DG.AI FORGE｜智造场 官方对接",
+      "handle": "AI FORGE | 智造场 官方对接",
       "searchKeyword": "智造场",
       "url": "",
       "qrImage": "assets/wechat-qr.jpg",
