@@ -1048,6 +1048,573 @@ window.DG_FORGE_FALLBACK_DATA = {
       "delivery_status_label": "群内共创打磨中",
       "volume": "场景蓝图框架（开发者周末共创主题）",
       "featured": false
+    },
+    {
+      "id": "way-ai-foreign-trade-workbench",
+      "title": "Floatboat 外贸工作台：把询盘变成跟进卡",
+      "summary": "给同一买家的多次来信排出跟进顺序。",
+      "category": "电商与外贸",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "外贸业务员",
+        "Floatboat 外贸工作台"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/ai-agents/ai-foreign-trade-workbench",
+      "detail": {
+        "audience": "外贸业务员",
+        "source": "WaytoAGI 通往 AGI 之路 · Daisy（Alex AI 外贸笔记）",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "给同一买家的多次来信排出跟进顺序。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "客户甲先询问 300 件蓝色样品，随后改为 200 件。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "建立询盘编号与版本字段",
+              "按时间抽取数量和交付地",
+              "只为最新版本起草确认邮件"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "卡片保留两次变更，草稿询问缺失的交付地，不自动发送。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "模型调用和邮箱接入可能收费，先用虚拟邮件测试，避免误发。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/ai-agents/ai-foreign-trade-workbench"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "进阶实操",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-alibaba-accio-agent-chinese",
+      "title": "Accio 采购练习：让三份报价可以比较",
+      "summary": "识别低单价背后的起订量和打样费。",
+      "category": "电商与外贸",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "采购专员",
+        "Accio 采购练习"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/ai-agents/alibaba-accio-agent-chinese",
+      "detail": {
+        "audience": "采购专员",
+        "source": "WaytoAGI 通往 AGI 之路 · AI沃茨（卡尔与阿汤）",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "识别低单价背后的起订量和打样费。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "拟采购 500 个帆布袋，甲厂起订 800 个，乙厂未报运费。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "写明材质和数量",
+              "要求逐列列出起订量、打样费及运费",
+              "将缺项改写成追问"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "甲厂标为数量不符，乙厂待补报价，暂不判定最低价。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "检索额度依账号而定，供应能力和价格需向厂商复核。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/ai-agents/alibaba-accio-agent-chinese"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "零基础",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-ai-product-image-agent-for-ecommerce",
+      "title": "商品图智能体：换背景后怎样验货",
+      "summary": "检查场景图有没有悄悄改动产品结构。",
+      "category": "电商与外贸",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "电商美工",
+        "商品图智能体"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/ai-agents/ai-product-image-agent-for-ecommerce",
+      "detail": {
+        "audience": "电商美工",
+        "source": "WaytoAGI 通往 AGI 之路 · 许键",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "检查场景图有没有悄悄改动产品结构。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "样品是双扣灰色背包，场景为木质长椅。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "从授权白底图列出扣具和拉链位置",
+              "用视觉模型生成描述后人工修订",
+              "只替换环境并逐项对照"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "交付场景图和检查表，扣具数量或颜色变化即退回。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "识图与重绘分开计费时需控制重试，生成图无法证明实物尺寸。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/ai-agents/ai-product-image-agent-for-ecommerce"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "进阶实操",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-feishu-multidimensional-automation-tutorial",
+      "title": "飞书多维表格自动化：合并到期提醒",
+      "summary": "减少同一负责人连续收到的重复通知。",
+      "category": "AI 办公",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "项目协调员",
+        "飞书多维表格自动化"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/prompts/feishu-multidimensional-automation-tutorial",
+      "detail": {
+        "audience": "项目协调员",
+        "source": "WaytoAGI 通往 AGI 之路 · 李祥瑞",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "减少同一负责人连续收到的重复通知。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "测试员甲有两条今日到期任务和一条已完成任务。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "定时查找到期且未完成的行",
+              "按负责人汇总标题",
+              "发至测试群并记录提醒日期"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "只收到一条含两个标题的消息，当天重跑不重复发送。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "受自动化次数和成员权限限制，负责人离职后需复查连接。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/prompts/feishu-multidimensional-automation-tutorial"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "进阶实操",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-feishu-multi-dimension-table-tutorial",
+      "title": "飞书多维表格入门：从散乱清单到可筛选任务",
+      "summary": "把自由文本整理成团队能共用的任务视图。",
+      "category": "AI 办公",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "办公室新人",
+        "飞书多维表格入门"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/prompts/feishu-multi-dimension-table-tutorial",
+      "detail": {
+        "audience": "办公室新人",
+        "source": "WaytoAGI 通往 AGI 之路 · 李祥瑞",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "把自由文本整理成团队能共用的任务视图。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "任务 A 写着周五交稿，任务 B 已交稿。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "拆成标题、日期、单选状态三列",
+              "将周五换成具体日期",
+              "筛选未完成并按日期排序"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "跟进视图只显示 A，原表仍保留两条。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "基础练习无需调用模型，导入前要确认日期格式和空值。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/prompts/feishu-multi-dimension-table-tutorial"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "零基础",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-feishu-multidimensional-table-funds-management-system",
+      "title": "飞书资金往来表：拆分两次回款",
+      "summary": "用虚构合同检查应收余额与流水的关联。",
+      "category": "AI 办公",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "财务助理",
+        "飞书资金往来表"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/prompts/feishu-multidimensional-table-funds-management-system",
+      "detail": {
+        "audience": "财务助理",
+        "source": "WaytoAGI 通往 AGI 之路 · 祥瑞（万涂幻象）",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "用虚构合同检查应收余额与流水的关联。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "合同 A 金额 1000 元，两笔回款分别为 200 元和 350 元。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "以合同号关联流水表",
+              "按唯一流水号排重后汇总",
+              "用合同额减去已收合计"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "余额应为 450 元，重复导入第二笔后仍为 450 元。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "智能识别可能消耗额度，金额须人工核对，练习表不可替代账簿。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/prompts/feishu-multidimensional-table-funds-management-system"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "进阶实操",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-n8n-feishu-automation",
+      "title": "n8n 与飞书：记录一次失败并防止重复报警",
+      "summary": "让值班同事看到失败节点和处理状态。",
+      "category": "AI 办公",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "工作流维护者",
+        "n8n 与飞书"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/ai-agents/n8n-feishu-automation",
+      "detail": {
+        "audience": "工作流维护者",
+        "source": "WaytoAGI 通往 AGI 之路 · 林月半子的AI笔记",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "让值班同事看到失败节点和处理状态。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "测试执行 E01 在读取模拟数据时超时。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "连接错误触发器",
+              "仅保留执行编号、节点和时间",
+              "按编号查表，新增时才通知测试群"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "重放两次仍只有一条记录，消息不含请求正文。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "运行环境和接口有成本及频率限制，凭据应由连接管理器保管。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/ai-agents/n8n-feishu-automation"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "进阶实操",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-gpt-image-2-review-tutorial",
+      "title": "GPT Image 2：给竖版海报做小屏校对",
+      "summary": "在手机尺寸下发现图中文字和边距问题。",
+      "category": "电商与外贸",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "内容运营",
+        "GPT Image 2"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/ai-art/gpt-image-2-review-tutorial",
+      "detail": {
+        "audience": "内容运营",
+        "source": "WaytoAGI 通往 AGI 之路 · 管三",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "在手机尺寸下发现图中文字和边距问题。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "虚构活动为周六手作课，时间为下午三点。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "指定竖版比例和标题留白",
+              "用同一文案生成两版",
+              "缩至手机宽度逐字核对时间和标题"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "保留一张时间准确、标题清晰且无裁切的候选图。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "重绘会消耗额度，错字较多时可改用空白底图手动排字。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/ai-art/gpt-image-2-review-tutorial"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "零基础",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
+    },
+    {
+      "id": "way-codex-from-zero-to-master-2",
+      "title": "Codex 入门：做一个可撤销的库存筛选练习",
+      "summary": "学习写清验收条件并检查文件改动。",
+      "category": "AI 编程",
+      "section": "resources",
+      "access_level": "public",
+      "tags": [
+        "编程新手",
+        "Codex 入门"
+      ],
+      "published_at": "2026-12-30",
+      "url": "https://www.waytoagi.com/kb/ai-coding/codex-from-zero-to-master-2",
+      "detail": {
+        "audience": "编程新手",
+        "source": "WaytoAGI 通往 AGI 之路 · WaytoAGI 二师兄",
+        "usage": "智造场原创练习，尚未实测。",
+        "highlights": [
+          "学习写清验收条件并检查文件改动。"
+        ],
+        "sections": [
+          {
+            "heading": "虚构样例",
+            "bullets": [
+              "虚拟货架有三件商品，库存分别为 0、2、8。"
+            ]
+          },
+          {
+            "heading": "操作步骤",
+            "bullets": [
+              "在空目录创建静态清单",
+              "要求添加仅看缺货开关",
+              "核对改动范围并来回切换"
+            ]
+          },
+          {
+            "heading": "预期结果",
+            "bullets": [
+              "开启时一行，关闭后三行，刷新后原始库存不变。"
+            ]
+          },
+          {
+            "heading": "成本与局限",
+            "bullets": [
+              "账号配额与环境配置影响使用，练习目录不要放真实业务数据。"
+            ]
+          }
+        ],
+        "external_links": [
+          {
+            "label": "阅读原文 · WaytoAGI 通往 AGI 之路",
+            "url": "https://www.waytoagi.com/kb/ai-coding/codex-from-zero-to-master-2"
+          }
+        ]
+      },
+      "type": "resource",
+      "type_label": "学习导读",
+      "difficulty": "零基础",
+      "delivery_status": "public_open",
+      "delivery_status_label": "免费公开",
+      "volume": "三步练习 · 尚未实测",
+      "featured": false
     }
   ],
   "activities": [
