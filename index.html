@@ -10,9 +10,6 @@
   <meta property="og:description" content="在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。" />
   <title>AI FORGE | 智造场 — 东莞 AI 实战共创社群官网</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='72' fill='%23111211'/%3E%3Cg transform='translate(68 62) scale(0.76)'%3E%3Cpath d='M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M120 0L240 69.28203L204 90.06664L84 20.78461Z' fill='%23FF541B' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* 品牌三主色（延续原站深铸铁黑工业智造视觉基调） */
@@ -628,7 +625,7 @@
       line-height: 1.6;
     }
 
-    /* Reader Drawer: Volume Info & Paper-White 199 CTA Card */
+    /* Reader Drawer: Volume Info & Paper-White Member CTA Card */
     .reader-volume-bar {
       padding: 10px 14px;
       border-radius: 9px;
@@ -1140,7 +1137,7 @@
     }
 
     /* ======================================================
-       HOME SECTION C: 199 MEMBERSHIP GIFT PACK SHOWCASE
+       HOME SECTION C: COMMUNITY MEMBERSHIP BENEFITS SHOWCASE
        ====================================================== */
     .giftpack-section {
       margin-top: 22px;
@@ -2726,10 +2723,11 @@
     }
 
     .qr-box {
-      width: 220px;
-      height: 220px;
-      padding: 6px;
-      border-radius: 10px;
+      width: 260px;
+      max-width: 100%;
+      height: auto;
+      padding: 8px;
+      border-radius: 12px;
       border: 1px solid var(--line-strong);
       background: #FFFFFF;
       margin: 0 auto;
@@ -2737,8 +2735,11 @@
 
     .qr-box img {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 360px;
       object-fit: contain;
+      display: block;
+      border-radius: 6px;
     }
 
     .pill-group {
@@ -3187,7 +3188,7 @@
 
       <div class="drawer-foot">
         <button type="button" class="btn btn-dark-outline" style="width:100%;" data-open-enterprise="enterprise" data-drawer-close>企业需求对接</button>
-        <button type="button" class="btn btn-primary" style="width:100%;" data-open-join data-drawer-close>加入智造场（199 元会员）</button>
+        <button type="button" class="btn btn-primary" style="width:100%;" data-open-join data-drawer-close>加入智造场社群</button>
       </div>
     </div>
   </dialog>
@@ -3276,7 +3277,7 @@
       </section>
 
       <!-- Main Editorial Content Flow -->
-      <section class="home-body" aria-label="精选资源、动态与 199 会员大礼包">
+      <section class="home-body" aria-label="精选资源、动态与社群成员权益">
         <div class="container">
           <div class="home-columns">
             <!-- Left 70%: High-Density Featured Resource List -->
@@ -3300,11 +3301,11 @@
             </aside>
           </div>
 
-          <!-- Section C: Expanded 199 Membership Gift Pack (权益大礼包) -->
-          <section class="giftpack-section" id="membership-pack" aria-label="199 元会员权益大礼包">
+          <!-- Section C: Community Member Benefits Showcase -->
+          <section class="giftpack-section" id="membership-pack" aria-label="社群成员核心权益">
             <div class="section-bar">
-              <h2>¥199 智造场会员 · 完整权益大礼包</h2>
-              <span class="tag tag-public">终身有效 · 无续费 · 当天交付核心资料</span>
+              <h2>AI FORGE 智造场 · 社群成员核心权益</h2>
+              <span class="tag tag-public">入群即享 · 精选脱敏实战资料与同城共创</span>
             </div>
 
             <div class="giftpack-grid">
@@ -3332,17 +3333,17 @@
                     <span class="gift-num">GIFT 03</span>
                     <span class="tag tag-tested">当天交付</span>
                   </div>
-                  <h3>《199 会员新人上手指南与学习地图》</h3>
+                  <h3>《智造场新人上手指南与学习地图》</h3>
                   <p>按角色与行业指路（零基础/制造/外贸/电商/编程），附 14.6 万字长文导读与进群首周行动清单，拒绝囤资料吃灰。</p>
                 </div>
 
                 <div class="gift-item">
                   <div class="gift-item-top">
                     <span class="gift-num">GIFT 04</span>
-                    <span class="tag tag-public">终身有效</span>
+                    <span class="tag tag-public">长期陪伴</span>
                   </div>
-                  <h3>付费微信群日常交流与同城实战答疑</h3>
-                  <p>人工核账后单独邀入付费微信群，直接与 7 位发起共创者及东莞一线实干派提问交流、拆解真实卡点与避坑复盘。</p>
+                  <h3>社群微信群日常交流与同城实战答疑</h3>
+                  <p>审核通过后单独邀入智造场微信群，直接与 7 位发起共创者及东莞一线实干派提问交流、拆解真实卡点与避坑复盘。</p>
                 </div>
 
                 <div class="gift-item">
@@ -3367,17 +3368,17 @@
               <div class="giftpack-join-card">
                 <div>
                   <div class="giftpack-price-row">
-                    <div class="giftpack-price">¥199<span>一次加入 · 终身有效</span></div>
-                    <span class="tag" style="background:rgba(255,84,27,0.14);color:#C7390A;">人工核账入群</span>
+                    <div class="giftpack-price" style="font-size:20px;">社群成员权益<span>实名共创 · 长期陪伴</span></div>
+                    <span class="tag" style="background:rgba(255,84,27,0.14);color:#C7390A;">审核邀约入群</span>
                   </div>
                   <p style="font-size:12.5px;color:#4D4F4A;margin-top:6px;line-height:1.58;">
-                    当天交付<strong>「精选脱敏实战资料包 + 新人上手指南 + 进群交流答疑」</strong>，无后续年费与套路。
+                    入群即可领取<strong>「精选脱敏实战资料包 + 新人上手指南」</strong>，并加入同城微信群交流答疑与实战共创。
                   </p>
                 </div>
 
                 <button type="button" class="giftpack-qr-btn" data-open-join aria-label="点击放大官方微信二维码并复制入群介绍">
                   <div class="giftpack-qr-thumb">
-                    <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场 官方个人微信二维码" />
+                    <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场 官方微信二维码" />
                   </div>
                   <div>
                     <strong style="display:block;font-size:13.5px;color:#111211;margin-bottom:3px;">微信扫码添加官方对接 ⤢</strong>
@@ -3387,9 +3388,9 @@
 
                 <div class="giftpack-steps">
                   <strong>入群三步：</strong><br />
-                  01 扫码添加个人微信，发送关键词「智造场」与自我介绍<br />
-                  02 个人微信人工核账后，由工作人员单独邀请入付费微信群<br />
-                  03 当天领取 14.6 万字+ 实战资料包、漫剧附件包与新人指南
+                  01 扫码添加官方微信，发送关键词「智造场」与自我介绍<br />
+                  02 工作人员确认你的身份与方向后，单独邀请加入智造场微信群<br />
+                  03 领取 14.6 万字+ 实战资料包、漫剧附件包与新人指南
                 </div>
 
                 <div style="display:flex;gap:8px;">
@@ -3447,7 +3448,7 @@
               <div class="side-box" style="background:var(--paper);color:var(--black);">
                 <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;color:#111211;">需要完整脱敏资料包？</div>
                 <p style="font-size:12px;color:#4D4F4A;line-height:1.55;margin-bottom:10px;">
-                  199 元会员当天交付资料包、新人上手指南与进群交流答疑。
+                  社群成员入群即可领取精选脱敏实战资料包、新人上手指南，并参与同城交流答疑。
                 </p>
                 <button type="button" class="btn btn-primary btn-sm" style="width:100%;" data-open-join>了解加入方式</button>
               </div>
@@ -3475,7 +3476,7 @@
                   <select class="filter-select" id="statusFilterSelect" aria-label="按交付状态筛选">
                     <option value="全部状态">全部交付状态</option>
                     <option value="免费公开">状态：免费公开</option>
-                    <option value="199 资料包已就绪">状态：199 资料包已就绪</option>
+                    <option value="社群资料包已就绪">状态：社群资料包已就绪</option>
                     <option value="会员共创补充中">状态：会员共创补充中</option>
                     <option value="群内共创打磨中">状态：群内共创打磨中</option>
                   </select>
@@ -3604,7 +3605,7 @@
           </div>
           <div class="about-pos-item">
             <strong>透明沉淀与长期共创</strong>
-            <p>坚持公开精华免费可读、199 会员当天透明交付资料包与进群答疑、开源协作与实名白盒沉淀。</p>
+            <p>坚持公开精华免费可读、社群精选脱敏资料包入群即领、同城实战答疑、开源协作与实名白盒沉淀。</p>
           </div>
         </section>
 
@@ -3697,7 +3698,7 @@
         <div class="footer-col">
           <h4>参与与合作</h4>
           <ul class="footer-links">
-            <li><button type="button" data-open-join>加入智造场（199 元会员）</button></li>
+            <li><button type="button" data-open-join>加入智造场社群</button></li>
             <li><button type="button" data-open-enterprise="enterprise">企业需求对接</button></li>
             <li><button type="button" data-open-enterprise="developer">开发者与主题共建</button></li>
             <li><a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer">GitHub 开源共建 ↗</a></li>
@@ -3713,7 +3714,7 @@
 
       <div class="footer-bottom">
         <div>© 2026 AI FORGE | 智造场 · 东莞</div>
-        <div>备案号预留位（境内上线后更新） · <a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer" style="color:#A4A59D;">GitHub 开源仓库</a></div>
+        <div><a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer" style="color:#A4A59D;">GitHub 开源仓库</a></div>
       </div>
     </div>
   </footer>
@@ -3732,34 +3733,34 @@
       </div>
       <div class="reader-body" id="readerBody"></div>
       <div class="reader-foot">
-        <span style="font-size:12px;color:var(--ink-muted);">199 元会员当天交付完整脱敏实战资料包 + 新人指南 + 进群答疑</span>
+        <span style="font-size:12px;color:var(--ink-muted);">加入智造场社群即可领取完整脱敏实战资料包 + 新人指南 + 进群答疑</span>
         <button type="button" class="btn btn-primary btn-sm" id="readerJoinBtn">加入智造场 →</button>
       </div>
     </div>
   </dialog>
 
   <!-- ======================================================
-       MODAL: JOIN COMMUNITY (199 MEMBERSHIP + QR)
+       MODAL: JOIN COMMUNITY (QR + INTRO GENERATOR)
        ====================================================== -->
   <dialog class="app-modal modal-narrow" id="joinModal" aria-labelledby="joinModalTitle">
     <div class="modal-shell">
       <div class="modal-head">
-        <h3 id="joinModalTitle">加入智造场 · 199 元会员</h3>
+        <h3 id="joinModalTitle">加入 AI FORGE | 智造场</h3>
         <button type="button" class="modal-close-btn" data-close-modal="joinModal">关闭</button>
       </div>
       <div class="modal-body">
         <div class="qr-box">
-          <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方个人微信二维码" />
+          <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
         </div>
         <p style="text-align:center;font-size:13px;color:var(--ink-secondary);line-height:1.6;">
-          微信扫码或长按识别添加个人微信，备注<strong>「智造场」</strong>。<br />
-          采用个人微信<strong>人工核账</strong>并<strong>单独邀请进入付费微信群</strong>。
+          微信扫码或长按识别添加官方微信，备注<strong>「智造场」</strong>。<br />
+          工作人员确认你的身份与关注方向后，<strong>单独邀请加入智造场微信群</strong>。
         </p>
         <div class="reader-member-callout">
-          <strong>¥199 会员大礼包（终身有效 · 当天交付）</strong>
+          <strong>入群即享 · 社群核心权益与资料包</strong>
           1. 14.6 万字+ 4 份深度实战原稿 + 短剧漫剧 63 份技能包与流程图<br />
-          2. 《199 会员新人上手指南与学习地图》<br />
-          3. 付费微信群日常交流答疑 + 行业白盒/智能体蓝图与线下活动优先共创
+          2. 《智造场新人上手指南与学习地图》<br />
+          3. 社群微信群日常交流答疑 + 行业白盒/智能体蓝图与线下活动优先共创
         </div>
         <div>
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;">选择身份与方向，一键生成自我介绍：</div>
@@ -3823,12 +3824,12 @@
 
         <div class="qr-inline-card">
           <div class="qr-thumb">
-            <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方个人微信二维码" />
+            <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
           </div>
           <div>
             <strong style="display:block;font-size:14px;margin-bottom:3px;color:#111211;">微信扫码直连对接</strong>
             <p style="font-size:12.5px;color:#4D4F4A;line-height:1.55;">
-              扫码添加官方个人微信，发送上方脱敏对接卡即可安排初步沟通与本地实战伙伴匹配。
+              扫码添加官方微信，发送上方脱敏对接卡即可安排初步沟通与本地实战伙伴匹配。
             </p>
           </div>
         </div>
@@ -3940,13 +3941,13 @@
       /* ======================================================
          DATA: JSON-DRIVEN RESOURCES & ACTIVITIES (WITH FALLBACK)
          ====================================================== */
-      const FALLBACK = window.DG_FORGE_FALLBACK_DATA || { resources: [], activities: [] };
+      const FALLBACK = window.AI_FORGE_FALLBACK_DATA || { resources: [], activities: [] };
       let RESOURCES = Array.isArray(FALLBACK.resources) ? FALLBACK.resources.slice() : [];
       let ACTIVITIES = Array.isArray(FALLBACK.activities) ? FALLBACK.activities.slice() : [];
 
       const ACCESS_META = {
         public: { label: '免费公开', tagClass: 'tag-tier-public' },
-        member_199: { label: '199 会员专享', tagClass: 'tag-tier-member' },
+        member: { label: '社群专属资料', tagClass: 'tag-tier-member' },
         member_blueprint: { label: '会员共创蓝图', tagClass: 'tag-tier-blueprint' }
       };
 
@@ -4116,7 +4117,8 @@
           const qTier = params.get('tier');
           let changed = false;
           if (qScene && SCENES.includes(qScene)) { libState.scene = qScene; changed = true; }
-          if (qTier && ['all', 'public', 'member_199', 'member_blueprint'].includes(qTier)) { libState.tier = qTier; changed = true; }
+          const normTier = qTier === 'member_199' ? 'member' : qTier;
+          if (normTier && ['all', 'public', 'member', 'member_blueprint'].includes(normTier)) { libState.tier = normTier; changed = true; }
           if (changed) { renderTierTabs(); renderLibSidebar(); renderLibItems(); }
           if (subId) {
             const target = RESOURCES.find(r => r.id === subId);
@@ -4375,7 +4377,7 @@
           pain: '「收藏了一堆教程和工具，依然不知道第一步该怎么动手，一个人学很容易半途而废。」',
           steps: [
             { title: '用公开试练题 15 分钟起手', desc: '跳过空洞概念，先在免费公开资源库拿 4 道全虚构试练题跑出第一版成果。' },
-            { title: '进群拿 14.6 万字实战资料与答疑', desc: '199 元终身会员当天领取精选脱敏原稿与新人上手指南，在付费微信群随时交流避坑。' },
+            { title: '进群拿 14.6 万字实战资料与答疑', desc: '入群即可领取精选脱敏原稿与新人上手指南，在智造场微信群随时交流避坑。' },
             { title: '从学习者成长为共创伙伴', desc: '通过持续动手交作业与整理白盒复盘，逐步参与本地实战共创与项目协同。' }
           ],
           example: '适合起步方式：先从「AI 资源库 → 免费公开」层的《00 新手启程与 AI 工具地图》与 4 道 15 分钟试练题开始。',
@@ -4456,7 +4458,7 @@
          ====================================================== */
       function deliveryTagClass(status) {
         if (status === 'public_open' || status === '免费公开') return 'tag-public';
-        if (status === 'ready' || status === '199 资料包已就绪') return 'tag-tested';
+        if (status === 'ready' || status === '社群资料包已就绪') return 'tag-tested';
         return 'tag-wip';
       }
 
@@ -4568,7 +4570,7 @@
         const tiers = [
           { key: 'all', label: '全部', cnt: RESOURCES.length },
           { key: 'public', label: '免费公开', cnt: RESOURCES.filter(r => r.access_level === 'public').length },
-          { key: 'member_199', label: '199 会员专享', cnt: RESOURCES.filter(r => r.access_level === 'member_199').length },
+          { key: 'member', label: '社群专属资料', cnt: RESOURCES.filter(r => r.access_level === 'member').length },
           { key: 'member_blueprint', label: '会员共创蓝图', cnt: RESOURCES.filter(r => r.access_level === 'member_blueprint').length }
         ];
         tierTabsRow.innerHTML = tiers.map(t => `
@@ -4879,16 +4881,16 @@
           `);
         }
 
-        // Paper-white 199 membership CTA card for member_199 & blueprint items
-        if (item.access_level === 'member_199') {
+        // Paper-white member CTA card for member & blueprint items
+        if (item.access_level === 'member') {
           const readyHint = item.delivery_status === 'ready'
-            ? '本条目完整原稿 / 附件已就绪，加入智造场 199 元会员后当天随资料包交付。'
-            : '本条目行业扩展模板正在会员共创补充中，加入 199 元会员即可当天领取已就绪脱敏资料包并在群内参与共创交流。';
+            ? '本条目完整原稿 / 附件已就绪，加入智造场社群后即可随资料包领取。'
+            : '本条目行业扩展模板正在社群共创补充中，加入智造场社群即可领取已就绪脱敏资料包并在群内参与共创交流。';
           parts.push(`
             <div class="reader-paper-cta">
               <div class="reader-paper-cta-head">
                 <h4>加入 AI FORGE | 智造场 · 获取完整实战资料</h4>
-                <span class="reader-paper-cta-price">¥199 会员</span>
+                <span class="reader-paper-cta-price">社群专属</span>
               </div>
               <p>${escHtml(readyHint)}</p>
               <div class="reader-paper-cta-list">
@@ -4896,7 +4898,7 @@
                 <span>2. 新人上手指南</span>
                 <span>3. 进群交流答疑</span>
               </div>
-              <p style="font-size:12px;color:#555650;">采用个人微信人工核账并单独邀请进入付费微信群，当天即可领取资料并开始交流。</p>
+              <p style="font-size:12px;color:#555650;">添加官方微信备注「智造场」，确认身份后邀入智造场微信群领取资料并交流。</p>
               <div>
                 <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>查看官方微信二维码并加入 →</button>
               </div>
@@ -4909,9 +4911,9 @@
                 <h4>群内共创打磨中 · 欢迎带真实脱敏样题一起做</h4>
                 <span class="reader-paper-cta-price">共创蓝图</span>
               </div>
-              <p>该智能体目前以思路框架形式公开，欢迎带着脱敏业务样本加入 199 元会员群与同城开发者共同打磨，或通过企业需求对接沟通定制试点。</p>
+              <p>该智能体目前以思路框架形式公开，欢迎带着脱敏业务样本加入智造场社群与同城开发者共同打磨，或通过企业需求对接沟通定制试点。</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>加入 199 会员群共创 →</button>
+                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>加入社群一起共创 →</button>
                 <button type="button" class="btn btn-outline btn-sm" style="color:#111211;border-color:rgba(17,18,17,0.28);background:#FFFFFF;" data-reader-open-ent>企业需求对接</button>
               </div>
             </div>
@@ -4920,7 +4922,7 @@
           parts.push(`
             <div class="reader-member-callout">
               <strong>想要更多实战原稿与同城实操答疑？</strong>
-              199 元会员当天交付「精选脱敏实战资料包 + 新人上手指南 + 进群交流答疑」，采用个人微信人工核账并单独邀请进入付费微信群。
+              加入智造场社群即可领取「精选脱敏实战资料包 + 新人上手指南」，并进入同城微信群交流答疑与实战共创。
             </div>
           `);
         }
@@ -5123,6 +5125,7 @@
         lastInspectedKey = key;
 
         if (target.avatar) ecoCardAvatar.innerHTML = `<img src="${escHtml(target.avatar)}" alt="${escHtml(target.name)}" />`;
+        else if (target.id === 'hub') ecoCardAvatar.innerHTML = `<svg viewBox="0 0 240 260.96232" width="24" height="26" fill="none" aria-hidden="true"><path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M120 0L240 69.28203L204 90.06664L84 20.78461Z" fill="#FF541B" fill-rule="evenodd"/></svg>`;
         else ecoCardAvatar.textContent = target.code || 'AF';
         ecoCardGroup.textContent = ECO_GROUP_LABELS[target.group] || '共创伙伴';
         ecoCardTitle.textContent = target.name;
@@ -5389,7 +5392,7 @@
           '开发者/技术实践者': '我有 AI 编程或工作流实践经验，想对接本地场景并参与共创',
           'AI 学习实践者': '想领取脱敏实战资料包和新人上手指南，跟着真题动手实操'
         };
-        joinIntroPreview.textContent = `智造场｜你好！我以「${joinRole}」身份关注 AI FORGE | 智造场，重点关注「${joinTopic}」。${goals[joinRole]}。请问如何办理 199 元会员核账入群？`;
+        joinIntroPreview.textContent = `智造场｜你好！我以「${joinRole}」身份关注 AI FORGE | 智造场，重点关注「${joinTopic}」。${goals[joinRole]}。希望能加入智造场社群，和大家一起交流实战并领取精选资料包！`;
       }
 
       document.querySelectorAll('[data-jrole]').forEach(btn => {
@@ -5490,11 +5493,11 @@
       };
 
       let socialChannels = [
-        { id: 'wechat_official', name: '微信公众号', shortName: '公众号', icon: 'wechat_official', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '深度长文、脱敏白盒案例与东莞 AI 实战动态发布', hint: '官方公众号二维码与主页链接配置筹备中，欢迎先在微信搜索「AI FORGE 智造场」。' },
-        { id: 'wechat_channels', name: '微信视频号', shortName: '视频号', icon: 'wechat_channels', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '一线实战演示、工具拆解与活动现场实录短视频', hint: '官方视频号二维码与直达入口配置筹备中，欢迎在微信视频号搜索「AI FORGE 智造场」。' },
-        { id: 'douyin', name: '抖音', shortName: '抖音', icon: 'douyin', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '制造业与电商 AI 提效案例短视频、实用工具速递', hint: '官方抖音主页链接与二维码待绑定，欢迎先在抖音 App 内搜索「AI FORGE 智造场」。' },
-        { id: 'xiaohongshu', name: '小红书', shortName: '小红书', icon: 'xiaohongshu', status: 'pending', handle: 'AI FORGE 智造场', searchKeyword: 'AI FORGE 智造场', url: '', qrImage: '', tagline: '图文实战笔记、AI 视觉保真避坑清单与新手指南', hint: '官方小红书主页链接与二维码待绑定，欢迎先在小红书搜索「AI FORGE 智造场」。' },
-        { id: 'wechat_personal', name: '个人微信 / 社群客服', shortName: '个人微信', icon: 'wechat_personal', status: 'active', handle: 'AI FORGE | 智造场 官方对接', searchKeyword: '智造场', url: '', qrImage: 'assets/wechat-qr.jpg', tagline: '199 元会员核账入群、企业需求对接与开发者共建联系', hint: '微信扫码或长按识别添加好友，发送关键词「智造场」与自我介绍，人工核账后单独邀入付费微信群。' },
+        { id: 'wechat_official', name: '微信公众号', shortName: '公众号', icon: 'wechat_official', status: 'active', handle: 'AI智造场助理', searchKeyword: 'AI智造场助理', url: '', qrImage: 'assets/social/wechat-official-qr.jpg', tagline: '深度长文、脱敏白盒案例与东莞 AI 实战动态发布', hint: '微信扫一扫或长按识别二维码，关注官方公众号「AI智造场助理」，获取深度长文、脱敏白盒案例与东莞 AI 实战动态。' },
+        { id: 'wechat_channels', name: '微信视频号', shortName: '视频号', icon: 'wechat_channels', status: 'active', handle: 'AIFORGE智造场', searchKeyword: 'AIFORGE智造场', url: '', qrImage: 'assets/social/wechat-channels-qr.jpg', tagline: '一线实战演示、工具拆解与活动现场实录短视频', hint: '微信扫一扫或长按识别二维码，关注官方视频号「AIFORGE智造场」，看一线实战演示、工具拆解与活动实录短视频。' },
+        { id: 'douyin', name: '抖音', shortName: '抖音', icon: 'douyin', status: 'active', handle: '@AI FORGE | 智造场（抖音号：57924434372）', searchKeyword: '57924434372', url: '', qrImage: 'assets/social/douyin-qr.jpg', tagline: '制造业与电商 AI 提效案例短视频、实用工具速递', hint: '保存图片后打开抖音搜索页扫一扫识别二维码，或直接搜索抖音号「57924434372」关注 @AI FORGE | 智造场。' },
+        { id: 'xiaohongshu', name: '小红书', shortName: '小红书', icon: 'xiaohongshu', status: 'active', handle: 'AI FORGE | 智造场（小红书号：63024759986）', searchKeyword: '63024759986', url: '', qrImage: 'assets/social/xiaohongshu-qr.jpg', tagline: '图文实战笔记、AI 视觉保真避坑清单与新手指南', hint: '保存图片后在小红书扫一扫识别二维码，或搜索小红书号「63024759986」关注 AI FORGE | 智造场。' },
+        { id: 'wechat_personal', name: '官方微信 / 社群客服', shortName: '官方微信', icon: 'wechat_personal', status: 'active', handle: 'AI FORGE | 智造场 官方对接', searchKeyword: '智造场', url: '', qrImage: 'assets/wechat-qr.jpg', tagline: '社群入群对接、企业真题合作与开发者共建联系', hint: '微信扫码或长按识别二维码添加好友，发送关键词「智造场」与你的身份/需求，由工作人员对接邀请加入社群交流。' },
         { id: 'github', name: 'GitHub', shortName: 'GitHub', icon: 'github', status: 'active', handle: 'liubing960728-del/ai-forge-website', searchKeyword: 'ai-forge-website', url: 'https://github.com/liubing960728-del/ai-forge-website', qrImage: '', tagline: '官网开源共建仓库、生态成员数据与社区协作 PR', hint: '欢迎开发者 Fork 仓库、提交 Issue 或 Pull Request 共同完善智造场官网。' }
       ];
 
@@ -5513,9 +5516,12 @@
 
         let actionHtml = '';
         if (hasQr) {
+          const btnLabel = ch.id === 'wechat_personal'
+            ? `复制备注关键词「${escHtml(ch.searchKeyword || '智造场')}」`
+            : `复制账号 / 搜索词「${escHtml(ch.searchKeyword || 'AI FORGE 智造场')}」`;
           actionHtml = `
             <div class="qr-box"><img src="${escHtml(ch.qrImage)}" alt="${escHtml(ch.name)} 二维码" /></div>
-            <button type="button" class="btn btn-primary" style="width:100%;" id="socialCopyBtn">复制备注关键词「${escHtml(ch.searchKeyword || '智造场')}」</button>
+            <button type="button" class="btn btn-primary" style="width:100%;" id="socialCopyBtn">${btnLabel}</button>
           `;
         } else if (hasUrl) {
           actionHtml = `
@@ -5548,7 +5554,7 @@
             </div>
             ${actionHtml}
             <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.6;">${escHtml(ch.hint || '')}</p>
-            ${!bound ? `<button type="button" class="btn btn-outline btn-sm" id="socialFallbackWechat">先添加官方个人微信联系 →</button>` : ''}
+            ${!bound ? `<button type="button" class="btn btn-outline btn-sm" id="socialFallbackWechat">先添加官方微信联系 →</button>` : ''}
           </div>
         `;
 
@@ -5637,6 +5643,13 @@
             applyRoute();
           }
         });
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ecoResizeObserver = new ResizeObserver(() => {
+          if (currentRoute === 'about') resizeEco();
+        });
+        ecoResizeObserver.observe(ecoStage);
       }
 
       let resizeTimer = null;

@@ -1,5 +1,5 @@
 // 自动同步自 data/resources.json 与 data/activities.json，用于直接双击 index.html（file://）离线兜底；HTTP 模式下页面优先 fetch JSON 文件。
-window.DG_FORGE_FALLBACK_DATA = {
+window.AI_FORGE_FALLBACK_DATA = {
   "resources": [
     {
       "id": "kb-01-onboarding-map",
@@ -121,7 +121,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "detail": {
         "audience": "企业负责人 / 业务主管 / 跨行业 AI 实践者",
         "source": "智造场行业应用场景整理 · 公开导览版",
-        "usage": "本导览面向全网免费公开，供快速排查行业切入场景；外部工具请按需自测并仅使用虚构/脱敏样本，配套虚构询盘与场景实操练习留给 199 会员群内共创。",
+        "usage": "本导览面向全网免费公开，供快速排查行业切入场景；外部工具请按需自测并仅使用虚构/脱敏样本，配套虚构询盘与场景实操练习留给 智造场微信群内共创。",
         "highlights": [
           "一口气覆盖制造、外贸、电商、财税、连锁餐饮、教培、人力行政、法务合规、内容营销与研发协同 10 个核心行业。",
           "帮企业跳出“AI 到底能干嘛”的模糊焦虑，直接按岗位动作查找对应的典型应用切入点。",
@@ -148,7 +148,7 @@ window.DG_FORGE_FALLBACK_DATA = {
             "bullets": [
               "外部工具按需自测：第三方平台能力与计费规则会随版本调整，请先用小样本验证效果再考虑日常引入。",
               "仅用虚构样本测试：切勿向外部未签约工具输入未脱敏手机号、客户名单、真实报价单或财务明细。",
-              "配套练习留给会员：199 会员可在资料包与微信群内获取配套虚构演练与同城业务实操答疑。"
+              "配套练习留给会员：社群成员可在资料包与微信群内获取配套虚构演练与同城业务实操答疑。"
             ]
           }
         ],
@@ -179,7 +179,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "detail": {
         "audience": "独立开发者 / 产品经理 / 技术实践者",
         "source": "智造场实战资料沉淀 · 公开精华节选",
-        "usage": "本篇公开核心方向自检方法与可复制提示词；如需完整 18 章（8.9 万字）从想法到首笔收款全流程原稿，可查看「199 会员专享」层对应条目。",
+        "usage": "本篇公开核心方向自检方法与可复制提示词；如需完整 18 章（8.9 万字）从想法到首笔收款全流程原稿，可查看「社群专属资料」层对应条目。",
         "highlights": [
           "核心铁律：三周做一个没人要的东西，和三天做一个没人要的东西，结果一样都是零。",
           "自检 4 种做错模式：工具优先、自己优先、技术酷炫优先、功能堆砌优先。",
@@ -385,7 +385,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "从「一个想法」到「第一笔商业变现」的全流程超长实战手册：系统覆盖 01–04 选题验证、05–10 AI 开发与安全审查、11–14 部署运维、15–18 定价与首笔收款。",
       "category": "AI 编程",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "8.9 万字全文",
         "18 章原稿",
@@ -395,8 +395,8 @@ window.DG_FORGE_FALLBACK_DATA = {
       "url": "",
       "detail": {
         "audience": "独立开发者 / 产品经理 / 计划做 AI 小产品的实干派",
-        "source": "智造场 199 会员精选脱敏实战资料包",
-        "usage": "此处展示完整 18 章结构大纲与试读要点；8.9 万字脱敏全文原稿包含在 199 元会员当天交付的「精选脱敏实战资料包」中。",
+        "source": "智造场 社群精选脱敏实战资料包",
+        "usage": "此处展示完整 18 章结构大纲与试读要点；8.9 万字脱敏全文原稿包含在 入群即可领取的「精选脱敏实战资料包」中。",
         "highlights": [
           "真实体量：约 8.9 万字、2,200+ 行完整中文 Markdown 原稿，覆盖从选题避坑到首笔收款全链路。",
           "不仅讲怎么让 AI 写代码，更重点拆解竞品差评挖掘、事前验尸、安全审查、定价模型与首单转化。",
@@ -419,7 +419,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "type_label": "深度实战全稿",
       "difficulty": "进阶实操",
       "delivery_status": "ready",
-      "delivery_status_label": "199 资料包已就绪",
+      "delivery_status_label": "社群资料包已就绪",
       "volume": "8.9 万字 · 18 章完整实战原稿（含 Markdown 全文）",
       "featured": true
     },
@@ -429,7 +429,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "按代码工程、设计影音、审查验收、长任务、推广、成本与写作 7 大类整理的 48 条高频中文 Prompt 与项目规则库，全量 3.3 万字开箱即复制。",
       "category": "AI 编程",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "3.3 万字原稿",
         "48 条实操技巧",
@@ -439,8 +439,8 @@ window.DG_FORGE_FALLBACK_DATA = {
       "url": "",
       "detail": {
         "audience": "AI 编程开发者 / 技术团队 / 高频提效玩家",
-        "source": "智造场 199 会员精选脱敏实战资料包",
-        "usage": "下方提供 3 条最通用的工程规则试读；完整 3.3 万字 48 条分类可复制原稿已就绪，随 199 元会员当天交付。",
+        "source": "智造场 社群精选脱敏实战资料包",
+        "usage": "下方提供 3 条最通用的工程规则试读；完整 3.3 万字 48 条分类可复制原稿已就绪，随 入群后即可领取。",
         "highlights": [
           "真实体量：约 3.3 万字、890+ 行分类中文实操原稿，覆盖 01–48 条高频工程与办公场景。",
           "直击 AI 写码四大顽疾：规则文档超长不照做、爱为假设边界乱加代码、修 Bug 死循环、项目越改越缠。"
@@ -466,7 +466,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "type_label": "提示词全集",
       "difficulty": "进阶实操",
       "delivery_status": "ready",
-      "delivery_status_label": "199 资料包已就绪",
+      "delivery_status_label": "社群资料包已就绪",
       "volume": "3.3 万字 · 48 条分类可复制中文原稿",
       "featured": true
     },
@@ -476,7 +476,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "系统拆解多模型订阅权益核算、云赠金申领、账号合规核验、防封红线、锁死超额扣点与双模型省流接力配置。",
       "category": "AI 编程",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "1.5 万字全文",
         "Antigravity",
@@ -486,8 +486,8 @@ window.DG_FORGE_FALLBACK_DATA = {
       "url": "",
       "detail": {
         "audience": "重度 AI 开发者 / 多工具订阅用户 / 技术团队",
-        "source": "智造场 199 会员精选脱敏实战资料包",
-        "usage": "此处展示五步核心大纲；1.5 万字完整教程原稿包含在 199 元会员当天交付资料包中。注：订阅权益与平台风控规则会动态调整，具体请以官方最新政策为准。",
+        "source": "智造场 社群精选脱敏实战资料包",
+        "usage": "此处展示五步核心大纲；1.5 万字完整教程原稿包含在 入群即可领取的精选资料包中。注：订阅权益与平台风控规则会动态调整，具体请以官方最新政策为准。",
         "highlights": [
           "真实体量：约 1.5 万字深度实测原稿，含 5x/20x 权益对照拆解、自检步骤与省流配置说明。",
           "守住合规与省流底线：坚持官方 CLI / MCP 接入路径，关闭自动超额扣点避免意外扣费。",
@@ -511,7 +511,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "type_label": "深度避坑教程",
       "difficulty": "进阶实操",
       "delivery_status": "ready",
-      "delivery_status_label": "199 资料包已就绪",
+      "delivery_status_label": "社群资料包已就绪",
       "volume": "1.5 万字完整图文教程（附官方政策时效提示）",
       "featured": false
     },
@@ -521,7 +521,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "解决编程模型用几天突然变钝、漏条件或过度设计的实战排障清单：快速区分网络环境、算力波动与上下文污染，附可直接复用的工程配置与护栏模板。",
       "category": "AI 编程",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "7,400 字全文",
         "Codex 配置",
@@ -531,8 +531,8 @@ window.DG_FORGE_FALLBACK_DATA = {
       "url": "",
       "detail": {
         "audience": "程序员 / 全栈独立开发者 / Vibe Coding 玩家",
-        "source": "智造场 199 会员精选脱敏实战资料包",
-        "usage": "此处展示四步核心思路；7,400 字完整排障全文及 config.toml、AGENTS.md 配置模板包含在 199 元会员资料包中。注：模型波动归因属于实践经验总结，建议结合单变量实测验证。",
+        "source": "智造场 社群精选脱敏实战资料包",
+        "usage": "此处展示四步核心思路；7,400 字完整排障全文及 config.toml、AGENTS.md 配置模板包含在 社群精选资料包中。注：模型波动归因属于实践经验总结，建议结合单变量实测验证。",
         "highlights": [
           "真实体量：约 7,400 字工程排障与配置原稿，附完整对照表与可直接复制的配置文件模板。",
           "建立三档思考预算策略：轻量问答用快档，常规开发锁平衡档，复杂排障按需切高档。",
@@ -555,7 +555,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "type_label": "工程排障教程",
       "difficulty": "进阶实操",
       "delivery_status": "ready",
-      "delivery_status_label": "199 资料包已就绪",
+      "delivery_status_label": "社群资料包已就绪",
       "volume": "7,400 字排障全文 + config.toml / AGENTS.md 模板",
       "featured": false
     },
@@ -565,7 +565,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "面向短视频与 AI 漫剧创作者的成套作业流资产：含开源短剧 Skill 仓库入口、全链路高清流程图原图、21 题材 63 份 MIT 文本技能包 ZIP 及 21 条试写练习表。",
       "category": "电商与外贸",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "63 份技能包",
         "高清流程图",
@@ -575,8 +575,8 @@ window.DG_FORGE_FALLBACK_DATA = {
       "url": "https://github.com/eternityspring/shuohao-skills",
       "detail": {
         "audience": "短剧/漫剧创作者 / 自媒体团队 / 内容增长负责人",
-        "source": "智造场 199 会员精选脱敏实战资料包",
-        "usage": "公开提供开源 Skill 仓库链接；高清流程图原图、21 题材 63 份技能包 ZIP 与 21 条试写练习表已就绪，随 199 元会员当天交付。",
+        "source": "智造场 社群精选脱敏实战资料包",
+        "usage": "公开提供开源 Skill 仓库链接；高清流程图原图、21 题材 63 份技能包 ZIP 与 21 条试写练习表已就绪，随 入群后即可领取。",
         "highlights": [
           "真实附件清单：短剧创作全链路高清流程图 PNG + 21 题材 × 3 文本（共 63 份 MIT 许可文本）压缩技能包 + 21 条试写练习表。",
           "打通「选题大纲 → 角色设定 → 分镜脚本 → 画面提示词 → 一致性校对」标准化链路。"
@@ -602,17 +602,17 @@ window.DG_FORGE_FALLBACK_DATA = {
       "type_label": "成套附件资源包",
       "difficulty": "进阶实操",
       "delivery_status": "ready",
-      "delivery_status_label": "199 资料包已就绪",
+      "delivery_status_label": "社群资料包已就绪",
       "volume": "流程图原图 + 21 题材 63 份技能包 ZIP + 21 条试写练习表",
       "featured": false
     },
     {
       "id": "kb-16-member-onboarding-guide",
-      "title": "199 会员新人上手指南与学习地图",
+      "title": "智造场新人上手指南与学习地图",
       "summary": "基于脱敏学习地图与核心实战原稿导读整理的新人启程手册：帮你进群当天按自身角色与行业快速找到前 3 篇最该看的资料，少走弯路直接上手。",
       "category": "新手入门",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "新人必看",
         "学习地图",
@@ -621,9 +621,9 @@ window.DG_FORGE_FALLBACK_DATA = {
       "published_at": "2026-12-29",
       "url": "",
       "detail": {
-        "audience": "新加入智造场的 199 会员 / 零基础到进阶实践者",
-        "source": "智造场 199 会员当天交付三件套之一",
-        "usage": "作为 199 元会员当天交付三件套之一，随「精选脱敏实战资料包 + 进群交流答疑」在个人微信核账入群后当天发放。",
+        "audience": "新加入智造场的社群成员 / 零基础到进阶实践者",
+        "source": "智造场 社群成员入群即可领取的核心资料之一",
+        "usage": "作为 入群后即可领取三件套之一，随「精选脱敏实战资料包 + 进群交流答疑」加入智造场微信群后即可领取。",
         "highlights": [
           "按「零基础办公 / 电商视觉 / 跨境外贸 / 制造工厂 / AI 编程 / 视频内容」等起点直接导航，拒绝盲目囤资料。",
           "附 4 份长文原稿（共 14.6 万字）的精华导读索引，10 分钟先看清全局再按需深读。",
@@ -645,7 +645,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "type_label": "新人上手指南",
       "difficulty": "零基础",
       "delivery_status": "ready",
-      "delivery_status_label": "199 资料包已就绪",
+      "delivery_status_label": "社群资料包已就绪",
       "volume": "8 类起点学习地图 + 置顶资料展开导读",
       "featured": false
     },
@@ -655,7 +655,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "脱敏提炼自真实跨境独立站运营一线：打通「素材分层归档 → AI 出图 → 10 项保真质检 → 人与 AI 双可读商品页」，直面服装与实物电商出图翻车刚需。",
       "category": "电商与外贸",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "AI 视觉",
         "保真质检",
@@ -707,7 +707,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "来自真实企业财税 AI 培训的证据化复盘：拆解为什么学员现场总超时卡壳，给出「任务—资料—交付—验收」最小任务卡与 45 分钟可交付 1 个合格 Skill 的实操节奏。",
       "category": "AI 办公",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "财税 AI",
         "企业内训",
@@ -754,7 +754,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "summary": "把企业模糊的「我想上 AI」拆成可落地、可验收的首单小试点：结合能力诊断思路与智造场官方 5 段式脱敏白盒记录规范，沉淀可复制的产业真解法。",
       "category": "制造业应用",
       "section": "resources",
-      "access_level": "member_199",
+      "access_level": "member",
       "tags": [
         "企业诊断",
         "首单试点",
@@ -1685,7 +1685,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "published_at": "2026-12-29",
       "url": "",
       "detail": {
-        "meta": "半天实操工作坊 · 确定首期档期后在付费微信群优先发布",
+        "meta": "半天实操工作坊 · 确定首期档期后在智造场微信群优先发布",
         "date_label": "筹备中",
         "date_sub": "群内优先通知",
         "action_type": "join",
@@ -1698,8 +1698,8 @@ window.DG_FORGE_FALLBACK_DATA = {
     },
     {
       "id": "ev-live-library",
-      "title": "AI 资源库三层体系上线（22 项真实沉淀与蓝图）",
-      "summary": "按免费公开（7 项）、199 会员专享（9 项，含 6 项已就绪原稿/附件包与 3 项共创白盒卡）及会员共创蓝图（6 项）完成结构化整理。",
+      "title": "AI 资源库三层体系上线（31 项真实沉淀与蓝图）",
+      "summary": "按免费公开（16 项，含 WaytoAGI 系列学习导读）、社群专属资料（9 项，含 6 项已就绪原稿/附件包与 3 项共创白盒卡）及社群共创蓝图（6 项）完成结构化整理。",
       "category": "AI 资源库",
       "section": "activities",
       "access_level": "public",
@@ -1711,7 +1711,7 @@ window.DG_FORGE_FALLBACK_DATA = {
       "published_at": "2026-12-29",
       "url": "#/resources",
       "detail": {
-        "meta": "支持免费在线阅读试练，完整脱敏实战资料包随 199 元会员当天交付",
+        "meta": "支持免费在线阅读试练，完整脱敏实战资料包加入社群即可领取",
         "date_label": "已上线",
         "date_sub": "持续更新",
         "action_type": "route",
