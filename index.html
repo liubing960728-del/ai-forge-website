@@ -4657,7 +4657,7 @@
           if (libState.status !== '全部状态' && item.delivery_status_label !== libState.status) return false;
           if (q) {
             const det = item.detail || {};
-            const hay = [item.title, item.summary, item.category, item.difficulty, item.delivery_status_label, item.volume, det.audience, ...(item.tags || [])].join(' ').toLowerCase();
+            const hay = [item.title, item.summary, item.category, item.difficulty, item.delivery_status_label, item.volume, det.audience, det.source, ...(item.tags || [])].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
