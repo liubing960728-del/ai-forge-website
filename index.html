@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#111211" />
-  <meta name="description" content="AI FORGE | 智造场 — 在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。" />
+  <meta name="description" content="AI FORGE | 智造场 — 一个立足东莞、面向全球的 AI 实战共创社区。连接全球前沿，汇聚本地智慧。致力于成为东莞规模最大、最具影响力的 AI 社群。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AI FORGE | 智造场 — 让真问题，遇见真解法。" />
-  <meta property="og:description" content="在东莞，认识一群真正用 AI 做事的人。连接企业家、开发者和 AI 实践者，一起学习、创造与解决真实问题。" />
-  <title>AI FORGE | 智造场 — 东莞 AI 实战共创社群官网</title>
+  <meta property="og:title" content="AI FORGE | 智造场 — 立足东莞，智造未来。" />
+  <meta property="og:description" content="一个立足东莞、面向全球的 AI 实战共创社区。连接全球前沿，汇聚本地智慧。致力于成为东莞规模最大、最具影响力的 AI 社群。" />
+  <title>AI FORGE | 智造场 — 立足东莞，智造未来。</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='72' fill='%23111211'/%3E%3Cg transform='translate(68 62) scale(0.76)'%3E%3Cpath d='M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M120 0L240 69.28203L204 90.06664L84 20.78461Z' fill='%23FF541B' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     :root {
@@ -798,14 +798,6 @@
       margin: 4px 0;
     }
 
-    .hero-cube-glow {
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 84, 27, 0.24) 0%, rgba(255, 84, 27, 0.04) 55%, transparent 74%);
-      pointer-events: none;
-    }
 
     #particleCanvas {
       position: relative;
@@ -3213,7 +3205,6 @@
       }
 
       #particleCanvas,
-      #reburstCubeBtn,
       .hero-foot-sep {
         display: none;
       }
@@ -3295,8 +3286,7 @@
     }
 
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-      #particleCanvas,
-      #reburstCubeBtn {
+      #particleCanvas {
         display: none;
       }
 
@@ -3306,12 +3296,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #particleCanvas,
-      #reburstCubeBtn { display: none; }
+      #particleCanvas { display: none; }
       .hero-svg-fallback { display: block; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="forge.css"></head>
 <body>
   <!-- ======================================================
        TOP STICKY HEADER
@@ -3337,7 +3326,7 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-dark-outline" data-open-enterprise="enterprise">企业需求对接</button>
+        <a href="#/learn/12" class="nav-link">搜索 ⌕</a>
         <button type="button" class="btn btn-primary" data-open-join>加入智造场</button>
       </div>
 
@@ -3392,16 +3381,14 @@
          PAGE 1: HOME VIEW (#/)
          ====================================================== -->
     <div class="route-view active" id="view-home" data-view="home">
-      <!-- Classic Centered Particle Cube Hero -->
-      <section class="home-hero" aria-label="首页主视觉">
-        <div class="container classic-hero">
-          <div class="classic-eyebrow">
-            <span class="dot dot-orange"></span>
-            <span>东莞 AI 实战共创社群</span>
-          </div>
-
-          <div class="hero-cube-stage" id="heroCubeStage">
-            <div class="hero-cube-glow" aria-hidden="true"></div>
+<section class="launch"><div class="container launchgrid"><div>
+<small>AI FORGE　｜　智造场</small>
+<h1>立足东莞，<br><em>智造</em>未来。</h1>
+<p class="position">一个立足东莞、面向全球的 AI 实战共创社区。</p>
+<p class="purpose">连接全球前沿，汇聚本地智慧。<br>让学习有伙伴，让实践有方向，让创造有价值。</p>
+<p class="ambition">致力于成为东莞规模最大、最具影响力的 AI 社群。</p>
+<div class="go"><a href="#/learn/all">探索智造场　↗</a><button data-open-join>加入我们</button></div></div>
+<div class="art"><div class="hero-cube-stage" id="heroCubeStage">
             <canvas id="particleCanvas" aria-label="AI FORGE | 智造场交互微粒立方体"></canvas>
             <svg class="hero-svg-fallback" viewBox="0 0 240 260.96232" fill="none" role="img" aria-label="AI FORGE | 智造场官方立方体标志">
               <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
@@ -3410,25 +3397,9 @@
             </svg>
           </div>
 
-          <h1 class="classic-brand-h1">AI FORGE<span class="pipe">|</span>智造场</h1>
-          <p class="classic-tagline">让真问题，遇见真解法</p>
-          <p class="classic-roles-line"><strong>企业出题</strong> · 技术解题 · 小白学题</p>
-
-          <div class="classic-cta-row">
-            <a href="#/resources" class="btn-pill-primary">探索 AI FORGE 资源库 →</a>
-            <button type="button" class="btn-pill-secondary" data-open-join>直接加入社群</button>
-          </div>
-
-          <div class="classic-hero-foot">
-            <span>已集结 <strong>7 位</strong> 东莞一线发起共创者</span>
-            <span class="hero-foot-sep" aria-hidden="true">·</span>
-            <span>已整理 <strong id="homeStatResCount">22 项</strong> 三层实战资料与蓝图</span>
-            <span class="hero-foot-sep" aria-hidden="true">·</span>
-            <button type="button" class="cube-mini-btn" id="reburstCubeBtn">重新聚拢立方体</button>
-          </div>
-        </div>
-      </section>
-
+          </div></div></section>
+<section class="container explore"><div class="bar"><h2>探索智造场</h2><a href="#/learn/all">全部栏目　↗</a></div><div class="starter"><form id="lookup"><input required type="search" aria-label="全站搜索" placeholder="想用 AI 做什么？搜 PPT、图片"><button>搜索　↗</button></form><a href="#/learn/21">从零开始 →</a><a href="#/learn/13">今日 AI 小任务 ↗</a></div><div id="quick"></div>
+<span id="homeStatResCount" hidden></span></section>
       <!-- Section A: Restored 3-Role Interactive Workbench (三类角色 · 对号入座) -->
       <section class="roles-section" id="rolesSection" aria-label="三类角色对号入座">
         <div class="container">
@@ -3438,16 +3409,15 @@
           </div>
 
           <div class="role-tabs-grid" role="tablist" aria-label="选择你的社群角色">
-            <button type="button" class="role-tab-card active" data-role="enterprise" role="tab" aria-selected="true">
+            <button type="button" class="role-tab-card active" data-role="learner" role="tab" aria-selected="true">
               <div class="role-tab-top">
-                <span class="role-tab-num">01 · 产业侧</span>
-                <span class="role-tab-badge">企业出题人</span>
+                <span class="role-tab-num">01 · 学习侧</span>
+                <span class="role-tab-badge">新手实践者</span>
               </div>
-              <div class="role-tab-title">企业老板 / 业务负责人</div>
-              <div class="role-tab-who">东莞本地制造工厂、跨境外贸、电商零售与实体门店负责人</div>
+              <div class="role-tab-title">AI 好奇者 / 小白与学生</div>
+              <div class="role-tab-who">职场上班族、创业转型者、高校学生与想动手做成果的普通人</div>
             </button>
-
-            <button type="button" class="role-tab-card" data-role="tech" role="tab" aria-selected="false">
+<button type="button" class="role-tab-card" data-role="tech" role="tab" aria-selected="false">
               <div class="role-tab-top">
                 <span class="role-tab-num">02 · 技术侧</span>
                 <span class="role-tab-badge">技术解题人</span>
@@ -3455,14 +3425,13 @@
               <div class="role-tab-title">技术从业者 / 开发者</div>
               <div class="role-tab-who">AI 编程、自动化工作流、AI 视觉内容与企业流程改造实践者</div>
             </button>
-
-            <button type="button" class="role-tab-card" data-role="learner" role="tab" aria-selected="false">
+<button type="button" class="role-tab-card" data-role="enterprise" role="tab" aria-selected="false">
               <div class="role-tab-top">
-                <span class="role-tab-num">03 · 学习侧</span>
-                <span class="role-tab-badge">学习学题人</span>
+                <span class="role-tab-num">03 · 产业侧</span>
+                <span class="role-tab-badge">企业出题人</span>
               </div>
-              <div class="role-tab-title">AI 好奇者 / 小白与学生</div>
-              <div class="role-tab-who">职场上班族、创业转型者、高校学生与想动手做成果的普通人</div>
+              <div class="role-tab-title">企业老板 / 业务负责人</div>
+              <div class="role-tab-who">东莞本地制造工厂、跨境外贸、电商零售与实体门店负责人</div>
             </button>
           </div>
 
@@ -3760,7 +3729,7 @@
         <div class="container page-header-row">
           <div>
             <h1 class="page-h1">关于我们</h1>
-            <p class="page-sub">了解 AI FORGE | 智造场的发起初心、东莞本地实战定位，以及首批 7 位发起共创者与生态关系图谱。</p>
+            <p class="page-sub">了解 AI FORGE | 智造场的发起初心、线上共学与线下实践，以及首批 7 位发起共创者与生态关系图谱。</p>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-open-join>加入智造场</button>
         </div>
@@ -3788,10 +3757,10 @@
         </section>
 
         <!-- Dongguan Local Positioning -->
-        <section class="about-positioning" aria-label="东莞本地实战定位">
+        <section class="about-positioning" aria-label="线上共学与线下实践">
           <div class="about-pos-item">
-            <strong>扎根东莞实业土壤</strong>
-            <p>围绕制造工厂、跨境外贸、电商零售与本土商业一线真问题切入，先拿脱敏样本做可验证小试点。</p>
+            <strong>立足东莞，智造未来。</strong>
+            <p>一个立足东莞、面向全球的 AI 实战共创社区。致力于成为东莞规模最大、最具影响力的 AI 社群。</p>
           </div>
           <div class="about-pos-item">
             <strong>连接三类真实角色</strong>
@@ -3857,7 +3826,7 @@
         </div>
       </div>
     </div>
-  </main>
+  <div class="route-view container" data-view="learn" id="learn"></div></main>
 
   <!-- ======================================================
        OFFICIAL 4-COLUMN FOOTER + SOCIAL CHANNELS MATRIX
@@ -3875,11 +3844,11 @@
             <span class="brand-name">AI FORGE<span class="sep">|</span><span class="cn">智造场</span></span>
           </a>
           <p class="footer-desc">
-            扎根东莞的 AI 实战共创社群。连接本地企业家、开发者与 AI 实践者，围绕真实业务问题一起学习、创造与验证落地。
+            一个立足东莞、面向全球的 AI 实战共创社区。连接全球前沿，汇聚本地智慧。致力于成为东莞规模最大、最具影响力的 AI 社群。
           </p>
           <div class="footer-loc">
             <span class="dot dot-orange"></span>
-            <span>DONGGUAN · 中国东莞</span>
+            <span>东莞 · 中国　/　面向全球</span>
           </div>
         </div>
 
@@ -4115,7 +4084,7 @@
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
-  <script src="data/resources.js"></script>
+  <script src="forge.js"></script><script src="data/resources.js"></script>
   <script>
     (function () {
       'use strict';
@@ -4354,7 +4323,7 @@
          ====================================================== */
       let currentRoute = 'home';
       const ROUTE_TITLES = {
-        home: 'AI FORGE | 智造场 — 东莞 AI 实战共创社群官网',
+        home: 'AI FORGE | 智造场 — 立足东莞，智造未来。',
         resources: 'AI 资源库 — AI FORGE | 智造场',
         events: '活动与实践 — AI FORGE | 智造场',
         about: '关于我们 — AI FORGE | 智造场'
@@ -4390,7 +4359,7 @@
           return { page: 'home', subId: '', params, action: '' };
         }
 
-        const page = ['resources', 'events', 'about'].includes(first) ? first : 'home';
+        const page = ['learn','resources', 'events', 'about'].includes(first) ? first : 'home';
         const subId = segments[1] || '';
         return { page, subId, params, action: '' };
       }
@@ -4414,6 +4383,7 @@
           v.classList.toggle('active', v.dataset.view === page);
         });
         syncNavHighlight(page);
+        forgeRoute(page,subId,params,RESOURCES,ACTIVITIES,ECO_MEMBER_NODES,openJoinModal,openEnterpriseModal);
 
         if (routeChanged) {
           window.scrollTo({ top: 0, behavior: 'instant' });
@@ -4463,7 +4433,7 @@
           });
         }
 
-        if (page !== 'resources' && !subId && readerDrawer.open) {
+        if (page !== 'resources' && readerDrawer.open) {
           closeDialog(readerDrawer);
         }
       }
@@ -4659,9 +4629,6 @@
           }
         }
       });
-      document.getElementById('reburstCubeBtn').addEventListener('click', () => {
-        if (!useSvgCube()) buildParticles(sampleCube(), true);
-      });
 
       /* ======================================================
          2B. THREE ROLES INTERACTIVE WORKBENCH (三类角色对号入座)
@@ -4780,7 +4747,7 @@
           renderRoleWorkbench(btn.dataset.role);
         });
       });
-      renderRoleWorkbench('enterprise');
+      renderRoleWorkbench('learner');
 
       /* ======================================================
          3. RENDER HOME SECTIONS (HIGH-DENSITY PRODUCT FEED)
