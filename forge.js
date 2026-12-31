@@ -51,7 +51,7 @@ function forgeRoute(page,id,params,resources,events,members,join,enterprise){
  case '71':body='<h3>立足东莞，智造未来。</h3><p>智造场是一个立足东莞、面向全球的 AI 实战共创社区。我们把全球 AI 新工具带到东莞的共学活动中，让初学者、开发者和企业伙伴一起动手，解决工作和生活里的真问题。</p><h3>我们的愿景</h3><p>致力于成为东莞规模最大、最具影响力的 AI 社群。</p><h3>让真问题，遇见真解法。</h3><p>从一件小事开始，分享做法和踩过的坑，让下一位伙伴更容易上手。</p>'+row('#/about','了解智造场与共创伙伴');break
  case '72':case '56':body='<p>首批发起共创者</p>'+team.map(m=>row('#/about?member='+m.id,m.name,m.role)).join('');break
  case '73':body=[...document.querySelectorAll('.gift-item')].map(x=>'<h3>'+esc(x.querySelector('h3').textContent)+'</h3><p>'+esc(x.querySelector('p').textContent)+'</p>').join('')+row(url(74),'加入智造场');break
- case '74':body='<p>普通会员 199 元，终身有效，无需续费。添加官方微信，备注「智造场」了解入群方式。</p><button class="btn btn-primary" id="contact">查看官方微信 ↗</button>'+row(url(73),'了解社群权益');break
+ case '74':body='<p>添加官方微信（微信号：RHAI0608），备注「智造场」了解最新入群方式与共学安排。</p><button class="btn btn-primary" id="contact">查看官方微信 ↗</button>'+row(url(73),'了解社群权益');break
  case 'all':body='<div class="catalog">'+groups.map(([g],i)=>'<section><h3>0'+(i+1)+'　'+g+'</h3>'+submenu(i)+'</section>').join('')+'</div>';break
  }
  const picks=(mapping[id]||[]).map(k=>resources.find(a=>a.id===resourceKeys[k])).filter(Boolean)
@@ -66,7 +66,7 @@ function forgeRoute(page,id,params,resources,events,members,join,enterprise){
  q.oninput=()=>{
  const term=q.value.trim().toLowerCase()
  const match=x=>x.toLowerCase().includes(term)
- el.querySelector('#results').innerHTML=practice(term)+list.filter(x=>match(x.g+x.name)).map(x=>x.html).join('')+docs(resources.filter(x=>match([x.title,x.summary,x.tags].join(' '))))+events.filter(x=>match(x.title+x.summary)).map(feed).join('')+team.filter(x=>match(x.name+x.role)).map(x=>row('#/about?member='+x.id,x.name,x.role)).join('')||'<p>没有找到相关内容，换个词试试。</p>'
+ el.querySelector('#results').innerHTML=practice(term)+list.filter(x=>match(x.g+x.name)).map(x=>x.html).join('')+docs(resources.filter(x=>match([x.title,x.summary,x.tags,x.detail?.source].join(' '))))+events.filter(x=>match(x.title+x.summary)).map(feed).join('')+team.filter(x=>match(x.name+x.role)).map(x=>row('#/about?member='+x.id,x.name,x.role)).join('')||'<p>没有找到相关内容，换个词试试。</p>'
  }
  q.oninput()
  }
