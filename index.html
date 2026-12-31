@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#111211" />
   <meta name="description" content="AI FORGE | 智造场 — 一个立足东莞、面向全球的 AI 实战共创社区。连接全球前沿，汇聚本地智慧。致力于成为东莞规模最大、最具影响力的 AI 社群。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="AI FORGE | 智造场 — 立足东莞，智造未来。" />
+  <meta property="og:title" content="AI FORGE | 智造场 | 立足东莞，智造未来。" />
   <meta property="og:description" content="一个立足东莞、面向全球的 AI 实战共创社区。连接全球前沿，汇聚本地智慧。致力于成为东莞规模最大、最具影响力的 AI 社群。" />
-  <title>AI FORGE | 智造场 — 立足东莞，智造未来。</title>
+  <title>AI FORGE | 智造场 | 立足东莞，智造未来。</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'%3E%3Crect width='320' height='320' rx='72' fill='%23111211'/%3E%3Cg transform='translate(68 62) scale(0.76)'%3E%3Cpath d='M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M128 260.96232L128 92.37604L152 78.51964L188 99.30425L164 113.16065L164 198.60849L204 175.51448L204 150.11107L180 163.96748L180 122.39826L240 87.75724L240 196.29909Z' fill='%23FFFFFF' fill-rule='evenodd'/%3E%3Cpath d='M120 0L240 69.28203L204 90.06664L84 20.78461Z' fill='%23FF541B' fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E" />
   <style>
     :root {
@@ -47,6 +47,14 @@
       --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
       --header-h: 60px;
       --container: 1240px;
+      --white: #FFFFFF;
+      --accent-text: #FF8E66;
+      --accent-ink: #C7390A;
+      --caption: #A4A59D;
+      --paper-muted: #555650;
+      --accent-light: #FF9A76;
+      --wash: rgba(255, 255, 255, 0.04);
+      --accent-wash: rgba(255, 84, 27, 0.1);
       --radius: 10px;
       --radius-lg: 14px;
     }
@@ -71,11 +79,6 @@
       font-size: 14px;
       line-height: 1.6;
       background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(ellipse 68% 42% at 65% 0%, rgba(255, 84, 27, 0.075) 0%, transparent 68%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
-      background-size: 100% 680px, 56px 56px, 56px 56px;
       color: var(--ink);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
@@ -109,7 +112,7 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible {
-      outline: 2px solid var(--orange);
+      outline: 3px solid var(--paper);
       outline-offset: 2px;
     }
 
@@ -132,7 +135,7 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line-dark);
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .header-inner {
@@ -170,7 +173,7 @@
       font-size: 14.5px;
       font-weight: 800;
       letter-spacing: 0.015em;
-      color: #FFFFFF;
+      color: var(--white);
       white-space: nowrap;
     }
 
@@ -201,12 +204,12 @@
     }
 
     .nav-link:hover {
-      color: #FFFFFF;
+      color: var(--white);
       background: rgba(255, 255, 255, 0.07);
     }
 
     .nav-link.active {
-      color: #FFFFFF;
+      color: var(--white);
       font-weight: 700;
       background: rgba(255, 84, 27, 0.2);
       box-shadow: inset 0 0 0 1px rgba(255, 84, 27, 0.5);
@@ -246,7 +249,7 @@
 
     .btn-primary {
       background: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
       border: 1px solid transparent;
     }
 
@@ -262,19 +265,19 @@
 
     .btn-dark-outline:hover {
       border-color: rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.06);
-      color: #FFFFFF;
+      background: var(--surface-subtle);
+      color: var(--white);
     }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--wash);
       color: var(--ink);
       border: 1px solid var(--line-strong);
     }
 
     .btn-outline:hover {
       border-color: rgba(255, 255, 255, 0.36);
-      background: rgba(255, 255, 255, 0.09);
+      background: var(--line);
     }
 
     .btn-ink {
@@ -284,7 +287,7 @@
     }
 
     .btn-ink:hover {
-      background: #FFFFFF;
+      background: var(--white);
     }
 
     .btn-sm {
@@ -314,7 +317,7 @@
     .mobile-menu-btn span {
       width: 16px;
       height: 1.8px;
-      background: #FFFFFF;
+      background: var(--white);
       border-radius: 2px;
     }
 
@@ -329,7 +332,7 @@
       border: none;
       border-left: 1px solid var(--line-dark);
       background: var(--black);
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     dialog.mobile-drawer::backdrop {
@@ -392,8 +395,8 @@
 
     .drawer-link.active,
     .drawer-link:hover {
-      background: rgba(255, 84, 27, 0.14);
-      color: #FFFFFF;
+      background: var(--orange-soft);
+      color: var(--white);
     }
 
     .drawer-foot {
@@ -445,7 +448,7 @@
 
     .tag-tested {
       background: var(--orange-soft);
-      color: #FF8E66;
+      color: var(--accent-text);
     }
 
     .tag-wip {
@@ -460,7 +463,7 @@
 
     .tag-tier-member {
       background: rgba(255, 84, 27, 0.18);
-      color: #FF8E66;
+      color: var(--accent-text);
     }
 
     .tag-tier-blueprint {
@@ -489,18 +492,18 @@
       color: var(--ink-secondary);
       background: var(--surface-alt);
       border: 1px solid var(--line);
-      transition: all 0.16s ease;
+      transition: background-color 0.16s ease;
     }
 
     .tier-tab-btn:hover {
       border-color: var(--line-strong);
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .tier-tab-btn.active {
       background: var(--orange);
       border-color: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
     }
 
     .tier-cnt {
@@ -555,7 +558,7 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+
       color: var(--orange);
       margin-bottom: 8px;
     }
@@ -572,7 +575,7 @@
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #FFFFFF;
+      color: var(--white);
       line-height: 1.15;
     }
 
@@ -594,7 +597,7 @@
 
     .founder-manifesto p:nth-child(3) {
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .founder-manifesto p:last-child {
@@ -615,7 +618,7 @@
     .about-pos-item strong {
       display: block;
       font-size: 14px;
-      color: #FFFFFF;
+      color: var(--white);
       margin-bottom: 4px;
     }
 
@@ -629,7 +632,7 @@
     .reader-volume-bar {
       padding: 10px 14px;
       border-radius: 9px;
-      background: rgba(255, 84, 27, 0.1);
+      background: var(--accent-wash);
       border: 1px solid var(--orange-border);
       display: flex;
       align-items: center;
@@ -641,14 +644,14 @@
     }
 
     .reader-volume-bar strong {
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .reader-paper-cta {
       padding: 18px 20px;
       border-radius: 12px;
       background: var(--paper);
-      color: #111211;
+      color: var(--black);
       border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
@@ -666,13 +669,13 @@
     .reader-paper-cta h4 {
       font-size: 16px;
       font-weight: 800;
-      color: #111211;
+      color: var(--black);
     }
 
     .reader-paper-cta-price {
       font-size: 18px;
       font-weight: 800;
-      color: #C7390A;
+      color: var(--accent-ink);
     }
 
     .reader-paper-cta p {
@@ -687,7 +690,7 @@
       gap: 8px;
       font-size: 12.5px;
       font-weight: 600;
-      color: #111211;
+      color: var(--black);
     }
 
     .reader-paper-cta-list span {
@@ -769,7 +772,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      min-height: min(650px, calc(100vh - var(--header-h) - 18px));
+      min-height: min(650px, calc(100svh - var(--header-h) - 18px));
       justify-content: center;
       gap: 10px;
     }
@@ -785,7 +788,7 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--paper);
-      letter-spacing: 0.04em;
+
     }
 
     .hero-cube-stage {
@@ -816,7 +819,7 @@
       height: 206px;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 14px 32px rgba(255, 84, 27, 0.22));
+
     }
 
     .classic-brand-h1 {
@@ -824,7 +827,7 @@
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: 0.02em;
-      color: #FFFFFF;
+      color: var(--white);
       margin-top: 2px;
     }
 
@@ -864,7 +867,7 @@
       padding: 13px 28px;
       border-radius: 999px;
       background: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
       font-size: 15px;
       font-weight: 700;
       box-shadow: 0 10px 28px rgba(255, 84, 27, 0.34);
@@ -874,13 +877,13 @@
     .btn-pill-primary:hover {
       background: var(--orange-hover);
       box-shadow: 0 12px 34px rgba(255, 84, 27, 0.46);
-      transform: translateY(-1px);
+
     }
 
     .btn-pill-secondary {
       padding: 13px 26px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--wash);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--paper);
       font-size: 15px;
@@ -890,8 +893,8 @@
 
     .btn-pill-secondary:hover {
       border-color: rgba(255, 255, 255, 0.46);
-      background: rgba(255, 255, 255, 0.09);
-      color: #FFFFFF;
+      background: var(--line);
+      color: var(--white);
     }
 
     .classic-hero-foot {
@@ -916,12 +919,12 @@
       font-weight: 600;
       color: #B4B5AE;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--wash);
     }
 
     .cube-mini-btn:hover {
       border-color: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
     }
 
     /* ======================================================
@@ -954,7 +957,7 @@
 
     .role-tab-card.active {
       border-color: var(--orange);
-      background: rgba(255, 84, 27, 0.1);
+      background: var(--accent-wash);
     }
 
     .role-tab-top {
@@ -978,18 +981,18 @@
       font-size: 11.5px;
       font-weight: 700;
       background: rgba(255, 84, 27, 0.16);
-      color: #FF8E66;
+      color: var(--accent-text);
     }
 
     .role-tab-card.active .role-tab-badge {
       background: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
     }
 
     .role-tab-title {
       font-size: 16px;
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--white);
       margin-bottom: 4px;
     }
 
@@ -1027,7 +1030,7 @@
     .rw-pain {
       font-size: 15px;
       font-weight: 600;
-      color: #FFFFFF;
+      color: var(--white);
       line-height: 1.6;
       margin-bottom: 14px;
     }
@@ -1057,7 +1060,7 @@
     }
 
     .rw-step strong {
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .rw-example {
@@ -1077,7 +1080,7 @@
 
     .rw-paper {
       background: var(--paper);
-      color: #111211;
+      color: var(--black);
       border-radius: var(--radius-lg);
       padding: 20px 22px;
       display: flex;
@@ -1095,7 +1098,7 @@
     .rw-gain {
       padding: 11px 13px;
       border-radius: 10px;
-      background: #FFFFFF;
+      background: var(--white);
       border: 1px solid rgba(17, 18, 17, 0.09);
     }
 
@@ -1110,7 +1113,7 @@
     .rw-gain-head h4 {
       font-size: 13.5px;
       font-weight: 800;
-      color: #111211;
+      color: var(--black);
     }
 
     .rw-gain-pill {
@@ -1119,7 +1122,7 @@
       font-size: 11px;
       font-weight: 700;
       background: rgba(255, 84, 27, 0.12);
-      color: #C7390A;
+      color: var(--accent-ink);
     }
 
     .rw-gain p {
@@ -1179,7 +1182,7 @@
     .gift-item h3 {
       font-size: 14px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--white);
       line-height: 1.38;
     }
 
@@ -1191,7 +1194,7 @@
 
     .giftpack-join-card {
       background: var(--paper);
-      color: #111211;
+      color: var(--black);
       border-radius: 12px;
       padding: 18px 18px;
       display: flex;
@@ -1211,14 +1214,14 @@
     .giftpack-price {
       font-size: 28px;
       font-weight: 800;
-      color: #111211;
+      color: var(--black);
       letter-spacing: -0.02em;
     }
 
     .giftpack-price span {
       font-size: 12.5px;
       font-weight: 700;
-      color: #C7390A;
+      color: var(--accent-ink);
       margin-left: 6px;
     }
 
@@ -1226,7 +1229,7 @@
       width: 100%;
       padding: 10px;
       border-radius: 10px;
-      background: #FFFFFF;
+      background: var(--white);
       border: 1px solid rgba(17, 18, 17, 0.12);
       display: flex;
       align-items: center;
@@ -1244,7 +1247,7 @@
       height: 86px;
       padding: 3px;
       border-radius: 8px;
-      background: #FFFFFF;
+      background: var(--white);
       border: 1px solid rgba(17, 18, 17, 0.08);
       flex-shrink: 0;
     }
@@ -1431,7 +1434,7 @@
     .member-compact-price span {
       font-size: 12px;
       font-weight: 600;
-      color: #555650;
+      color: var(--paper-muted);
       margin-left: 5px;
     }
 
@@ -1454,7 +1457,7 @@
 
     .member-compact-note {
       font-size: 12px;
-      color: #555650;
+      color: var(--paper-muted);
       line-height: 1.55;
       margin-bottom: 14px;
     }
@@ -1618,8 +1621,8 @@
       font-size: 11.5px;
       font-weight: 700;
       color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+
+
       padding: 2px 8px 8px;
     }
 
@@ -1651,7 +1654,7 @@
 
     .side-nav-btn.active {
       background: var(--orange-soft);
-      color: #FF8E66;
+      color: var(--accent-text);
       font-weight: 700;
     }
 
@@ -1662,7 +1665,7 @@
     }
 
     .side-nav-btn.active .side-cnt {
-      color: #FF8E66;
+      color: var(--accent-text);
     }
 
     /* Mobile Horizontal Category Scroller */
@@ -1725,7 +1728,7 @@
       width: 100%;
       padding: 8px 32px 8px 32px;
       border-radius: 8px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--ink-muted);
       background: var(--surface-alt);
       color: var(--ink);
       font-size: 13.5px;
@@ -1760,7 +1763,7 @@
     .filter-select {
       padding: 8px 10px;
       border-radius: 8px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--ink-muted);
       background: var(--surface);
       color: var(--ink);
       font-size: 13px;
@@ -1786,7 +1789,7 @@
 
     .view-toggle-btn.active {
       background: var(--orange-soft);
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .lib-status-line {
@@ -1943,7 +1946,7 @@
 
     .event-tab-btn.active {
       background: var(--orange-soft);
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .timeline {
@@ -2048,7 +2051,7 @@
 
     .eco-panel {
       background: var(--surface);
-      color: #FFFFFF;
+      color: var(--white);
       border-radius: var(--radius-lg);
       border: 1px solid var(--line-strong);
       overflow: hidden;
@@ -2079,14 +2082,14 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      color: #A4A59D;
+      color: var(--caption);
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.03);
     }
 
     .eco-filter-btn.active,
     .eco-filter-btn:hover {
-      color: #FFFFFF;
+      color: var(--white);
       border-color: var(--orange-border);
       background: rgba(255, 84, 27, 0.16);
     }
@@ -2142,7 +2145,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .eco-card-avatar img {
@@ -2154,12 +2157,12 @@
     .eco-card-name {
       font-size: 17px;
       font-weight: 800;
-      color: #FFFFFF;
+      color: var(--white);
     }
 
     .eco-card-role {
       font-size: 12.5px;
-      color: #A4A59D;
+      color: var(--caption);
     }
 
     .eco-card-bio {
@@ -2172,9 +2175,9 @@
     .eco-mini-label {
       font-size: 11px;
       font-weight: 700;
-      color: #84867E;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+
+
       margin-bottom: 6px;
     }
 
@@ -2321,10 +2324,10 @@
       color: var(--paper);
     }
 
-    .footer-col h4 {
+    .footer-col h3 {
       font-size: 13px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: var(--white);
       margin-bottom: 12px;
     }
 
@@ -2338,7 +2341,7 @@
     .footer-links a,
     .footer-links button {
       font-size: 13px;
-      color: #A4A59D;
+      color: var(--caption);
       text-align: left;
       transition: color 0.16s ease;
     }
@@ -2363,7 +2366,7 @@
       gap: 5px;
       padding: 10px 6px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--wash);
       border: 1px solid rgba(255, 255, 255, 0.11);
       color: var(--paper);
       transition: border-color 0.16s ease, background 0.16s ease;
@@ -2371,7 +2374,7 @@
 
     .social-btn:hover {
       border-color: var(--orange);
-      background: rgba(255, 84, 27, 0.14);
+      background: var(--orange-soft);
     }
 
     .social-btn svg {
@@ -2425,7 +2428,7 @@
     dialog.reader-drawer {
       margin: 0 0 0 auto;
       padding: 0;
-      width: min(700px, 100vw);
+      width: min(700px, 100%);
       max-width: none;
       height: 100dvh;
       max-height: none;
@@ -2555,7 +2558,7 @@
       font-size: 11.5px;
       font-weight: 600;
       background: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
     }
 
     .ext-links {
@@ -2585,7 +2588,7 @@
     .reader-member-callout {
       padding: 13px 15px;
       border-radius: 10px;
-      background: rgba(255, 84, 27, 0.1);
+      background: var(--accent-wash);
       border: 1px solid var(--orange-border);
       font-size: 13px;
       color: var(--ink-secondary);
@@ -2641,7 +2644,7 @@
     dialog.app-modal {
       margin: auto;
       padding: 0;
-      width: min(580px, calc(100vw - 24px));
+      width: min(580px, calc(100% - 24px));
       max-height: min(88dvh, 760px);
       border: 1px solid var(--line-strong);
       border-radius: 14px;
@@ -2652,7 +2655,7 @@
     }
 
     dialog.app-modal.modal-narrow {
-      width: min(440px, calc(100vw - 24px));
+      width: min(440px, calc(100% - 24px));
     }
 
     dialog.app-modal::backdrop {
@@ -2721,7 +2724,7 @@
       padding: 8px;
       border-radius: 12px;
       border: 1px solid var(--line-strong);
-      background: #FFFFFF;
+      background: var(--white);
       margin: 0 auto;
     }
 
@@ -2753,7 +2756,7 @@
     .pill-opt.active {
       background: var(--orange);
       border-color: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
     }
 
     .preview-box {
@@ -2787,7 +2790,7 @@
 
     .modal-tab-btn.active {
       background: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
     }
 
     .form-field {
@@ -2806,7 +2809,7 @@
       width: 100%;
       padding: 9px 11px;
       border-radius: 8px;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--ink-muted);
       background: var(--surface-alt);
       color: var(--ink);
       font-size: 13.5px;
@@ -2834,7 +2837,7 @@
       height: 96px;
       padding: 4px;
       border-radius: 8px;
-      background: #FFFFFF;
+      background: var(--white);
       border: 1px solid var(--line);
       flex-shrink: 0;
     }
@@ -2892,7 +2895,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       background: #171817;
-      color: #FFFFFF;
+      color: var(--white);
       border: 1.5px solid var(--orange);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
       font-size: 13px;
@@ -2900,7 +2903,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      max-width: calc(100vw - 28px);
+      max-width: calc(100% - 28px);
       text-align: center;
     }
 
@@ -2913,7 +2916,7 @@
     .btn-copied {
       background: #1F7A4D !important;
       border-color: #29A366 !important;
-      color: #FFFFFF !important;
+      color: var(--white) !important;
     }
 
     .flow-steps-bar {
@@ -2950,7 +2953,7 @@
       height: 20px;
       border-radius: 50%;
       background: var(--orange);
-      color: #FFFFFF;
+      color: var(--black);
       font-size: 11px;
       font-family: var(--font-mono);
     }
@@ -2964,7 +2967,7 @@
     .context-banner {
       padding: 10px 12px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--surface-subtle);
       border: 1px solid var(--line-strong);
       font-size: 12.5px;
       line-height: 1.55;
@@ -3022,14 +3025,14 @@
     }
 
     .qr-zoom-btn:hover .qr-box {
-      transform: translateY(-1px);
+
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
 
     .qr-zoom-hint {
       font-size: 11.5px;
       font-weight: 700;
-      color: #C7390A;
+      color: var(--accent-ink);
     }
 
     .qr-actions-row {
@@ -3056,13 +3059,13 @@
     }
 
     .qr-connect-card .btn-outline {
-      color: #111211;
+      color: var(--black);
       border-color: rgba(17, 18, 17, 0.24);
-      background: #FFFFFF;
+      background: var(--white);
     }
 
     .qr-connect-card .btn-outline:hover {
-      border-color: #111211;
+      border-color: var(--black);
       background: #F4F3EE;
     }
 
@@ -3072,7 +3075,7 @@
       margin: 0 auto;
       padding: 10px;
       border-radius: 12px;
-      background: #FFFFFF;
+      background: var(--white);
       border: 1px solid var(--line-strong);
     }
 
@@ -3087,9 +3090,9 @@
 
     .section-highlight {
       border-radius: 10px;
-      outline: 2px solid var(--orange);
+      outline: 3px solid var(--paper);
       outline-offset: 6px;
-      transition: outline-color 0.35s ease;
+
     }
 
     .eco-connect-wrap {
@@ -3134,11 +3137,11 @@
       .lib-layout,
       .events-layout,
       .eco-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .quick-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .quick-cell {
@@ -3187,7 +3190,7 @@
       }
 
       .giftpack-items {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .giftpack-section {
@@ -3230,12 +3233,12 @@
       .partners-grid,
       .reader-meta-grid,
       .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .res-row,
       .lib-item-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 8px;
       }
 
@@ -3244,7 +3247,7 @@
       }
 
       .event-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 10px;
       }
 
@@ -3261,7 +3264,7 @@
       }
 
       .founder-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         padding: 20px 18px;
         gap: 18px;
       }
@@ -3273,7 +3276,7 @@
       }
 
       .about-positioning {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
       }
 
@@ -3326,7 +3329,7 @@
       </div>
 
       <div class="header-actions">
-        <a href="#/learn/12" class="nav-link">搜索 ⌕</a>
+        <a href="#/learn/12" class="nav-link">搜索</a>
         <button type="button" class="btn btn-primary" data-open-join>加入智造场</button>
       </div>
 
@@ -3352,19 +3355,19 @@
         <nav class="drawer-nav" aria-label="移动端主导航">
           <a href="#/" class="drawer-link active" data-route="home" data-drawer-close>
             <span>首页<small>动态概览与精选资源入口</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"></span>
           </a>
           <a href="#/resources" class="drawer-link" data-route="resources" data-drawer-close>
             <span>AI 资源库<small>三层分层 · 脱敏实战资料与共创蓝图</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"></span>
           </a>
           <a href="#/events" class="drawer-link" data-route="events" data-drawer-close>
             <span>活动与实践<small>筹备中东莞产业主题与沉淀进展</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"></span>
           </a>
           <a href="#/about" class="drawer-link" data-route="about" data-drawer-close>
             <span>关于我们<small>创始人 Unforged 与 7 位共创者生态图谱</small></span>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true"></span>
           </a>
         </nav>
       </div>
@@ -3382,12 +3385,9 @@
          ====================================================== -->
     <div class="route-view active" id="view-home" data-view="home">
 <section class="launch"><div class="container launchgrid"><div>
-<small>AI FORGE　｜　智造场</small>
-<h1>立足东莞，<br><em>智造</em>未来。</h1>
+<h1>立足东莞，<br><span>智造</span>未来。</h1>
 <p class="position">一个立足东莞、面向全球的 AI 实战共创社区。</p>
-<p class="purpose">连接全球前沿，汇聚本地智慧。<br>让学习有伙伴，让实践有方向，让创造有价值。</p>
-<p class="ambition">致力于成为东莞规模最大、最具影响力的 AI 社群。</p>
-<div class="go"><a href="#/learn/all">探索智造场　↗</a><button data-open-join>加入我们</button></div></div>
+<div class="go"><a href="practice.html?1">开始今日练习</a><button data-open-join>加入我们</button></div></div>
 <div class="art"><div class="hero-cube-stage" id="heroCubeStage">
             <canvas id="particleCanvas" aria-label="AI FORGE | 智造场交互微粒立方体"></canvas>
             <svg class="hero-svg-fallback" viewBox="0 0 240 260.96232" fill="none" role="img" aria-label="AI FORGE | 智造场官方立方体标志">
@@ -3398,46 +3398,17 @@
           </div>
 
           </div></div></section>
-<section class="container explore"><div class="bar"><h2>探索智造场</h2><a href="#/learn/all">全部栏目　↗</a></div><div class="starter"><form id="lookup"><input required type="search" aria-label="全站搜索" placeholder="想用 AI 做什么？搜 PPT、图片"><button>搜索　↗</button></form><a href="#/learn/21">从零开始 →</a><a href="#/learn/13">今日 AI 小任务 ↗</a></div><div id="quick"></div>
+<section class="container explore" aria-label="全站搜索">
+<form id="lookup"><input type="search" aria-label="全站搜索" placeholder="搜练习、资料、活动"><button>搜索</button></form>
+<nav id="quick" aria-label="快捷入口"></nav><a href="#/learn/all">全部栏目</a>
 <span id="homeStatResCount" hidden></span></section>
-      <!-- Section A: Restored 3-Role Interactive Workbench (三类角色 · 对号入座) -->
-      <section class="roles-section" id="rolesSection" aria-label="三类角色对号入座">
-        <div class="container">
-          <div class="section-bar">
-            <h2>三类角色 · 对号入座</h2>
-            <button type="button" class="section-bar-link" data-open-enterprise="enterprise">有真实企业需求？发起需求对接 →</button>
-          </div>
+<section class="container daily">
+<div><h2>今日 AI 小任务</h2><h3>把聊天记录整理成待办清单</h3>
+<a class="btn btn-primary" href="practice.html?1">跟着示例做</a> <a href="#/learn/13">换一道题</a></div>
+<div class="example"><p><strong>聊天记录</strong>小林周三订场地。海报周五前定稿，谁做还没定。</p>
+<strong>待办清单</strong><table><thead><tr><th>任务</th><th>负责人</th><th>截止时间</th></tr></thead><tbody><tr><td>订场地</td><td>小林</td><td>周三</td></tr><tr><td>海报定稿</td><td>待确认</td><td>周五前</td></tr></tbody></table></div>
+</section>
 
-          <div class="role-tabs-grid" role="tablist" aria-label="选择你的社群角色">
-            <button type="button" class="role-tab-card active" data-role="learner" role="tab" aria-selected="true">
-              <div class="role-tab-top">
-                <span class="role-tab-num">01 · 学习侧</span>
-                <span class="role-tab-badge">新手实践者</span>
-              </div>
-              <div class="role-tab-title">AI 好奇者 / 小白与学生</div>
-              <div class="role-tab-who">职场上班族、创业转型者、高校学生与想动手做成果的普通人</div>
-            </button>
-<button type="button" class="role-tab-card" data-role="tech" role="tab" aria-selected="false">
-              <div class="role-tab-top">
-                <span class="role-tab-num">02 · 技术侧</span>
-                <span class="role-tab-badge">技术解题人</span>
-              </div>
-              <div class="role-tab-title">技术从业者 / 开发者</div>
-              <div class="role-tab-who">AI 编程、自动化工作流、AI 视觉内容与企业流程改造实践者</div>
-            </button>
-<button type="button" class="role-tab-card" data-role="enterprise" role="tab" aria-selected="false">
-              <div class="role-tab-top">
-                <span class="role-tab-num">03 · 产业侧</span>
-                <span class="role-tab-badge">企业出题人</span>
-              </div>
-              <div class="role-tab-title">企业老板 / 业务负责人</div>
-              <div class="role-tab-who">东莞本地制造工厂、跨境外贸、电商零售与实体门店负责人</div>
-            </button>
-          </div>
-
-          <div class="role-workbench" id="roleWorkbench" aria-live="polite"></div>
-        </div>
-      </section>
 
       <!-- Main Editorial Content Flow -->
       <section class="home-body" aria-label="精选资源、动态与社群成员权益">
@@ -3446,8 +3417,8 @@
             <!-- Left 70%: High-Density Featured Resource List -->
             <div class="panel">
               <div class="section-bar">
-                <h2>最新精选实战资料</h2>
-                <a href="#/resources" class="section-bar-link" id="homeAllResLink">进入完整资源库（22 项） →</a>
+                <h2>精选资料</h2>
+                <a href="#/resources" class="section-bar-link" id="homeAllResLink">全部资料</a>
               </div>
               <div class="res-list" id="homeFeaturedList"></div>
             </div>
@@ -3456,18 +3427,27 @@
             <aside class="home-side">
               <div class="panel">
                 <div class="section-bar">
-                  <h2>活动与社区动态</h2>
-                  <a href="#/events" class="section-bar-link">全部动态 →</a>
+                  <h2>社区动态</h2>
+                  <a href="#/events" class="section-bar-link">全部动态</a>
                 </div>
                 <div class="feed-list" id="homeEventsFeed"></div>
               </div>
             </aside>
           </div>
 
+          <!-- Compact Builders Strip -->
+          <div class="home-builders-strip">
+            <div class="section-bar" style="margin-bottom:12px;">
+              <h2>首批发起人</h2>
+              <a href="#/about" class="section-bar-link">查看关系图谱</a>
+            </div>
+            <div class="vision"><p>连接全球前沿，汇聚本地智慧。让学习有伙伴，让实践有方向，让创造有价值。</p>
+<p><strong>我们的愿景</strong>　致力于成为东莞规模最大、最具影响力的 AI 社群。</p></div><div class="builders-row" id="homeBuildersRow"></div>
+          </div>
           <!-- Section C: Community Member Benefits Showcase -->
           <section class="giftpack-section" id="membership-pack" aria-label="社群成员核心权益">
             <div class="section-bar">
-              <h2>AI FORGE 智造场 · 社群成员核心权益</h2>
+              <h2>加入智造场</h2>
               <span class="tag tag-public">入群即享 · 精选脱敏实战资料与同城共创</span>
             </div>
 
@@ -3532,7 +3512,7 @@
                 <div>
                   <div class="giftpack-price-row">
                     <div class="giftpack-price" style="font-size:20px;">社群成员权益<span>实名共创 · 长期陪伴</span></div>
-                    <span class="tag" style="background:rgba(255,84,27,0.14);color:#C7390A;">审核邀约入群</span>
+                    <span class="tag" style="background:rgba(255,84,27,0.14);color:var(--accent-ink);">审核邀约入群</span>
                   </div>
                   <p style="font-size:12.5px;color:#4D4F4A;margin-top:6px;line-height:1.58;">
                     入群即可领取<strong>「精选脱敏实战资料包 + 新人上手指南」</strong>，并加入同城微信群交流答疑与实战共创。
@@ -3544,8 +3524,8 @@
                     <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场 官方微信二维码" />
                   </div>
                   <div>
-                    <strong style="display:block;font-size:13.5px;color:#111211;margin-bottom:3px;">微信扫码添加官方对接 ⤢</strong>
-                    <span style="font-size:12px;color:#555650;line-height:1.45;display:block;">点击放大二维码 &amp; 10 秒生成自我介绍</span>
+                    <strong style="display:block;font-size:13.5px;color:var(--black);margin-bottom:3px;">微信扫码添加官方对接 ⤢</strong>
+                    <span style="font-size:12px;color:var(--paper-muted);line-height:1.45;display:block;">点击放大二维码 &amp; 10 秒生成自我介绍</span>
                   </div>
                 </button>
 
@@ -3558,20 +3538,13 @@
 
                 <div style="display:flex;gap:8px;">
                   <button type="button" class="btn btn-primary" style="flex:1;" data-open-join>立即扫码加入</button>
-                  <button type="button" class="btn btn-outline" style="color:#111211;border-color:rgba(17,18,17,0.24);background:#FFFFFF;" data-open-enterprise="enterprise">企业提需</button>
+                  <button type="button" class="btn btn-outline" style="color:var(--black);border-color:rgba(17,18,17,0.24);background:var(--white);" data-open-enterprise="enterprise">企业提需</button>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Compact Builders Strip -->
-          <div class="home-builders-strip">
-            <div class="section-bar" style="margin-bottom:12px;">
-              <h2>关于我们 · 首批发起共创者（7）</h2>
-              <a href="#/about" class="section-bar-link">关于我们与关系图谱 →</a>
-            </div>
-            <div class="builders-row" id="homeBuildersRow"></div>
-          </div>
+
         </div>
       </section>
     </div>
@@ -3583,8 +3556,8 @@
       <div class="page-header-strip">
         <div class="container page-header-row">
           <div>
-            <h1 class="page-h1">AI 资源库</h1>
-            <p class="page-sub">围绕东莞产业与一线实战沉淀的指南、白盒案例卡与智能体蓝图。支持按使用场景、难度与验证状态组合筛选，点击条目打开完整阅读面板。</p>
+            <h1 class="page-h1">学习资料库</h1>
+            <p class="page-sub">按场景和难度筛选资料，点击标题开始阅读。</p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" data-open-enterprise="developer">+ 共建白盒案例 / 提交工具</button>
         </div>
@@ -3609,7 +3582,7 @@
               </div>
 
               <div class="side-box" style="background:var(--paper);color:var(--black);">
-                <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;color:#111211;">需要完整脱敏资料包？</div>
+                <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;color:var(--black);">需要完整脱敏资料包？</div>
                 <p style="font-size:12px;color:#4D4F4A;line-height:1.55;margin-bottom:10px;">
                   社群成员入群即可领取精选脱敏实战资料包、新人上手指南，并参与同城交流答疑。
                 </p>
@@ -3625,7 +3598,7 @@
                 <div class="lib-toolbar-row">
                   <div class="search-wrap">
                     <span class="search-icon" aria-hidden="true">⌕</span>
-                    <input type="search" class="search-input" id="libSearchInput" placeholder="搜索标题、关键词、工具名（按 / 快速聚焦）..." aria-label="搜索 AI 资源库" />
+                    <input type="search" class="search-input" id="libSearchInput" placeholder="搜标题、关键词或工具名" aria-label="搜索 AI 资源库" />
                     <button type="button" class="search-clear" id="libSearchClear" aria-label="清空搜索">×</button>
                   </div>
 
@@ -3714,7 +3687,7 @@
               <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.6;margin-bottom:12px;">
                 如果你有适合脱敏共创的企业样本，或愿意作为实战嘉宾现场演示跑通的 Demo，欢迎直接联系。
               </p>
-              <button type="button" class="btn btn-ink btn-sm" style="width:100%;" data-open-enterprise="developer">提交共创议题 →</button>
+              <button type="button" class="btn btn-ink btn-sm" style="width:100%;" data-open-enterprise="developer">提交共创议题</button>
             </div>
           </aside>
         </div>
@@ -3742,7 +3715,7 @@
             <img src="assets/unforged-avatar.jpg" alt="Unforged — AI FORGE 智造场创始人与三只吉祥物头像" />
           </div>
           <div>
-            <div class="founder-kicker"><span class="dot dot-orange"></span>FOUNDER MANIFESTO · 创始人介绍</div>
+            <div class="founder-kicker">创始人介绍</div>
             <div class="founder-title-row">
               <h2 class="founder-name">Unforged</h2>
               <span class="founder-sub">AI FORGE | 智造场 创始人</span>
@@ -3777,12 +3750,12 @@
           <div class="eco-bar">
             <div class="eco-filters" role="group" aria-label="成员身份筛选">
               <button type="button" class="eco-filter-btn active" data-ecofilter="all">全部共创者 (7)</button>
-              <button type="button" class="eco-filter-btn" data-ecofilter="mentor"><span class="dot dot-orange"></span><span class="eco-filter-label">实战导师 (7)</span></button>
-              <button type="button" class="eco-filter-btn" data-ecofilter="entrepreneur"><span class="dot" style="background:#F5B041;"></span><span class="eco-filter-label">企业家 (0)</span></button>
-              <button type="button" class="eco-filter-btn" data-ecofilter="member"><span class="dot" style="background:#9CC5FF;"></span><span class="eco-filter-label">学员 (0)</span></button>
+              <button type="button" class="eco-filter-btn" data-ecofilter="mentor"><span class="eco-key dot-orange"></span><span class="eco-filter-label">实战导师 (7)</span></button>
+              <button type="button" class="eco-filter-btn" data-ecofilter="entrepreneur"><span class="eco-key" style="background:#F5B041;"></span><span class="eco-filter-label">企业家 (0)</span></button>
+              <button type="button" class="eco-filter-btn" data-ecofilter="member"><span class="eco-key" style="background:#9CC5FF;"></span><span class="eco-filter-label">学员 (0)</span></button>
               <button type="button" class="eco-filter-btn" id="ecoResetBtn">重置图谱</button>
             </div>
-            <span style="font-size:12px;color:#84867E;">点击或拖拽节点查看协同关联</span>
+            <span style="font-size:12px;color:var(--ink-muted);">点击或拖拽节点查看协同关联</span>
           </div>
 
           <div class="eco-body">
@@ -3847,13 +3820,13 @@
             一个立足东莞、面向全球的 AI 实战共创社区。连接全球前沿，汇聚本地智慧。致力于成为东莞规模最大、最具影响力的 AI 社群。
           </p>
           <div class="footer-loc">
-            <span class="dot dot-orange"></span>
+
             <span>东莞 · 中国　/　面向全球</span>
           </div>
         </div>
 
         <div class="footer-col">
-          <h4>快速导航</h4>
+          <h3>快速导航</h3>
           <ul class="footer-links">
             <li><a href="#/">首页</a></li>
             <li><a href="#/resources">AI 资源库</a></li>
@@ -3863,7 +3836,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>参与与合作</h4>
+          <h3>参与与合作</h3>
           <ul class="footer-links">
             <li><button type="button" data-open-join>加入智造场社群</button></li>
             <li><button type="button" data-open-enterprise="enterprise">企业需求对接</button></li>
@@ -3873,7 +3846,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>官方社媒渠道矩阵</h4>
+          <h3>官方社媒渠道矩阵</h3>
           <div class="social-matrix" id="socialMatrix" aria-label="全平台社媒渠道"></div>
           <p class="social-note">绿点代表已绑定二维码或主页链接；点击任意图标打开官方渠道关注卡片。</p>
         </div>
@@ -3881,7 +3854,7 @@
 
       <div class="footer-bottom">
         <div>© 2026 AI FORGE | 智造场 · 东莞</div>
-        <div><a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer" style="color:#A4A59D;">GitHub 开源仓库</a></div>
+        <div><a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer" style="color:var(--caption);">GitHub 开源仓库</a></div>
       </div>
     </div>
   </footer>
@@ -3901,7 +3874,7 @@
       <div class="reader-body" id="readerBody"></div>
       <div class="reader-foot">
         <span style="font-size:12px;color:var(--ink-muted);">加入智造场社群即可领取完整脱敏实战资料包 + 新人指南 + 进群答疑</span>
-        <button type="button" class="btn btn-primary btn-sm" id="readerJoinBtn">加入智造场 →</button>
+        <button type="button" class="btn btn-primary btn-sm" id="readerJoinBtn">加入智造场</button>
       </div>
     </div>
   </dialog>
@@ -3974,9 +3947,9 @@
         <div class="flow-steps-bar" aria-label="对接流程">
           <div class="flow-steps-row">
             <span class="flow-step-chip"><b>1</b>填写生成微信对接卡</span>
-            <span aria-hidden="true" style="color:var(--ink-muted);">→</span>
+            <span aria-hidden="true" style="color:var(--ink-muted);"></span>
             <span class="flow-step-chip"><b>2</b>一键复制文案</span>
-            <span aria-hidden="true" style="color:var(--ink-muted);">→</span>
+            <span aria-hidden="true" style="color:var(--ink-muted);"></span>
             <span class="flow-step-chip"><b>3</b>添加官方微信发给我们</span>
           </div>
           <div class="flow-steps-note">说明：本页仅在你的设备本地生成微信对接文案，<strong>不会自动上传或提交到网站收录</strong>，请复制后通过微信发给官方对接。</div>
@@ -4022,7 +3995,7 @@
         </div>
 
         <div class="qr-connect-card">
-          <strong style="font-size:14px;color:#111211;">微信扫码直连官方对接</strong>
+          <strong style="font-size:14px;color:var(--black);">微信扫码直连官方对接</strong>
           <button type="button" class="qr-zoom-btn" id="emQrZoomBtn" aria-label="点击放大官方微信二维码">
             <div class="qr-box">
               <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
@@ -4084,6 +4057,44 @@
 
   <div class="toast" id="appToast" role="status" aria-live="polite"></div>
 
+  <div hidden id="roleStore">      <!-- Section A: Restored 3-Role Interactive Workbench (选择你的角色) -->
+      <section class="roles-section" id="rolesSection" aria-label="三类角色对号入座">
+        <div class="container">
+          <div class="section-bar">
+            <h2>选择你的角色</h2>
+            <button type="button" class="section-bar-link" data-open-enterprise="enterprise">提交企业需求</button>
+          </div>
+
+          <div class="role-tabs-grid" role="tablist" aria-label="选择你的社群角色">
+            <button type="button" class="role-tab-card active" data-role="learner" role="tab" aria-selected="true">
+              <div class="role-tab-top">
+                <span class="role-tab-num">01 · 学习侧</span>
+                <span class="role-tab-badge">新手实践者</span>
+              </div>
+              <div class="role-tab-title">AI 好奇者 / 小白与学生</div>
+              <div class="role-tab-who">职场上班族、创业转型者、高校学生与想动手做成果的普通人</div>
+            </button>
+<button type="button" class="role-tab-card" data-role="tech" role="tab" aria-selected="false">
+              <div class="role-tab-top">
+                <span class="role-tab-num">02 · 技术侧</span>
+                <span class="role-tab-badge">技术解题人</span>
+              </div>
+              <div class="role-tab-title">技术从业者 / 开发者</div>
+              <div class="role-tab-who">AI 编程、自动化工作流、AI 视觉内容与企业流程改造实践者</div>
+            </button>
+<button type="button" class="role-tab-card" data-role="enterprise" role="tab" aria-selected="false">
+              <div class="role-tab-top">
+                <span class="role-tab-num">03 · 产业侧</span>
+                <span class="role-tab-badge">企业出题人</span>
+              </div>
+              <div class="role-tab-title">企业老板 / 业务负责人</div>
+              <div class="role-tab-who">东莞本地制造工厂、跨境外贸、电商零售与实体门店负责人</div>
+            </button>
+          </div>
+
+          <div class="role-workbench" id="roleWorkbench" aria-live="polite"></div>
+        </div>
+      </section></div>
   <script src="forge.js"></script><script src="data/resources.js"></script>
   <script>
     (function () {
@@ -4323,7 +4334,7 @@
          ====================================================== */
       let currentRoute = 'home';
       const ROUTE_TITLES = {
-        home: 'AI FORGE | 智造场 — 立足东莞，智造未来。',
+        home: 'AI FORGE | 智造场 | 立足东莞，智造未来。',
         resources: 'AI 资源库 — AI FORGE | 智造场',
         events: '活动与实践 — AI FORGE | 智造场',
         about: '关于我们 — AI FORGE | 智造场'
@@ -4346,10 +4357,8 @@
           history.replaceState(null, '', '#/resources' + suffix);
           return { page: 'resources', subId: segments[1] || '', params, action: '' };
         }
-        if (first === 'roles') {
-          history.replaceState(null, '', '#/' + suffix);
-          return { page: 'home', subId: '', params, action: 'scroll-roles' };
-        }
+        if (first === 'roles') return {page:'learn', subId:'15', params};
+        if (first === 'learn' && segments[1] === '33') return {page:'resources', subId:'', params};
         if (first === 'join') {
           history.replaceState(null, '', '#/' + suffix);
           return { page: 'home', subId: '', params, action: 'open-join' };
@@ -4375,7 +4384,17 @@
 
       function applyRoute() {
         const { page, subId, params, action } = parseHash();
-        const routeChanged = currentRoute !== page;
+        // A reader opened over a live list leaves that DOM and its filters intact.
+        if (readerOrigin && location.href === readerOrigin.href) {
+          const {trigger, y} = readerOrigin;
+          readerOrigin = null;
+          closeDialog(readerDrawer);
+          trigger?.focus({preventScroll:true});
+          window.scrollTo({top:y,behavior:'instant'});
+          return;
+        }
+        readerOrigin = null;
+        const routeChanged = currentRoute !== page || (!subId && page === 'home');
         currentRoute = page;
 
         document.title = ROUTE_TITLES[page] || ROUTE_TITLES.home;
@@ -4391,12 +4410,7 @@
 
         if (page === 'home') {
           resizeHeroCube();
-          if (action === 'scroll-roles') {
-            requestAnimationFrame(() => {
-              const targetEl = document.getElementById('rolesSection');
-              if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-          } else if (action === 'open-join') {
+          if (action === 'open-join') {
             requestAnimationFrame(() => openJoinModal());
           }
         } else if (page === 'resources') {
@@ -4439,7 +4453,7 @@
       }
 
       window.addEventListener('hashchange', applyRoute);
-      window.addEventListener('popstate', applyRoute);
+
 
       /* ======================================================
          2. COMPACT 3D PARTICLE CUBE ON HOME HERO
@@ -4715,7 +4729,7 @@
 
           <div class="rw-paper">
             <div>
-              <div class="rw-kicker" style="color:#C7390A;">你能拿到的真实价值</div>
+              <div class="rw-kicker" style="color:var(--accent-ink);">你能拿到的真实价值</div>
               <div class="rw-gain-list">
                 ${d.gains.map(g => `
                   <div class="rw-gain">
@@ -4772,7 +4786,7 @@
         const statCount = document.getElementById('homeStatResCount');
         if (statCount) statCount.textContent = `${RESOURCES.length} 项`;
         const allLink = document.getElementById('homeAllResLink');
-        if (allLink) allLink.textContent = `进入完整资源库（${RESOURCES.length} 项） →`;
+        if (allLink) allLink.textContent = `全部资料（${RESOURCES.length}）`;
 
         const homeFeatured = [
           ...RESOURCES.filter(r => r.featured),
@@ -4791,14 +4805,14 @@
               <div class="res-row-title">${escHtml(item.title)}</div>
               <div class="res-row-desc">${escHtml(item.summary)}</div>
             </div>
-            <span class="res-row-action">阅读 →</span>
+            <span class="res-row-action">阅读</span>
           </button>
         `).join('');
 
         listEl.querySelectorAll('[data-open-res]').forEach(btn => {
           btn.addEventListener('click', () => {
             const found = RESOURCES.find(r => r.id === btn.dataset.openRes);
-            if (found) openReaderDrawer(found, false);
+            if (found) openReaderDrawer(found, true, btn);
           });
         });
 
@@ -4808,7 +4822,7 @@
           <div class="feed-item">
             <div class="feed-meta">
               <span style="display:inline-flex;align-items:center;gap:5px;">
-                <span class="dot ${ev.kind === 'live' ? 'dot-green' : 'dot-orange'}"></span>
+
                 <span>${escHtml(ev.delivery_status_label)}</span>
               </span>
               <span class="mono">${escHtml(ev.category)}</span>
@@ -4986,7 +5000,7 @@
               </div>
               <div class="lib-item-foot">
                 <span>${escHtml((item.tags || []).slice(0, 2).map(t => '#' + t).join(' '))}</span>
-                <span style="color:var(--orange);font-weight:600;">打开阅读 →</span>
+                <span style="color:var(--orange);font-weight:600;">打开阅读</span>
               </div>
             </button>
           `).join('');
@@ -5010,7 +5024,7 @@
                   <span>${escHtml((item.tags || []).map(t => '#' + t).join(' '))}</span>
                 </div>
               </div>
-              <span class="res-row-action">打开阅读 →</span>
+              <span class="res-row-action">打开阅读</span>
             </button>
           `;
           }).join('');
@@ -5019,7 +5033,7 @@
         libItemsContainer.querySelectorAll('[data-open-res]').forEach(btn => {
           btn.addEventListener('click', () => {
             const target = items.find(r => r.id === btn.dataset.openRes);
-            if (target) openReaderDrawer(target, true);
+            if (target) openReaderDrawer(target, true, btn);
           });
         });
       }
@@ -5088,17 +5102,18 @@
       const readerTitle = document.getElementById('readerTitle');
       const readerBody = document.getElementById('readerBody');
 
-      document.getElementById('readerCloseBtn').addEventListener('click', () => {
-        closeDialog(readerDrawer);
-        if (window.location.hash.startsWith('#/resources/')) {
-          history.replaceState(null, '', '#/resources');
-        }
+      let readerOrigin = null;
+      document.addEventListener('click', e => {
+        const link = e.target.closest('a[href^="#/resources/"]');
+        if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const item = RESOURCES.find(r => r.id === decodeURIComponent(link.hash.slice(12)));
+        if (item) {e.preventDefault();openReaderDrawer(item,true,link)}
       });
-
+      document.getElementById('readerCloseBtn').onclick = () => closeDialog(readerDrawer);
       readerDrawer.addEventListener('close', () => {
-        if (window.location.hash.startsWith('#/resources/')) {
-          history.replaceState(null, '', '#/resources');
-        }
+        if (readerDrawer.open || !location.hash.startsWith('#/resources/')) return;
+        if (readerOrigin) history.back();
+        else history.replaceState(null, '', '#/resources');
       });
 
       document.getElementById('readerJoinBtn').addEventListener('click', () => {
@@ -5106,14 +5121,13 @@
         openJoinModal();
       });
 
-      function openReaderDrawer(item, syncHash) {
-        if (syncHash && currentRoute === 'resources') {
-          const targetHash = `#/resources/${item.id}`;
-          if (window.location.hash !== targetHash) {
-            history.pushState(null, '', targetHash);
-          }
+      function openReaderDrawer(item, syncHash, trigger = document.activeElement) {
+        const target = '#/resources/' + encodeURIComponent(item.id);
+        if (readerDrawer.open) history.replaceState(history.state, '', target);
+        else if (syncHash) {
+          readerOrigin = {href:location.href, y:scrollY, trigger};
+          history.pushState(null, '', target);
         }
-
         const det = item.detail || {};
         readerBadges.innerHTML = `
           ${accessBadgeHtml(item.access_level)}
@@ -5131,7 +5145,7 @@
           parts.push(`
             <div class="reader-volume-bar">
               <span><strong>真实内容体量：</strong>${escHtml(item.volume)}</span>
-              <span class="mono" style="font-size:11.5px;color:#FF9A76;">${escHtml(item.delivery_status_label)}</span>
+              <span class="mono" style="font-size:11.5px;color:var(--accent-light);">${escHtml(item.delivery_status_label)}</span>
             </div>
           `);
         }
@@ -5194,9 +5208,9 @@
                 <span>2. 新人上手指南</span>
                 <span>3. 进群交流答疑</span>
               </div>
-              <p style="font-size:12px;color:#555650;">添加官方微信备注「智造场」，确认身份后邀入智造场微信群领取资料并交流。</p>
+              <p style="font-size:12px;color:var(--paper-muted);">添加官方微信备注「智造场」，确认身份后邀入智造场微信群领取资料并交流。</p>
               <div>
-                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>查看官方微信二维码并加入 →</button>
+                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>查看官方微信二维码并加入</button>
               </div>
             </div>
           `);
@@ -5209,8 +5223,8 @@
               </div>
               <p>该智能体目前以思路框架形式公开，欢迎带着脱敏业务样本加入智造场社群与同城开发者共同打磨，或通过企业需求对接沟通定制试点。</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>加入社群一起共创 →</button>
-                <button type="button" class="btn btn-outline btn-sm" style="color:#111211;border-color:rgba(17,18,17,0.28);background:#FFFFFF;" data-reader-open-ent>企业需求对接</button>
+                <button type="button" class="btn btn-primary btn-sm" data-reader-open-join>加入社群一起共创</button>
+                <button type="button" class="btn btn-outline btn-sm" style="color:var(--black);border-color:rgba(17,18,17,0.28);background:var(--white);" data-reader-open-ent>企业需求对接</button>
               </div>
             </div>
           `);
@@ -5232,7 +5246,7 @@
                 ${related.map(rel => `
                   <button type="button" class="related-btn" data-rel-id="${escHtml(rel.id)}">
                     <span>${escHtml(rel.title)}</span>
-                    <span style="color:var(--ink-muted);font-size:12px;">阅读 →</span>
+                    <span style="color:var(--ink-muted);font-size:12px;">阅读</span>
                   </button>
                 `).join('')}
               </div>
@@ -5459,7 +5473,7 @@
         ecoCardTags.innerHTML = (target.services || []).map(t => `<span class="eco-tag">${escHtml(t)}</span>`).join('');
         ecoCardLinks.innerHTML = partners.length
           ? partners.map(p => `<button type="button" class="eco-link-chip" data-focus="${escHtml(p.id)}">${escHtml(p.name)}</button>`).join('')
-          : `<button type="button" class="eco-link-chip" data-eco-join>申请点亮图谱 →</button>`;
+          : `<button type="button" class="eco-link-chip" data-eco-join>申请点亮图谱</button>`;
 
         ecoCardLinks.querySelectorAll('[data-focus]').forEach(b => {
           b.addEventListener('click', () => focusEcoMember(b.dataset.focus));
@@ -6146,7 +6160,7 @@
             </div>
             ${actionHtml}
             <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.6;">${escHtml(ch.hint || '')}</p>
-            ${!bound ? `<button type="button" class="btn btn-outline btn-sm" id="socialFallbackWechat">先添加官方微信联系 →</button>` : ''}
+            ${!bound ? `<button type="button" class="btn btn-outline btn-sm" id="socialFallbackWechat">先添加官方微信联系</button>` : ''}
           </div>
         `;
 
@@ -6249,7 +6263,7 @@
             renderLibSidebar();
             renderLibItems();
             renderEvents();
-            applyRoute();
+            if (!readerOrigin) applyRoute();
           }
         });
       }

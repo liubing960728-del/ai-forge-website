@@ -1,14 +1,37 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>智造场 · 第一次用 AI</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用三道示例练习做汇报、整理消息和写通知，复制指令后逐步核对结果。"><title>智造场 · 第一次用 AI</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#f6f5ee;color:#172d29;font:16px/1.65 system-ui;max-width:1100px;padding:0 5% 60px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccc}b{font-size:20px}small{color:#49655c}h1{font-size:clamp(32px,5vw,62px);letter-spacing:-.05em;line-height:1.18;margin:36px 0 16px}input,button,textarea{font:inherit;padding:11px 16px;border:1px solid #b1bdb2;border-radius:10px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover,button[aria-pressed=true],.go{background:#ff844e;color:#183228;border-color:#ff844e}input{width:100%;margin:8px 0 14px}nav{justify-content:start}article{margin:22px 0;background:#191919;color:white;border-radius:20px;padding:clamp(18px,4vw,40px)}em{color:#ff844e;font-style:normal;font-weight:bold}h2{margin:8px 0;font-size:clamp(23px,3vw,32px)}article button{background:transparent;margin:6px 6px 6px 0}pre{font:inherit;white-space:pre-wrap;background:#303030;padding:16px;border-radius:12px}textarea{width:100%;height:160px;color:#172d29}summary{cursor:pointer;padding:10px 0}a{color:inherit}button:focus-visible,summary:focus-visible{outline:3px solid #f89454}footer{border-top:1px solid #ccc;padding-top:15px}
-@media(max-width:500px){header{padding:14px 0}h1{margin:22px 0 12px}body{font-size:15px}article{margin:14px 0}pre{padding:12px}input{margin:0 0 10px}} </style>
-<header><b>◈ 智造场　AI FORGE</b><small><a href="index.html#/learn/13">返回任务列表</a></small></header>
-<h1>第一次用 AI，<br>你想先做点什么？</h1>
-<p>选一件小事，跟着示例做。没有用过 AI 也可以开始。</p>
+:root{--paper:#f3f2ed;--ink:#111211;--accent:#ff541b;--warm:#ff855b;--line:#767671;--light:#fff;--panel:#272825;--font:system-ui,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--font)}
+header{background:var(--ink);color:var(--paper)}header>div,nav,.brand{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header>div,main{width:min(92%,1120px);margin:auto}header>div{padding:18px 0;justify-content:space-between}
+.brand{gap:9px;font-size:19px;font-weight:700}a{color:inherit}header a{text-decoration:none}header a:hover,em{color:var(--warm)}
+#practiceNav{font-size:14px}main{max-width:850px;padding:30px 0 60px}
+h1{font-size:clamp(31px,4vw,48px);letter-spacing:-.04em;line-height:1.2;margin:20px 0 12px}
+input,button,textarea{font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--light)}
+button,summary{cursor:pointer;font-weight:600}button[aria-pressed=true],.go{background:var(--accent);border-color:var(--accent)}
+button:hover,button:active{background:var(--warm);color:var(--ink)}input{width:100%;margin:8px 0 14px}
+#tabs{gap:8px}article{margin:22px 0;background:var(--ink);color:var(--paper);border-radius:16px;padding:clamp(18px,4vw,36px)}
+em{font-style:normal;font-weight:700}h2{margin:8px 0;font-size:clamp(22px,3vw,32px)}
+article button{margin:6px 6px 6px 0}pre{font:inherit;white-space:pre-wrap;background:var(--panel);padding:16px;border-radius:8px}textarea{width:100%;height:160px}
+summary{padding:10px 0}footer{border-top:1px solid var(--line);padding-top:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}article :focus-visible,header :focus-visible{outline-color:var(--paper)}
+@media(max-width:850px){#practiceNav{display:none}header>div{gap:6px}.brand{font-size:16px}header a{font-size:14px}#tabs button{padding:9px 4px;font-size:14px;flex:auto}main{padding-top:12px}}
+</style>
+<header><div><a class="brand" href="index.html#/"><img src="assets/logo.svg" width="30" height="33" alt="">AI FORGE | 智造场</a><nav id="practiceNav" aria-label="主导航"></nav><a href="index.html#/learn/all">全部栏目</a></div></header>
+<script src="forge.js"></script>
+<main><a id="backLink" href="index.html#/learn/13">返回任务列表</a>
+<h1>选一道 AI 练习</h1>
+<p>先看示例，再复制指令，最后核对结果。</p>
 <input type=search id=q aria-label="查找练习" placeholder="试试搜「汇报」「聊天记录」「通知」">
 <nav id=tabs></nav><div id=note role=status></div><article id=card></article>
 <footer><b>一起练习</b><p>向伙伴提问时，说清楚你想做什么、试过什么、卡在哪里。记得先去掉个人和客户信息。</p><details><summary>看看我是怎么提问的</summary>我想做一份 5 页汇报，照着示例试了，但每页都像长文章。怎样让 AI 每页只保留一个结论？</details></footer>
-<script>
+</main><script>
+const from=new URLSearchParams(location.hash.slice(1)).get('from')
+if(from && /^#\/learn\/\d+/.test(from)){
+ const back=document.getElementById('backLink')
+ back.href='index.html'+from
+ if(from.startsWith('#/learn/12'))back.textContent='返回搜索结果'
+}
 const data=[
 ['做 PPT','把一段话变成 5 页汇报大纲','汇报 演示 幻灯片 ppt','本周收到 20 条反馈，其中 8 条说找不到入口。下周准备改首页。','1　这周听到了什么 · 20 条反馈\n2　最具体的问题 · 8 条提到入口难找\n3　准备怎么改 · 调整首页\n4　什么时候开始 · 下周\n5　如何验证效果 · 待确认','请整理成 5 页汇报大纲，每页一个标题、一句要点。没有提供的信息写“待确认”，不要虚构数据。','页数是 5 页吗？数字和原文一致吗？','每页只保留一个结论，用不超过 20 个字表达。'],
 ['整理消息','把聊天记录整理成待办清单','微信 会议 记录 待办 清单','小林周三订场地。海报周五前定稿，谁做还没定。','订场地｜小林｜周三\n海报定稿｜待确认｜周五前','请按任务、负责人、截止时间整理成表格，未说明的地方写待确认。','海报的负责人有没有被凭空补上？','请逐条引用原文，核对每个负责人。'],
@@ -16,11 +39,11 @@ const data=[
 let i=Number(location.search.slice(1))||0;if(![0,1,2].includes(i))i=0;let done=new Set;try{done=new Set(JSON.parse(localStorage.forgePractice||'[]'))}catch{}
 function draw(step=0){let [a,b,c,d,e,f,g,h]=data[i];tabs.innerHTML=data.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="choose('+j+')">'+(done.has(j)?'✓ ':'')+name+'</button>').join('')
 card.innerHTML='<em>0'+(step+1)+' / 03　'+['看示例','跟着做','检查结果'][step]+'</em><h2>'+b+'</h2>'+[
-'<p>原始素材　·　'+d+'</p>示例效果<pre>'+e+'</pre><button class=go onclick="draw(1)">用这份素材试试 →</button>',
-'<p>复制下面这段话，打开你常用的 AI 对话工具，粘贴并发送。拿到回复后回到这里。</p><textarea readonly id=promptText>'+f+'\n\n'+d+'</textarea><button class=go onclick="copyIt(this)">复制指令和素材</button><button onclick="draw(2)">我拿到回复了 →</button><details><summary>还没有用过 AI 工具？</summary>可以打开 <a href="https://www.doubao.com/" target=_blank rel=noopener>豆包 ↗</a>，按页面提示进入对话。练习只需发送上方示例，无需提供个人资料。</details><button onclick="draw()">上一步</button>',
+'<p>原始素材<br>'+d+'</p>示例效果<pre>'+e+'</pre><button class=go onclick="draw(1)">用这份素材试试</button>',
+'<p>复制下面这段话，打开你常用的 AI 对话工具，粘贴并发送。拿到回复后回到这里。</p><textarea readonly id=promptText>'+f+'\n\n'+d+'</textarea><button class=go onclick="copyIt(this)">复制指令和素材</button><button onclick="draw(2)">我拿到回复了</button><details><summary>还没有用过 AI 工具？</summary>可以打开 <a href="https://www.doubao.com/" target=_blank rel=noopener>豆包 ↗</a>，按页面提示进入对话。练习只需发送上方示例，无需提供个人资料。</details><button onclick="draw()">上一步</button>',
 '<p>'+g+'</p><pre>'+e+'</pre><details><summary>结果不理想？试着追问一句</summary>'+h+'</details><button class=go onclick="finish()">我做到了 ✓</button><button onclick="draw(1)">返回练习</button>'][step];card.querySelector('h2').tabIndex=-1;if(step)card.querySelector('h2').focus()}
 function choose(j){i=j;q.value=note.textContent='';draw()}
 async function copyIt(btn){try{await navigator.clipboard.writeText(promptText.value);btn.textContent='已复制，去 AI 对话框粘贴'}catch{promptText.select();btn.textContent='已选中，请手动复制'}}
-function finish(){done.add(i);try{localStorage.forgePractice=JSON.stringify([...done])}catch{}draw();card.innerHTML='<em>已完成 '+done.size+' / 3</em><h2>你已经能用 AI '+data[i][0]+'了。</h2><p>再试一次，把示例换成自己的脱敏素材。</p><button onclick="draw(1)">再练一次</button><button class=go onclick="choose((i+1)%3)">试试'+data[(i+1)%3][0]+' →</button>'}
+function finish(){done.add(i);try{localStorage.forgePractice=JSON.stringify([...done])}catch{}draw();card.innerHTML='<em>已完成 '+done.size+' / 3</em><h2>你已经能用 AI '+data[i][0]+'了。</h2><p>再试一次，把示例换成自己的脱敏素材。</p><button onclick="draw(1)">再练一次</button><button class=go onclick="choose((i+1)%3)">试试'+data[(i+1)%3][0]+'</button>'}
 q.oninput=()=>{let v=q.value.trim().toLowerCase(),j=data.findIndex(x=>x.slice(0,3).join('').toLowerCase().includes(v));note.textContent=j<0?'暂时没有这项练习，可以先试试下面的示例。':'';if(j>=0)i=j;draw()};draw()
 </script></html>
