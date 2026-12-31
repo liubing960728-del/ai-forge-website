@@ -60,12 +60,13 @@
       "shortName": "官方微信",
       "icon": "wechat_personal",
       "status": "active",
-      "handle": "AI FORGE | 智造场 官方对接",
+      "handle": "AI FORGE | 智造场 官方对接（微信号：RHAI0608）",
+      "wechatId": "RHAI0608",
       "searchKeyword": "智造场",
       "url": "",
       "qrImage": "assets/wechat-qr.jpg",
       "tagline": "社群入群对接、企业真题合作与开发者共建联系",
-      "hint": "微信扫码或长按识别二维码添加好友，发送关键词「智造场」与你的身份/需求，由工作人员对接邀请加入社群交流。"
+      "hint": "微信扫码、长按或保存二维码后用微信扫一扫相册选图，或直接复制微信号「RHAI0608」添加好友，备注「智造场」与你的身份/需求，由工作人员对接邀请加入社群交流。"
     },
     {
       "id": "github",

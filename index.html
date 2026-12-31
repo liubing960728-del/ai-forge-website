@@ -2896,14 +2896,15 @@
       left: 50%;
       bottom: 24px;
       transform: translateX(-50%) translateY(14px);
-      z-index: 120;
-      padding: 9px 16px;
+      z-index: 220;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: var(--black);
+      background: #171817;
       color: #FFFFFF;
-      border: 1px solid var(--orange-border);
+      border: 1.5px solid var(--orange);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -2914,6 +2915,199 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* New UX Components (Damon review fixes #1–#15) */
+    .btn-copied {
+      background: #1F7A4D !important;
+      border-color: #29A366 !important;
+      color: #FFFFFF !important;
+    }
+
+    .flow-steps-bar {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 84, 27, 0.08);
+      border: 1px solid rgba(255, 84, 27, 0.26);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-steps-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .flow-step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .flow-step-chip b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    .flow-steps-note {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .context-banner {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-strong);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .context-banner strong {
+      color: #FF926A;
+    }
+
+    .privacy-warn-box {
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: rgba(245, 176, 65, 0.12);
+      border: 1px solid rgba(245, 176, 65, 0.42);
+      color: #FAD390;
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .qr-connect-card {
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--black);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .qr-zoom-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: zoom-in;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    .qr-zoom-btn .qr-box {
+      width: 224px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .qr-zoom-btn:hover .qr-box {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .qr-zoom-hint {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #C7390A;
+    }
+
+    .qr-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .qr-actions-row .btn {
+      min-height: 38px;
+    }
+
+    .qr-mobile-guide {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    .qr-connect-card .qr-mobile-guide {
+      color: #4D4F4A;
+    }
+
+    .qr-connect-card .btn-outline {
+      color: #111211;
+      border-color: rgba(17, 18, 17, 0.24);
+      background: #FFFFFF;
+    }
+
+    .qr-connect-card .btn-outline:hover {
+      border-color: #111211;
+      background: #F4F3EE;
+    }
+
+    .qr-lightbox-box {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--line-strong);
+    }
+
+    .qr-lightbox-box img {
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .section-highlight {
+      border-radius: 10px;
+      outline: 2px solid var(--orange);
+      outline-offset: 6px;
+      transition: outline-color 0.35s ease;
+    }
+
+    .eco-connect-wrap {
+      margin-top: 12px;
+    }
+
+    .eco-connect-btn {
+      width: 100%;
+      min-height: 40px;
+      font-size: 12.5px;
     }
 
     /* ======================================================
@@ -3642,6 +3836,10 @@
                 <div class="eco-tags" id="ecoCardTags"></div>
               </div>
 
+              <div class="eco-connect-wrap" id="ecoConnectWrap" hidden>
+                <button type="button" class="btn btn-primary eco-connect-btn" id="ecoConnectBtn"></button>
+              </div>
+
               <div>
                 <div class="eco-mini-label">关联共创伙伴</div>
                 <div class="eco-links" id="ecoCardLinks"></div>
@@ -3748,26 +3946,35 @@
         <h3 id="joinModalTitle">加入 AI FORGE | 智造场</h3>
         <button type="button" class="modal-close-btn" data-close-modal="joinModal">关闭</button>
       </div>
-      <div class="modal-body">
-        <div class="qr-box">
-          <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
+      <div class="modal-body" id="joinModalBody">
+        <div class="qr-connect-card">
+          <button type="button" class="qr-zoom-btn" id="joinQrZoomBtn" aria-label="点击放大官方微信二维码">
+            <div class="qr-box">
+              <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
+            </div>
+            <span class="qr-zoom-hint">点击二维码放大查看 ⤢</span>
+          </button>
+          <div class="qr-actions-row">
+            <a href="assets/wechat-qr.jpg" download="AI-FORGE-官方微信二维码.jpg" class="btn btn-outline btn-sm">保存二维码图片</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-wxid>复制微信号：RHAI0608</button>
+          </div>
+          <p class="qr-mobile-guide">
+            手机端：保存图片 → 打开微信 → 扫一扫 → 右下角相册选图；或直接复制微信号 <strong>RHAI0608</strong> 添加，备注<strong>「智造场」</strong>。
+          </p>
         </div>
-        <p style="text-align:center;font-size:13px;color:var(--ink-secondary);line-height:1.6;">
-          微信扫码或长按识别添加官方微信，备注<strong>「智造场」</strong>。<br />
-          工作人员确认你的身份与关注方向后，<strong>单独邀请加入智造场微信群</strong>。
-        </p>
         <div class="reader-member-callout">
           <strong>入群即享 · 社群核心权益与资料包</strong>
           1. 14.6 万字+ 4 份深度实战原稿 + 短剧漫剧 63 份技能包与流程图<br />
           2. 《智造场新人上手指南与学习地图》<br />
           3. 社群微信群日常交流答疑 + 行业白盒/智能体蓝图与线下活动优先共创
         </div>
-        <div>
+        <div id="joinIntroSection">
           <div style="font-size:12px;font-weight:700;margin-bottom:6px;">选择身份与方向，一键生成自我介绍：</div>
           <div class="pill-group" id="joinRolePills" style="margin-bottom:6px;">
             <button type="button" class="pill-opt active" data-jrole="企业主/业务负责人">企业主</button>
             <button type="button" class="pill-opt" data-jrole="开发者/技术实践者">开发者</button>
             <button type="button" class="pill-opt" data-jrole="AI 学习实践者">AI 实践者</button>
+            <button type="button" class="pill-opt" data-jrole="零基础学习者">零基础学习者</button>
           </div>
           <div class="pill-group" id="joinTopicPills" style="margin-bottom:8px;">
             <button type="button" class="pill-opt active" data-jtopic="制造业应用">制造业</button>
@@ -3786,7 +3993,7 @@
   </dialog>
 
   <!-- ======================================================
-       MODAL: ENTERPRISE DEMAND / DEVELOPER CO-BUILD
+       MODAL: ENTERPRISE DEMAND / DEVELOPER CO-BUILD / PARTNER CONNECT
        ====================================================== -->
   <dialog class="app-modal" id="enterpriseModal" aria-labelledby="enterpriseModalTitle">
     <div class="modal-shell">
@@ -3794,14 +4001,28 @@
         <h3 id="enterpriseModalTitle">企业需求对接 / 开发者共建</h3>
         <button type="button" class="modal-close-btn" data-close-modal="enterpriseModal">关闭</button>
       </div>
-      <div class="modal-body">
-        <div class="modal-tabs" role="tablist">
+      <div class="modal-body" id="enterpriseModalBody">
+        <div class="flow-steps-bar" aria-label="对接流程">
+          <div class="flow-steps-row">
+            <span class="flow-step-chip"><b>1</b>填写生成微信对接卡</span>
+            <span aria-hidden="true" style="color:var(--ink-muted);">→</span>
+            <span class="flow-step-chip"><b>2</b>一键复制文案</span>
+            <span aria-hidden="true" style="color:var(--ink-muted);">→</span>
+            <span class="flow-step-chip"><b>3</b>添加官方微信发给我们</span>
+          </div>
+          <div class="flow-steps-note">说明：本页仅在你的设备本地生成微信对接文案，<strong>不会自动上传或提交到网站收录</strong>，请复制后通过微信发给官方对接。</div>
+        </div>
+
+        <div class="modal-tabs" id="emModeTabs" role="tablist">
           <button type="button" class="modal-tab-btn active" data-emmode="enterprise" role="tab" aria-selected="true">企业需求对接（出题）</button>
           <button type="button" class="modal-tab-btn" data-emmode="developer" role="tab" aria-selected="false">开发者 / 议题共建（解题）</button>
         </div>
 
-        <div class="form-field">
+        <div class="context-banner" id="emContextBanner" hidden></div>
+
+        <div class="form-field" id="emSceneField">
           <label for="emSceneSelect" id="emSceneLabel">所属行业或业务方向</label>
+          <div class="pill-group" id="emSceneChoicePills" style="margin-bottom:6px;" hidden></div>
           <select id="emSceneSelect" class="form-control">
             <option value="制造业与工厂提效">制造业与工厂提效</option>
             <option value="电商视觉与商品页">电商视觉与商品页</option>
@@ -3812,31 +4033,69 @@
           </select>
         </div>
 
+        <div class="form-field" id="emDevIntentField" hidden>
+          <label>期待事项（决定对接卡里的期望描述）</label>
+          <div class="pill-group" id="emIntentPills">
+            <button type="button" class="pill-opt active" data-emintent="enterprise_match">找企业项目对接</button>
+            <button type="button" class="pill-opt" data-emintent="cobuild">参与议题与开源共建</button>
+          </div>
+        </div>
+
         <div class="form-field">
-          <label for="emSummaryInput" id="emSummaryLabel">简述脱敏需求或共创方向（请勿填手机号或敏感报价）</label>
+          <label for="emSummaryInput" id="emSummaryLabel">简述业务需求或痛点（请先去掉客户名、手机号与内部报价）</label>
           <textarea id="emSummaryInput" class="form-control form-textarea" placeholder="例如：我们是东莞本地制造企业，希望探索报价单参数核对与资料整理提效。"></textarea>
         </div>
 
         <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:5px;">自动生成的脱敏对接卡（复制后微信发送即可）：</div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:5px;">生成微信对接卡（复制后发给官方微信）：</div>
+          <div class="privacy-warn-box">提示：内容会原样复制，系统<strong>不会自动隐藏隐私</strong>。复制发送前，请先自行去掉客户信息、手机号和内部报价。</div>
           <div class="preview-box" id="emPreviewCard"></div>
         </div>
 
-        <div class="qr-inline-card">
-          <div class="qr-thumb">
-            <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
+        <div class="qr-connect-card">
+          <strong style="font-size:14px;color:#111211;">微信扫码直连官方对接</strong>
+          <button type="button" class="qr-zoom-btn" id="emQrZoomBtn" aria-label="点击放大官方微信二维码">
+            <div class="qr-box">
+              <img src="assets/wechat-qr.jpg" alt="AI FORGE | 智造场官方微信二维码" />
+            </div>
+            <span class="qr-zoom-hint">点击二维码放大查看 ⤢</span>
+          </button>
+          <div class="qr-actions-row">
+            <a href="assets/wechat-qr.jpg" download="AI-FORGE-官方微信二维码.jpg" class="btn btn-outline btn-sm">保存二维码图片</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-wxid>复制微信号：RHAI0608</button>
           </div>
-          <div>
-            <strong style="display:block;font-size:14px;margin-bottom:3px;color:#111211;">微信扫码直连对接</strong>
-            <p style="font-size:12.5px;color:#4D4F4A;line-height:1.55;">
-              扫码添加官方微信，发送上方脱敏对接卡即可安排初步沟通与本地实战伙伴匹配。
-            </p>
-          </div>
+          <p class="qr-mobile-guide">
+            同一部手机：保存图片 → 打开微信 → 扫一扫 → 右下角相册选图，或直接复制微信号 <strong>RHAI0608</strong> 添加好友并发送上方对接卡。
+          </p>
         </div>
       </div>
       <div class="modal-foot">
-        <button type="button" class="btn btn-primary btn-sm" id="emCopyBtn">一键复制脱敏对接卡</button>
+        <button type="button" class="btn btn-primary btn-sm" id="emCopyBtn">一键复制微信对接卡</button>
         <a href="https://github.com/liubing960728-del/ai-forge-website" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub 开源共建 ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================
+       MODAL: QR LIGHTBOX (FULLSCREEN ZOOM)
+       ====================================================== -->
+  <dialog class="app-modal modal-narrow" id="qrLightboxModal" aria-labelledby="qrLightboxTitle">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <h3 id="qrLightboxTitle">二维码放大预览</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="qrLightboxModal">关闭</button>
+      </div>
+      <div class="modal-body" style="align-items:center;">
+        <div class="qr-lightbox-box">
+          <img id="qrLightboxImg" src="assets/wechat-qr.jpg" alt="二维码放大预览" />
+        </div>
+        <div class="qr-actions-row">
+          <a id="qrLightboxDownload" href="assets/wechat-qr.jpg" download="AI-FORGE-官方微信二维码.jpg" class="btn btn-primary btn-sm">保存二维码图片</a>
+          <button type="button" class="btn btn-outline btn-sm" id="qrLightboxCopyWxBtn" hidden>复制微信号：RHAI0608</button>
+        </div>
+        <p class="qr-mobile-guide" id="qrLightboxGuide">
+          手机端请保存图片或长按识别 → 打开微信 → 扫一扫 → 右下角相册选图。
+        </p>
       </div>
     </div>
   </dialog>
@@ -3880,11 +4139,17 @@
         return typeof url === 'string' && /^https:\/\//i.test(url.trim());
       }
 
+      const OFFICIAL_WECHAT_ID = 'RHAI0608';
+      const copyBtnTimers = new WeakMap();
+
       function showToast(msg) {
+        const openDialogs = Array.from(document.querySelectorAll('dialog[open]'));
+        const host = openDialogs.length ? openDialogs[openDialogs.length - 1] : document.body;
+        if (toastEl.parentNode !== host) host.appendChild(toastEl);
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
       function fallbackCopy(text) {
@@ -3901,7 +4166,7 @@
         return ok;
       }
 
-      async function copyText(text, msg) {
+      async function copyText(text, msg, triggerBtn) {
         let ok = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3910,6 +4175,16 @@
           }
         } catch (e) {}
         if (!ok) ok = fallbackCopy(text);
+        if (triggerBtn) {
+          if (!triggerBtn.dataset.origText) triggerBtn.dataset.origText = triggerBtn.textContent;
+          clearTimeout(copyBtnTimers.get(triggerBtn));
+          triggerBtn.textContent = ok ? '✓ 已复制' : '请手动复制';
+          if (ok) triggerBtn.classList.add('btn-copied');
+          copyBtnTimers.set(triggerBtn, setTimeout(() => {
+            triggerBtn.textContent = triggerBtn.dataset.origText;
+            triggerBtn.classList.remove('btn-copied');
+          }, 2200));
+        }
         showToast(ok ? (msg || '已复制到剪贴板') : '复制失败，请手动选中复制');
       }
 
@@ -3920,7 +4195,49 @@
         } else {
           dlg.setAttribute('open', '');
         }
+        const resetScroll = () => {
+          dlg.scrollTop = 0;
+          dlg.querySelectorAll('.modal-body, .reader-body').forEach(el => { el.scrollTop = 0; });
+        };
+        resetScroll();
+        requestAnimationFrame(resetScroll);
       }
+
+      const qrLightboxModal = document.getElementById('qrLightboxModal');
+      const qrLightboxTitle = document.getElementById('qrLightboxTitle');
+      const qrLightboxImg = document.getElementById('qrLightboxImg');
+      const qrLightboxDownload = document.getElementById('qrLightboxDownload');
+      const qrLightboxCopyWxBtn = document.getElementById('qrLightboxCopyWxBtn');
+      const qrLightboxGuide = document.getElementById('qrLightboxGuide');
+
+      function openQrLightbox({ src, title, filename, wechatId, guide }) {
+        qrLightboxTitle.textContent = title || '二维码放大预览';
+        qrLightboxImg.src = src;
+        qrLightboxImg.alt = title || '二维码放大预览';
+        qrLightboxDownload.href = src;
+        qrLightboxDownload.download = filename || 'AI-FORGE-二维码.jpg';
+        if (wechatId) {
+          qrLightboxCopyWxBtn.hidden = false;
+          qrLightboxCopyWxBtn.dataset.origText = `复制微信号：${wechatId}`;
+          qrLightboxCopyWxBtn.textContent = `复制微信号：${wechatId}`;
+          qrLightboxCopyWxBtn.dataset.wxid = wechatId;
+        } else {
+          qrLightboxCopyWxBtn.hidden = true;
+        }
+        qrLightboxGuide.textContent = guide || '手机端请保存图片或长按识别 → 打开微信 → 扫一扫 → 右下角相册选图。';
+        openDialog(qrLightboxModal);
+      }
+
+      qrLightboxCopyWxBtn.addEventListener('click', () => {
+        const id = qrLightboxCopyWxBtn.dataset.wxid || OFFICIAL_WECHAT_ID;
+        copyText(id, `微信号「${id}」已复制`, qrLightboxCopyWxBtn);
+      });
+
+      document.querySelectorAll('[data-copy-wxid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyText(OFFICIAL_WECHAT_ID, `官方微信号「${OFFICIAL_WECHAT_ID}」已复制`, btn);
+        });
+      });
 
       function closeDialog(dlg) {
         if (!dlg) return;
@@ -4115,10 +4432,22 @@
         } else if (page === 'resources') {
           const qScene = params.get('scene');
           const qTier = params.get('tier');
+          const qReset = params.get('reset') === '1';
           let changed = false;
-          if (qScene && SCENES.includes(qScene)) { libState.scene = qScene; changed = true; }
-          const normTier = qTier === 'member_199' ? 'member' : qTier;
-          if (normTier && ['all', 'public', 'member', 'member_blueprint'].includes(normTier)) { libState.tier = normTier; changed = true; }
+          if (qReset || qScene || qTier) {
+            libState.query = '';
+            libSearchInput.value = '';
+            libSearchClear.classList.remove('visible');
+            libState.type = 'all';
+            libState.difficulty = '全部难度';
+            libState.status = '全部状态';
+            diffFilterSelect.value = '全部难度';
+            statusFilterSelect.value = '全部状态';
+            libState.scene = (qScene && SCENES.includes(qScene)) ? qScene : '全部场景';
+            const normTier = qTier === 'member_199' ? 'member' : qTier;
+            libState.tier = (normTier && ['all', 'public', 'member', 'member_blueprint'].includes(normTier)) ? normTier : 'all';
+            changed = true;
+          }
           if (changed) { renderTierTabs(); renderLibSidebar(); renderLibItems(); }
           if (subId) {
             const target = RESOURCES.find(r => r.id === subId);
@@ -4396,7 +4725,7 @@
         const d = ROLES_DATA[key] || ROLES_DATA.enterprise;
         let ctaHtml = '';
         if (d.ctaType === 'resources') {
-          ctaHtml = `<a href="#/resources?tier=public" class="btn btn-primary" style="width:100%;">${escHtml(d.ctaLabel)}</a>`;
+          ctaHtml = `<a href="#/resources?tier=public&scene=${encodeURIComponent('新手入门')}&reset=1" class="btn btn-primary" style="width:100%;">${escHtml(d.ctaLabel)}</a>`;
         } else {
           ctaHtml = `<button type="button" class="btn btn-primary" style="width:100%;" data-rw-cta="${d.ctaType}">${escHtml(d.ctaLabel)}</button>`;
         }
@@ -4981,7 +5310,9 @@
           const det = ev.detail || {};
           let actionHtml = '';
           if (det.action_type === 'enterprise' || det.action_type === 'developer') {
-            actionHtml = `<button type="button" class="btn btn-outline btn-sm" data-ev-enterprise="${det.action_type}" data-ev-topic="${escHtml(ev.title)}">${escHtml(det.action_label || '参与共创 →')}</button>`;
+            const scDefault = det.scene_default || '';
+            const scChoices = Array.isArray(det.scene_choices) ? det.scene_choices.join('|') : '';
+            actionHtml = `<button type="button" class="btn btn-outline btn-sm" data-ev-enterprise="${det.action_type}" data-ev-topic="${escHtml(ev.title)}" data-ev-scene="${escHtml(scDefault)}" data-ev-choices="${escHtml(scChoices)}">${escHtml(det.action_label || '参与共创 →')}</button>`;
           } else if (det.action_type === 'join') {
             actionHtml = `<button type="button" class="btn btn-primary btn-sm" data-ev-join>${escHtml(det.action_label || '进群关注 →')}</button>`;
           } else if (det.action_type === 'route') {
@@ -5013,7 +5344,14 @@
         }).join('');
 
         eventsTimeline.querySelectorAll('[data-ev-enterprise]').forEach(btn => {
-          btn.addEventListener('click', () => openEnterpriseModal(btn.dataset.evEnterprise, btn.dataset.evTopic));
+          btn.addEventListener('click', () => {
+            const choices = btn.dataset.evChoices ? btn.dataset.evChoices.split('|').filter(Boolean) : [];
+            openEnterpriseModal(btn.dataset.evEnterprise, {
+              eventTitle: btn.dataset.evTopic,
+              sceneDefault: btn.dataset.evScene || '',
+              sceneChoices: choices
+            });
+          });
         });
         eventsTimeline.querySelectorAll('[data-ev-join]').forEach(btn => {
           btn.addEventListener('click', () => openJoinModal());
@@ -5136,6 +5474,19 @@
           ecoCardBio.textContent = `当前「${ECO_GROUP_LABELS[ecoFilter]}」方向开放招募首批公开展示伙伴，欢迎带着真实业务问题或实操热情加入。`;
         } else {
           ecoCardBio.textContent = target.bio || '';
+        }
+
+        const ecoConnectWrap = document.getElementById('ecoConnectWrap');
+        const ecoConnectBtn = document.getElementById('ecoConnectBtn');
+        if (ecoConnectWrap && ecoConnectBtn) {
+          if (target.id !== 'hub') {
+            ecoConnectWrap.hidden = false;
+            ecoConnectBtn.textContent = `请官方微信帮我对接「${target.name}」→`;
+            ecoConnectBtn.onclick = () => openEnterpriseModal('enterprise', { partner: target });
+          } else {
+            ecoConnectWrap.hidden = true;
+            ecoConnectBtn.onclick = null;
+          }
         }
 
         ecoCardTags.innerHTML = (target.services || []).map(t => `<span class="eco-tag">${escHtml(t)}</span>`).join('');
@@ -5383,41 +5734,112 @@
          8. JOIN & ENTERPRISE MODALS
          ====================================================== */
       let joinRole = '企业主/业务负责人', joinTopic = '制造业应用';
+      let joinRoleManuallyPicked = false;
+      let joinModalReviewed = false;
       const joinModal = document.getElementById('joinModal');
+      const joinModalBody = document.getElementById('joinModalBody');
+      const joinIntroSection = document.getElementById('joinIntroSection');
       const joinIntroPreview = document.getElementById('joinIntroPreview');
+      const joinCopyBtn = document.getElementById('joinCopyBtn');
+
+      function isJoinIntroVisible() {
+        const bodyRect = joinModalBody.getBoundingClientRect();
+        const secRect = joinIntroSection.getBoundingClientRect();
+        return secRect.top < bodyRect.bottom - 36;
+      }
+
+      function updateJoinCopyBtnLabel() {
+        if (!joinCopyBtn) return;
+        const needReview = !joinModalReviewed && !isJoinIntroVisible();
+        const label = needReview ? '先选身份并预览介绍 ↓' : '一键复制入群自我介绍';
+        joinCopyBtn.dataset.origText = label;
+        if (!joinCopyBtn.classList.contains('btn-copied')) {
+          joinCopyBtn.textContent = label;
+        }
+      }
+
+      function syncJoinRolePills() {
+        document.querySelectorAll('[data-jrole]').forEach(b => {
+          b.classList.toggle('active', b.dataset.jrole === joinRole);
+        });
+      }
 
       function updateJoinIntro() {
+        if (joinRole === '零基础学习者') {
+          joinIntroPreview.textContent = `智造场｜你好！我是「零基础学习者」，重点关注「${joinTopic}」。我刚开始学 AI，想进群领取新手指南，跟着做练习！`;
+          return;
+        }
         const goals = {
           '企业主/业务负责人': '我有实际业务提效需求，希望先用脱敏样本沟通可验证小试点',
           '开发者/技术实践者': '我有 AI 编程或工作流实践经验，想对接本地场景并参与共创',
           'AI 学习实践者': '想领取脱敏实战资料包和新人上手指南，跟着真题动手实操'
         };
-        joinIntroPreview.textContent = `智造场｜你好！我以「${joinRole}」身份关注 AI FORGE | 智造场，重点关注「${joinTopic}」。${goals[joinRole]}。希望能加入智造场社群，和大家一起交流实战并领取精选资料包！`;
+        joinIntroPreview.textContent = `智造场｜你好！我以「${joinRole}」身份关注 AI FORGE | 智造场，重点关注「${joinTopic}」。${goals[joinRole] || ''}。希望能加入智造场社群，和大家一起交流实战并领取精选资料包！`;
       }
 
       document.querySelectorAll('[data-jrole]').forEach(btn => {
         btn.addEventListener('click', () => {
           joinRole = btn.dataset.jrole;
-          document.querySelectorAll('[data-jrole]').forEach(b => b.classList.toggle('active', b === btn));
+          joinRoleManuallyPicked = true;
+          joinModalReviewed = true;
+          syncJoinRolePills();
           updateJoinIntro();
+          updateJoinCopyBtnLabel();
         });
       });
 
       document.querySelectorAll('[data-jtopic]').forEach(btn => {
         btn.addEventListener('click', () => {
           joinTopic = btn.dataset.jtopic;
+          joinModalReviewed = true;
           document.querySelectorAll('[data-jtopic]').forEach(b => b.classList.toggle('active', b === btn));
+          if (joinTopic === '新手零基础起步' && joinRole === '企业主/业务负责人' && !joinRoleManuallyPicked) {
+            joinRole = '零基础学习者';
+            syncJoinRolePills();
+            showToast('已为你自动切换为「零基础学习者」身份');
+          }
           updateJoinIntro();
+          updateJoinCopyBtnLabel();
         });
       });
 
-      document.getElementById('joinCopyBtn').addEventListener('click', () => {
-        copyText(joinIntroPreview.textContent, '入群自我介绍已复制，扫码即可发送');
+      joinModalBody.addEventListener('scroll', () => {
+        if (!joinModalReviewed && isJoinIntroVisible()) {
+          joinModalReviewed = true;
+          updateJoinCopyBtnLabel();
+        }
+      }, { passive: true });
+
+      joinCopyBtn.addEventListener('click', () => {
+        if (!joinModalReviewed && !isJoinIntroVisible()) {
+          joinIntroSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          joinIntroSection.classList.add('section-highlight');
+          setTimeout(() => joinIntroSection.classList.remove('section-highlight'), 1400);
+          joinModalReviewed = true;
+          updateJoinCopyBtnLabel();
+          showToast('请先确认身份和方向，再点一次即可复制');
+          return;
+        }
+        copyText(joinIntroPreview.textContent, '入群自我介绍已复制，加微信即可发送', joinCopyBtn);
+      });
+
+      document.getElementById('joinQrZoomBtn').addEventListener('click', () => {
+        openQrLightbox({
+          src: 'assets/wechat-qr.jpg',
+          title: 'AI FORGE | 智造场 官方微信二维码',
+          filename: 'AI-FORGE-官方微信二维码.jpg',
+          wechatId: OFFICIAL_WECHAT_ID
+        });
       });
 
       function openJoinModal() {
+        joinModalReviewed = false;
         updateJoinIntro();
         openDialog(joinModal);
+        requestAnimationFrame(() => {
+          if (isJoinIntroVisible()) joinModalReviewed = true;
+          updateJoinCopyBtnLabel();
+        });
       }
 
       document.querySelectorAll('[data-open-join]').forEach(btn => {
@@ -5425,55 +5847,249 @@
       });
 
       const enterpriseModal = document.getElementById('enterpriseModal');
+      const enterpriseModalTitle = document.getElementById('enterpriseModalTitle');
+      const emModeTabs = document.getElementById('emModeTabs');
+      const emContextBanner = document.getElementById('emContextBanner');
+      const emSceneField = document.getElementById('emSceneField');
       const emSceneLabel = document.getElementById('emSceneLabel');
+      const emSceneChoicePills = document.getElementById('emSceneChoicePills');
       const emSceneSelect = document.getElementById('emSceneSelect');
+      const emDevIntentField = document.getElementById('emDevIntentField');
       const emSummaryLabel = document.getElementById('emSummaryLabel');
       const emSummaryInput = document.getElementById('emSummaryInput');
       const emPreviewCard = document.getElementById('emPreviewCard');
-      let emMode = 'enterprise';
+      const emCopyBtn = document.getElementById('emCopyBtn');
 
-      function updateEnterpriseCard() {
-        const scene = emSceneSelect.value;
-        const custom = emSummaryInput.value.trim();
-        if (emMode === 'enterprise') {
-          emSceneLabel.textContent = '所属行业或业务方向';
-          emSummaryLabel.textContent = '简述脱敏需求或痛点（请勿填手机号或敏感报价）';
-          emPreviewCard.textContent = `【AI FORGE｜企业需求对接】\n所属方向：${scene}\n脱敏需求：${custom || '希望结合脱敏业务样本沟通 1–2 周可验证的 AI 提效小试点。'}\n期待事项：安排初步需求梳理与本地实战伙伴匹配。`;
-        } else {
-          emSceneLabel.textContent = '擅长技术或共创方向';
-          emSummaryLabel.textContent = '简述技术特长或拟共创议题（请保持脱敏）';
-          emPreviewCard.textContent = `【AI FORGE｜开发者与议题共建】\n共创方向：${scene}\n自我说明：${custom || '具备 AI 编程/工作流实操经验，希望参与真实业务解题或白盒案例沉淀。'}\n期待事项：了解近期筹备议题与开源共建入口。`;
+      let emContext = 'normal'; // 'normal' | 'event' | 'partner'
+      let emMode = 'enterprise';
+      const emDrafts = {
+        enterprise: { scene: '制造业与工厂提效', summary: '' },
+        developer: { scene: 'AI 编程与智能体工作流', summary: '', intent: 'enterprise_match' }
+      };
+      let emEventState = { title: '', scene: '制造业与工厂提效', sceneChoices: [], summary: '', intent: 'cobuild' };
+      let emPartnerState = { member: null, summary: '' };
+
+      function syncEmIntentPills(activeIntent) {
+        document.querySelectorAll('[data-emintent]').forEach(b => {
+          b.classList.toggle('active', b.dataset.emintent === activeIntent);
+        });
+      }
+
+      function renderEmSceneChoicePills(choices, activeScene) {
+        if (!choices || choices.length <= 1) {
+          emSceneChoicePills.hidden = true;
+          emSceneChoicePills.replaceChildren();
+          return;
+        }
+        emSceneChoicePills.hidden = false;
+        emSceneChoicePills.innerHTML = choices.map(c =>
+          `<button type="button" class="pill-opt ${c === activeScene ? 'active' : ''}" data-emchoice="${escHtml(c)}">${escHtml(c)}</button>`
+        ).join('');
+        emSceneChoicePills.querySelectorAll('[data-emchoice]').forEach(b => {
+          b.addEventListener('click', () => {
+            emSceneSelect.value = b.dataset.emchoice;
+            if (emContext === 'event') emEventState.scene = b.dataset.emchoice;
+            renderEmSceneChoicePills(choices, b.dataset.emchoice);
+            updateEnterpriseCard();
+          });
+        });
+      }
+
+      function saveCurrentEmDraft() {
+        if (emContext === 'normal') {
+          emDrafts[emMode].scene = emSceneSelect.value;
+          emDrafts[emMode].summary = emSummaryInput.value;
+        } else if (emContext === 'event') {
+          emEventState.scene = emSceneSelect.value;
+          emEventState.summary = emSummaryInput.value;
+        } else if (emContext === 'partner') {
+          emPartnerState.summary = emSummaryInput.value;
         }
       }
 
-      function openEnterpriseModal(mode, prefillTopic) {
-        emMode = mode === 'developer' ? 'developer' : 'enterprise';
+      function loadEmFields() {
         document.querySelectorAll('[data-emmode]').forEach(t => {
           const act = t.dataset.emmode === emMode;
           t.classList.toggle('active', act);
           t.setAttribute('aria-selected', String(act));
         });
-        if (prefillTopic) emSummaryInput.value = `希望参与共创或提供样题：「${prefillTopic}」`;
+
+        if (emContext === 'partner' && emPartnerState.member) {
+          const m = emPartnerState.member;
+          enterpriseModalTitle.textContent = `预约对接 · ${m.name}`;
+          emModeTabs.hidden = true;
+          emSceneField.hidden = true;
+          emDevIntentField.hidden = true;
+          emContextBanner.hidden = false;
+          emContextBanner.innerHTML = `<span>意向对接伙伴：<strong>${escHtml(m.name)}</strong>${m.role ? `（${escHtml(m.role)}）` : ''}</span>`;
+          emSummaryLabel.textContent = '想沟通的业务问题或合作方向（请先去掉客户名、手机号与内部报价）';
+          emSummaryInput.placeholder = `例如：想请教「${(m.services || [])[0] || 'AI 实战落地'}」方向，方便沟通一个脱敏业务场景。`;
+          emSummaryInput.value = emPartnerState.summary;
+          renderEmSceneChoicePills([], '');
+        } else if (emContext === 'event') {
+          enterpriseModalTitle.textContent = '活动共创报名 · 生成微信对接卡';
+          emModeTabs.hidden = true;
+          emSceneField.hidden = false;
+          emContextBanner.hidden = false;
+          emContextBanner.innerHTML = `<span>当前活动：<strong>${escHtml(emEventState.title)}</strong></span>`;
+          emSceneLabel.textContent = emMode === 'developer' ? '拟参与的共创方向' : '所属行业或样题方向';
+          emSceneSelect.value = emEventState.scene;
+          renderEmSceneChoicePills(emEventState.sceneChoices, emEventState.scene);
+          emDevIntentField.hidden = emMode !== 'developer';
+          if (emMode === 'developer') {
+            syncEmIntentPills(emEventState.intent);
+            emSummaryLabel.textContent = '补充说明（我做过什么、想共创什么，请先去掉敏感信息）';
+            emSummaryInput.placeholder = '例如：我做过相关工作流/视觉案例，想参与这场实战坊的议题共创或分享。';
+          } else {
+            emSummaryLabel.textContent = '补充说明或样题方向（请先去掉客户名、手机号与内部报价）';
+            emSummaryInput.placeholder = '例如：我们有类似业务的脱敏表格/素材，想带到沙龙现场交流。';
+          }
+          emSummaryInput.value = emEventState.summary;
+        } else {
+          enterpriseModalTitle.textContent = '企业需求对接 / 开发者共建';
+          emModeTabs.hidden = false;
+          emSceneField.hidden = false;
+          emContextBanner.hidden = true;
+          renderEmSceneChoicePills([], '');
+          const draft = emDrafts[emMode];
+          emSceneSelect.value = draft.scene;
+          emSummaryInput.value = draft.summary;
+          if (emMode === 'enterprise') {
+            emDevIntentField.hidden = true;
+            emSceneLabel.textContent = '所属行业或业务方向';
+            emSummaryLabel.textContent = '简述业务需求或痛点（请先去掉客户名、手机号与内部报价）';
+            emSummaryInput.placeholder = '例如：我们是东莞本地制造企业，希望探索报价单参数核对与资料整理提效。';
+          } else {
+            emDevIntentField.hidden = false;
+            syncEmIntentPills(draft.intent);
+            emSceneLabel.textContent = '擅长技术或共创方向';
+            emSummaryLabel.textContent = '简述我做过什么、能解决什么问题（请先去掉客户名与手机号）';
+            emSummaryInput.placeholder = '例如：我做过外贸邮件自动分类、飞书多维表格或 AI 商品图工作流，擅长解决中小企业资料整理提效问题。';
+          }
+        }
         updateEnterpriseCard();
+      }
+
+      function updateEnterpriseCard() {
+        const scene = emSceneSelect.value;
+        const custom = emSummaryInput.value.trim();
+
+        if (emContext === 'partner' && emPartnerState.member) {
+          const m = emPartnerState.member;
+          const skills = (m.services || []).join(' / ');
+          emPreviewCard.textContent =
+            `【AI FORGE｜预约对接共创导师】\n` +
+            `意向伙伴：${m.name}${m.role ? `（${m.role}）` : ''}\n` +
+            `${skills ? `擅长方向：${skills}\n` : ''}` +
+            `沟通事项：${custom || '（待补充：请先在上方简述你想沟通的业务问题或合作方向）'}\n` +
+            `备注：请官方微信协助引荐对接。`;
+          return;
+        }
+
+        if (emContext === 'event') {
+          const intentLine = emMode === 'developer'
+            ? (emEventState.intent === 'enterprise_match' ? '希望对接有这类真实需求的企业。' : '参与本次活动议题筹备与共创交流。')
+            : '提供脱敏样题或参与活动交流对接。';
+          emPreviewCard.textContent =
+            `【AI FORGE｜活动共创报名】\n` +
+            `活动名称：${emEventState.title}\n` +
+            `方向选择：${scene}\n` +
+            `补充说明：${custom || '（待补充：请先在上方简述你的背景或样题方向）'}\n` +
+            `期待事项：${intentLine}`;
+          return;
+        }
+
+        if (emMode === 'enterprise') {
+          emPreviewCard.textContent =
+            `【AI FORGE｜企业需求对接】\n` +
+            `所属方向：${scene}\n` +
+            `需求简述：${custom || '（待补充：请先在上方简述想提效的业务场景或痛点）'}\n` +
+            `期待事项：安排初步需求梳理与本地实战伙伴匹配。`;
+        } else {
+          const intentLine = emDrafts.developer.intent === 'enterprise_match'
+            ? '希望对接有这类真实需求的企业。'
+            : '了解近期筹备议题与开源共建入口。';
+          emPreviewCard.textContent =
+            `【AI FORGE｜开发者与议题共建】\n` +
+            `共创方向：${scene}\n` +
+            `自我说明：${custom || '（待补充：请先在上方简述我做过什么、能解决什么问题）'}\n` +
+            `期待事项：${intentLine}`;
+        }
+      }
+
+      function inferSceneFromTopic(title) {
+        if (/电商|商品图|视觉/.test(title)) return '电商视觉与商品页';
+        if (/外贸|询盘/.test(title)) return '跨境外贸与询盘跟进';
+        if (/制造|工厂|报价/.test(title)) return '制造业与工厂提效';
+        if (/编程|Vibe|智能体|工作流/.test(title)) return 'AI 编程与智能体工作流';
+        if (/办公|财税|飞书/.test(title)) return '企业办公与财税流程';
+        return '其他真实场景';
+      }
+
+      function openEnterpriseModal(mode, options) {
+        emMode = mode === 'developer' ? 'developer' : 'enterprise';
+        const opts = options || {};
+        if (opts.partner) {
+          emContext = 'partner';
+          emPartnerState = { member: opts.partner, summary: '' };
+        } else if (opts.eventTitle) {
+          emContext = 'event';
+          const sceneDefault = opts.sceneDefault || inferSceneFromTopic(opts.eventTitle);
+          emEventState = {
+            title: opts.eventTitle,
+            scene: sceneDefault,
+            sceneChoices: Array.isArray(opts.sceneChoices) ? opts.sceneChoices : [],
+            summary: '',
+            intent: 'cobuild'
+          };
+        } else {
+          emContext = 'normal';
+        }
+        loadEmFields();
         openDialog(enterpriseModal);
       }
 
       document.querySelectorAll('[data-emmode]').forEach(tab => {
         tab.addEventListener('click', () => {
+          if (emContext !== 'normal') return;
+          saveCurrentEmDraft();
           emMode = tab.dataset.emmode;
-          document.querySelectorAll('[data-emmode]').forEach(t => {
-            const act = t === tab;
-            t.classList.toggle('active', act);
-            t.setAttribute('aria-selected', String(act));
-          });
+          loadEmFields();
+        });
+      });
+
+      document.querySelectorAll('[data-emintent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.emintent;
+          if (emContext === 'event') emEventState.intent = val;
+          else emDrafts.developer.intent = val;
+          syncEmIntentPills(val);
           updateEnterpriseCard();
         });
       });
 
-      emSceneSelect.addEventListener('change', updateEnterpriseCard);
-      emSummaryInput.addEventListener('input', updateEnterpriseCard);
-      document.getElementById('emCopyBtn').addEventListener('click', () => {
-        copyText(emPreviewCard.textContent, '脱敏对接卡已复制');
+      emSceneSelect.addEventListener('change', () => {
+        saveCurrentEmDraft();
+        if (emContext === 'event' && emEventState.sceneChoices.length > 1) {
+          renderEmSceneChoicePills(emEventState.sceneChoices, emSceneSelect.value);
+        }
+        updateEnterpriseCard();
+      });
+      emSummaryInput.addEventListener('input', () => {
+        saveCurrentEmDraft();
+        updateEnterpriseCard();
+      });
+      emCopyBtn.addEventListener('click', () => {
+        copyText(emPreviewCard.textContent, '微信对接卡已复制，发送前请确认已去掉隐私', emCopyBtn);
+      });
+
+      document.getElementById('emQrZoomBtn').addEventListener('click', () => {
+        openQrLightbox({
+          src: 'assets/wechat-qr.jpg',
+          title: 'AI FORGE | 智造场 官方微信二维码',
+          filename: 'AI-FORGE-官方微信二维码.jpg',
+          wechatId: OFFICIAL_WECHAT_ID
+        });
       });
 
       document.querySelectorAll('[data-open-enterprise]').forEach(btn => {
@@ -5497,7 +6113,7 @@
         { id: 'wechat_channels', name: '微信视频号', shortName: '视频号', icon: 'wechat_channels', status: 'active', handle: 'AIFORGE智造场', searchKeyword: 'AIFORGE智造场', url: '', qrImage: 'assets/social/wechat-channels-qr.jpg', tagline: '一线实战演示、工具拆解与活动现场实录短视频', hint: '微信扫一扫或长按识别二维码，关注官方视频号「AIFORGE智造场」，看一线实战演示、工具拆解与活动实录短视频。' },
         { id: 'douyin', name: '抖音', shortName: '抖音', icon: 'douyin', status: 'active', handle: '@AI FORGE | 智造场（抖音号：57924434372）', searchKeyword: '57924434372', url: '', qrImage: 'assets/social/douyin-qr.jpg', tagline: '制造业与电商 AI 提效案例短视频、实用工具速递', hint: '保存图片后打开抖音搜索页扫一扫识别二维码，或直接搜索抖音号「57924434372」关注 @AI FORGE | 智造场。' },
         { id: 'xiaohongshu', name: '小红书', shortName: '小红书', icon: 'xiaohongshu', status: 'active', handle: 'AI FORGE | 智造场（小红书号：63024759986）', searchKeyword: '63024759986', url: '', qrImage: 'assets/social/xiaohongshu-qr.jpg', tagline: '图文实战笔记、AI 视觉保真避坑清单与新手指南', hint: '保存图片后在小红书扫一扫识别二维码，或搜索小红书号「63024759986」关注 AI FORGE | 智造场。' },
-        { id: 'wechat_personal', name: '官方微信 / 社群客服', shortName: '官方微信', icon: 'wechat_personal', status: 'active', handle: 'AI FORGE | 智造场 官方对接', searchKeyword: '智造场', url: '', qrImage: 'assets/wechat-qr.jpg', tagline: '社群入群对接、企业真题合作与开发者共建联系', hint: '微信扫码或长按识别二维码添加好友，发送关键词「智造场」与你的身份/需求，由工作人员对接邀请加入社群交流。' },
+        { id: 'wechat_personal', name: '官方微信 / 社群客服', shortName: '官方微信', icon: 'wechat_personal', status: 'active', handle: 'AI FORGE | 智造场 官方对接（微信号：RHAI0608）', wechatId: 'RHAI0608', searchKeyword: '智造场', url: '', qrImage: 'assets/wechat-qr.jpg', tagline: '社群入群对接、企业真题合作与开发者共建联系', hint: '微信扫码、长按或保存二维码后用微信扫一扫相册选图，或直接复制微信号「RHAI0608」添加好友，备注「智造场」与你的身份/需求，由工作人员对接邀请加入社群交流。' },
         { id: 'github', name: 'GitHub', shortName: 'GitHub', icon: 'github', status: 'active', handle: 'liubing960728-del/ai-forge-website', searchKeyword: 'ai-forge-website', url: 'https://github.com/liubing960728-del/ai-forge-website', qrImage: '', tagline: '官网开源共建仓库、生态成员数据与社区协作 PR', hint: '欢迎开发者 Fork 仓库、提交 Issue 或 Pull Request 共同完善智造场官网。' }
       ];
 
@@ -5516,11 +6132,20 @@
 
         let actionHtml = '';
         if (hasQr) {
-          const btnLabel = ch.id === 'wechat_personal'
+          const isOfficialWx = ch.id === 'wechat_personal';
+          const wxId = ch.wechatId || (isOfficialWx ? OFFICIAL_WECHAT_ID : '');
+          const btnLabel = isOfficialWx
             ? `复制备注关键词「${escHtml(ch.searchKeyword || '智造场')}」`
             : `复制账号 / 搜索词「${escHtml(ch.searchKeyword || 'AI FORGE 智造场')}」`;
           actionHtml = `
-            <div class="qr-box"><img src="${escHtml(ch.qrImage)}" alt="${escHtml(ch.name)} 二维码" /></div>
+            <button type="button" class="qr-zoom-btn" id="socialQrZoomBtn" aria-label="点击放大${escHtml(ch.name)}二维码">
+              <div class="qr-box"><img src="${escHtml(ch.qrImage)}" alt="${escHtml(ch.name)} 二维码" /></div>
+              <span class="qr-zoom-hint">点击二维码放大查看 ⤢</span>
+            </button>
+            <div class="qr-actions-row">
+              <a href="${escHtml(ch.qrImage)}" download="AI-FORGE-${escHtml(ch.shortName || ch.name)}-二维码.jpg" class="btn btn-outline btn-sm">保存二维码图片</a>
+              ${wxId ? `<button type="button" class="btn btn-outline btn-sm" id="socialCopyWxBtn">复制微信号：${escHtml(wxId)}</button>` : ''}
+            </div>
             <button type="button" class="btn btn-primary" style="width:100%;" id="socialCopyBtn">${btnLabel}</button>
           `;
         } else if (hasUrl) {
@@ -5562,8 +6187,25 @@
         if (cBtn) {
           cBtn.addEventListener('click', () => {
             const val = hasUrl ? ch.url : (ch.searchKeyword || 'AI FORGE 智造场');
-            copyText(val, hasUrl ? '官方链接已复制' : `已复制「${val}」`);
+            copyText(val, hasUrl ? '官方链接已复制' : `已复制「${val}」`, cBtn);
           });
+        }
+        const zBtn = document.getElementById('socialQrZoomBtn');
+        if (zBtn && hasQr) {
+          zBtn.addEventListener('click', () => {
+            openQrLightbox({
+              src: ch.qrImage,
+              title: `${ch.name} · 二维码`,
+              filename: `AI-FORGE-${ch.shortName || ch.name}-二维码.jpg`,
+              wechatId: ch.wechatId || (ch.id === 'wechat_personal' ? OFFICIAL_WECHAT_ID : ''),
+              guide: ch.hint || '手机端请保存图片 → 打开对应 App → 扫一扫 → 相册选图。'
+            });
+          });
+        }
+        const wBtn = document.getElementById('socialCopyWxBtn');
+        if (wBtn) {
+          const wxId = ch.wechatId || OFFICIAL_WECHAT_ID;
+          wBtn.addEventListener('click', () => copyText(wxId, `微信号「${wxId}」已复制`, wBtn));
         }
         const fBtn = document.getElementById('socialFallbackWechat');
         if (fBtn) {

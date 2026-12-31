@@ -1637,7 +1637,8 @@ window.AI_FORGE_FALLBACK_DATA = {
         "date_label": "筹备中",
         "date_sub": "真题确认后排期",
         "action_type": "enterprise",
-        "action_label": "提供脱敏样题 / 参与共创 →"
+        "action_label": "提供脱敏样题 / 参与共创 →",
+        "scene_default": "制造业与工厂提效"
       },
       "kind": "prep",
       "delivery_status": "co_creating",
@@ -1663,7 +1664,12 @@ window.AI_FORGE_FALLBACK_DATA = {
         "date_label": "筹备中",
         "date_sub": "开放议题共创",
         "action_type": "developer",
-        "action_label": "报名联合共创 →"
+        "action_label": "报名联合共创 →",
+        "scene_default": "电商视觉与商品页",
+        "scene_choices": [
+          "电商视觉与商品页",
+          "跨境外贸与询盘跟进"
+        ]
       },
       "kind": "prep",
       "delivery_status": "co_creating",
