@@ -798,14 +798,6 @@
       margin: 4px 0;
     }
 
-    .hero-cube-glow {
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 84, 27, 0.24) 0%, rgba(255, 84, 27, 0.04) 55%, transparent 74%);
-      pointer-events: none;
-    }
 
     #particleCanvas {
       position: relative;
@@ -3213,7 +3205,6 @@
       }
 
       #particleCanvas,
-      #reburstCubeBtn,
       .hero-foot-sep {
         display: none;
       }
@@ -3295,8 +3286,7 @@
     }
 
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
-      #particleCanvas,
-      #reburstCubeBtn {
+      #particleCanvas {
         display: none;
       }
 
@@ -3306,8 +3296,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #particleCanvas,
-      #reburstCubeBtn { display: none; }
+      #particleCanvas { display: none; }
       .hero-svg-fallback { display: block; }
     }
   </style>
@@ -3400,7 +3389,6 @@
 <p class="ambition">致力于成为东莞规模最大、最具影响力的 AI 社群。</p>
 <div class="go"><a href="#/learn/all">探索智造场　↗</a><button data-open-join>加入我们</button></div></div>
 <div class="art"><div class="hero-cube-stage" id="heroCubeStage">
-            <div class="hero-cube-glow" aria-hidden="true"></div>
             <canvas id="particleCanvas" aria-label="AI FORGE | 智造场交互微粒立方体"></canvas>
             <svg class="hero-svg-fallback" viewBox="0 0 240 260.96232" fill="none" role="img" aria-label="AI FORGE | 智造场官方立方体标志">
               <path d="M0 69.28203L68 30.02221L104 50.80682L36 90.06664L36 175.51448L76 198.60849L76 85.44784L112 64.66323L112 260.96232L0 196.29909Z" fill="#FFFFFF" fill-rule="evenodd"/>
@@ -3409,7 +3397,7 @@
             </svg>
           </div>
 
-          <button id="reburstCubeBtn">↻　重新聚拢魔方</button></div></div></section>
+          </div></div></section>
 <section class="container explore"><div class="bar"><h2>探索智造场</h2><a href="#/learn/all">全部栏目　↗</a></div><div class="starter"><form id="lookup"><input required type="search" aria-label="全站搜索" placeholder="想用 AI 做什么？搜 PPT、图片"><button>搜索　↗</button></form><a href="#/learn/21">从零开始 →</a><a href="#/learn/13">今日 AI 小任务 ↗</a></div><div id="quick"></div>
 <span id="homeStatResCount" hidden></span></section>
       <!-- Section A: Restored 3-Role Interactive Workbench (三类角色 · 对号入座) -->
@@ -4640,9 +4628,6 @@
             p.grace = 14;
           }
         }
-      });
-      document.getElementById('reburstCubeBtn').addEventListener('click', () => {
-        if (!useSvgCube()) buildParticles(sampleCube(), true);
       });
 
       /* ======================================================
